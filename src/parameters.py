@@ -80,15 +80,9 @@ for ifile in basic_species_files:
                 basicsps_dict[s] = mw
             else:  # already recorded, check value
                 if basicsps_dict[s] != mw:
-                    print(
-                        f"species {s} has different molar mass. Update its mass from {basicsps_dict[s]} to {mw}."
-                    )
+                    print(f"species {s} has different molar mass. Update its mass from {basicsps_dict[s]} to {mw}.")
                     basicsps_dict[s] = mw
         else:
-            print(
-                f"!!! Can not read species information from file: {line} in file {ifile}\n"
-            )
+            print(f"!!! Can not read species information from file: {line} in file {ifile}\n")
 BaseSpecies = set(basicsps_dict.keys())
-print(
-    f"Load in total # {len(basicsps_dict)} basic species from the default list and {basic_species_files}."
-)
+print(f"Load in total # {len(basicsps_dict)} basic species from the default list and {basic_species_files}.")

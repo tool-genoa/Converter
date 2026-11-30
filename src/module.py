@@ -89,11 +89,6 @@ class Species:
         self.dvol = None
         self.wall_loss = False
 
-        # Aerosol Properties - recompute in SSH-aerosol
-        self.gamma = None  # Activity coefficient at infinite dilution in water
-        self.henry = 0.0  # Henry's Law constant (M/atm, mol/atm*l)
-        self.Kp = None  # partitioning coefficient
-
         self.precursors = None  # Precursors where it derived from
 
         # Reduction related
@@ -180,8 +175,6 @@ class Species:
         self.formula = pymol.formula
         self.ratios, self.DU = mp.get_organic_ratios_and_du(pymol)
         self.functionalGroups = mp.get_functional_groups(pymol)
-        # Nof finished
-        # self.SOAPStructure = mp.get_toSOAPStructure(pymol)
 
         # Update Psat related properties at 298 K
         self.psat_atm = mp.get_saturation_vapor_pressure(pymol, vptype)
@@ -193,18 +186,6 @@ class Species:
             print(f"species {self.name} is set to non_volatile, with P_sat = {self.psat_atm} < {psat_nvoc}")
             self.non_volatile = True
 
-        # Not tested
-        if 0:
-            # activity coefficient
-            self.gamma = mp.get_activity_coefficient_inf(pymol)
-
-            # Additional calculations if gamma is available
-            if hasattr(self, "gamma") and self.gamma:
-                # henry's law constant (M/atm)
-                # H = 1000*760/(18.0*GAMMAinf*Psat)
-                self.henry = 1000 / (18 * self.gamma * self.psat_atm)  # Henry's law constant
-                self.Kp = mp.get_partitioning_coefficient(self, temp)  # Partitioning coefficient
-
         # Update type information
         self.update_flags()
         self.update_type()
@@ -215,7 +196,7 @@ class Species:
         if "[O+]" in self.SMILES or "[O]" in self.SMILES or "O." in self.string:
             self.Radical = True
 
-            # Check species name for radical types - !!! need to change !!!
+            # Identify peroxy radicals from the structure
             if any(i in self.SMILES for i in ["O[O]", "[O]O"]) or "OO." in self.string:
                 self.RO2 = 1  # Default Pool 1
 

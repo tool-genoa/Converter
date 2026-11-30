@@ -5,7 +5,7 @@ from copy import copy
 
 import module as md
 from utils import isfloat
-from parameters import species_list_aer_init, n_soap_group, basicsps_dict, BaseSpecies
+from parameters import species_list_aer_init, basicsps_dict, BaseSpecies
 from kinetic_rate_to_ssh import (
     mcm_split_rates,
     mcm_to_ssh_kinetic_rate,
@@ -350,7 +350,7 @@ def process_gecko_reactions_and_species(geckopath, pvapfile="pvap.nan.dat", remo
                     rcn.products[s] += rt
                     rt = 1.0  # Reset ratio
                 else:
-                    raise ValueError(f"Find species {sname} in {line} but not in dictionary.")
+                    raise ValueError(f"Find species {s} in {line} but not in dictionary.")
             else:
                 raise ValueError(f"Find unknown product {i} started not with G in {line}.")
 
@@ -551,11 +551,11 @@ def process_mcm_species(species_file, check_exist=None):
     return species
 
 
-def update_SOAPStructure_from_file(species, filename, mode="SOAP", ngroup=n_soap_group):
+def update_SOAPStructure_from_file(species, filename):
+    """Read functional group counts from SSH-aerosol SOAP output."""
 
     if not (filename and os.path.exists(filename)):
         raise ValueError(f"Can not read SOAPStructure from {filename}")
-        return False
 
     # Get species name as a list
     sps_info = {s.name: i for i, s in enumerate(species) if s.status}
@@ -567,81 +567,40 @@ def update_SOAPStructure_from_file(species, filename, mode="SOAP", ngroup=n_soap
     with open(filename, "r") as f:
         lines = f.read().splitlines()
 
-    if mode == "SOAP":
-        init = -1  # init
-        identifer = "is constructed from smiles:"  # !!! May need to be updated
-        for i, line in enumerate(lines):  # Read from the next line
-            if identifer in line:
-                init = i
-                break
-        if init == -1:
-            raise ValueError(f"Not find identifer '{identifer}' in file {filename}")
+    init = -1  # init
+    identifier = "is constructed from smiles:"
+    for i, line in enumerate(lines):  # Read from the next line
+        if identifier in line:
+            init = i
+            break
+    if init == -1:
+        raise ValueError(f"Could not find identifier '{identifier}' in file {filename}")
 
-        strucs = {}  # species: SOAPStructure
-        # Read SOAP structure
-        for line in lines[init:]:
-            if identifer in line:  # Find new species name
-                sp = line.split(identifer)[0].strip()
-                if sp in strucs:
-                    raise ValueError(f"Repeat species {sp} found in {filename}")
+    strucs = {}  # species: SOAPStructure
+    # Read SOAP structure
+    for line in lines[init:]:
+        if identifier in line:  # Find new species name
+            sp = line.split(identifier)[0].strip()
+            if sp in strucs:
+                raise ValueError(f"Repeat species {sp} found in {filename}")
+            else:
+                strucs[sp] = {}
+        else:  # Read SOAP structure
+            parts = [i.strip() for i in line.split(" ") if i != ""]
+            if len(parts) >= 4 and parts[0].isdigit():
+                ind, inum = parts[0], int(parts[-3])
+                if ind in strucs[sp]:
+                    raise ValueError(f"Repeat group {ind} found in {filename}")
                 else:
-                    strucs[sp] = {}
-            else:  # Read SOAP structure
-                parts = [i.strip() for i in line.split(" ") if i != ""]
-                if len(parts) >= 4 and parts[0].isdigit():  # !!! May need to be updated
-                    ind, inum = parts[0], int(parts[-3])
-                    if ind in strucs[sp]:
-                        raise ValueError(f"Repeat group {ind} found in {filename}")
-                    else:
-                        strucs[sp][ind] = inum
+                    strucs[sp][ind] = inum
 
-        # Update SOAP structure
-        for sp in strucs:
-            if sp not in sps_info:
-                continue
-            # print(f'Update SOAPStructure for species {sp}: {strucs[sp]}')
-            species[sps_info[sp]].SOAPStructure = strucs[sp]
-            find_sp.append(sp)
-
-    elif mode == "SSH":  # SSH-aerosol aerosol species list with vector
-        for line in lines:
-            if "&" in line:
-                parts = [i for i in line.split("&") if isfloat(i)]
-                if len(parts) == ngroup:  # Find vector groups
-                    # Get species name
-                    sp = line.strip().split("\t", 1)[0][1:]  # Remove "P"
-                    if sp in sps_info[sp]:
-                        vals = {}
-                        for i, val_str in parts:
-                            val = float(val_str)
-                            if val > 0.0:
-                                vals[str(i)] = val
-                        # Update SOAPStructure
-                        isp = species[sps_info[sp][sp]]
-                        isp.SOAPStructure = vals
-                        find_sp.append(sp)
-
-    elif mode == "TABLE":
-        for line in lines:
-            parts = [i for i in i.split(",") if i != ""]
-            n = 1
-            if len(parts) == ngroup + n:  # Name + groups
-                sname = parts[0].strip()
-
-                # Check name
-                if sname not in sps_info:
-                    continue
-
-                # Update SOAPStructure
-                vals = {}
-                for i, val_str in parts[n : ngroup + n]:
-                    val = float(val_str)
-                    if val > 0.0:
-                        vals[str(i)] = val
-                species[sps_info[sp]].SOAPStructure = vals
-                find_sp.append(sp)
-    else:
-        raise ValueError(f"Unrecognized input mode: {mode}")
+    # Update SOAP structure
+    for sp in strucs:
+        if sp not in sps_info:
+            continue
+        # print(f'Update SOAPStructure for species {sp}: {strucs[sp]}')
+        species[sps_info[sp]].SOAPStructure = strucs[sp]
+        find_sp.append(sp)
 
     # Prepare for checking
     n_find_sp = len(find_sp)
@@ -651,7 +610,7 @@ def update_SOAPStructure_from_file(species, filename, mode="SOAP", ngroup=n_soap
     # Print to check
     print(f"Updated # {n_find_sp} species with SOAP structure.")
     if miss_sp != []:
-        print(f"Find # {len(miss_sp)} condensables with no SOAP atructure recorded in {filename}: {miss_sp}")
+        print(f"Find # {len(miss_sp)} condensables with no SOAP structure recorded in {filename}: {miss_sp}")
 
     return species
 

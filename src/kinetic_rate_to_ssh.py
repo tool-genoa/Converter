@@ -424,8 +424,7 @@ def gecko_to_ssh_kinetic_rate(rate_str):
 
         # Check read len isom(5)
         if len(rate_info) != 5:
-            print(rate_info)
-            raise ValueError("READ ISOM: ", ind0, fin[ind0 : ind0 + 2], len(rate_info))
+            raise ValueError(f"Expected 5 parameters for 'ISOM' type: {rate_str}")
 
         # specific case: if rate info is [0,0,0,0,1], then it is a simple rate
         rate_val = [float(i) for i in rate_info]

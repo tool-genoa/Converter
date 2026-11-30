@@ -10,6 +10,7 @@ from kinetic_rate_to_ssh import (
     mcm_split_rates,
     mcm_to_ssh_kinetic_rate,
     gecko_to_ssh_kinetic_rate,
+    is_supported_ssh_kinetic,
 )
 
 
@@ -46,23 +47,41 @@ def read_chem_sets(
     """Reads and processes chemical mechanisms from given reaction and species files."""
 
     # Process reaction list
+    ro2_pool = None
     if reaction_type in ("SSH", "GENOA"):
         reactions = process_ssh_reactions(reaction_file)
     elif reaction_type == "GECKO":
         reactions, species = process_gecko_reactions_and_species(reaction_file)
     elif reaction_type in ("FACSMILE", "MCM"):
         reactions = process_facsmile_reactions(reaction_file)
+        with open(reaction_file) as file:
+            for line in file:
+                name, equals, expression = line.partition("=")
+                if equals and name.strip() == "RO2":
+                    while ";" not in expression:
+                        line = next(file, None)
+                        if line is None:
+                            raise ValueError(f"Unterminated RO2 declaration in {reaction_file}")
+                        expression += line
+                    members = expression.partition(";")[0].strip()
+                    ro2_pool = {s.strip() for s in members.split("+")} if members not in ("", "0") else set()
+                    break
     else:
         raise ValueError(f"Unknown reaction type {reaction_type}.")
 
     # Process species list
     if reaction_type != "GECKO":
         rcn_list = get_species_from_reactions(reactions)
+        if ro2_pool is not None:
+            rcn_list.update(ro2_pool)
         if species_type == "MCM":
-            species = process_mcm_species(species_file, check_exist=rcn_list)
+            species = process_mcm_species(species_file, check_exist=rcn_list, ro2_pool=ro2_pool)
             set_basic_species(reactions, species)
         elif species_type in ("SSH", "GENOA"):
             species = process_ssh_species(species_file, check_exist=rcn_list)
+            if ro2_pool is not None:
+                for sp in species:
+                    sp.set_mcm_ro2(sp.name in ro2_pool)
         else:
             raise ValueError(f"Unknown species type {species_type}.")
 
@@ -75,50 +94,51 @@ def read_chem_sets(
     return reactions, species
 
 
+def checked_ssh_rate(rate, source):
+    if is_supported_ssh_kinetic(rate):
+        return rate
+    print(f"!!! Unrecognized kinetic in {source}. Writing KINETIC !!!")
+    return "KINETIC !!!"
+
+
 def process_ssh_reactions(reaction_file):
     """Processes a reaction list in the SSH-aerosol format."""
 
     reactions = []
-    separator = "%==="
-
+    block = []
     with open(reaction_file, "r") as file:
-        parts = file.read().split(separator)[1:]  # Remove basic reactions if any
-        for part in parts:
-            if "->" in part and "KINETIC" in part:  # Find a reaction with kinetic
-                # Add a new reaction
-                reactions.append(md.Reaction())
-                rcn = reactions[-1]
-                # Update reaction with ssh string
-                rcn.from_ssh_rcn(separator + part)
-                if rcn.rt_fnc or "!!!" in rcn.rate.ssh:
-                    raise ValueError(f"GENOA v3 requires a single supported kinetic per reaction: {part}")
-        # Print to check
-        # print(f'Read # {len(reactions)} reaction out of # {len(parts)} lines from ssh-aerosol reaction list: {reaction_file}.')
+        for lineno, line in enumerate(file, 1):
+            line = line.strip()
+            if not line or line.startswith(("#", "!")):
+                continue
+            if line.startswith("%"):
+                if block and not line.startswith("%==="):
+                    block.append(line)
+            elif line == "END":
+                break
+            elif "->" in line and not block:
+                block.append(line)
+            elif line.split()[0] == "KINETIC" and block:
+                rate = checked_ssh_rate(" ".join(line.split()), f"{reaction_file}:{lineno}: {block[0]} | {line}")
+                if rate == "KINETIC !!!" and line != rate:
+                    block.append("%" + line)
+                rcn = md.Reaction()
+                rcn.from_ssh_rcn("\n".join([*block, rate]))
+                if not rcn.reactants or rcn.rt_fnc:
+                    raise ValueError(f"{reaction_file}:{lineno}: expected reactants and constant yields in {block[0]}")
+                reactions.append(rcn)
+                block.clear()
+            else:
+                raise ValueError(f"{reaction_file}:{lineno}: unexpected line {line} after {block}")
+    if block:
+        raise ValueError(f"{reaction_file}:{lineno}: missing KINETIC for {block[0]}")
+    if not reactions:
+        raise ValueError(f"No SSH reactions in {reaction_file}")
     return reactions
 
 
 def process_gecko_reactions_and_species(geckopath, pvapfile="pvap.nan.dat", remove_empty_pero=False):
     """Processes reaction and species lists from a GECKO-A path."""
-
-    # All kinetic types and codes
-    rtypes = [
-        "TBODY",
-        "FALLOFF",
-        "EXTRA",
-        "HV",
-        "OXYGEN",
-        "PERO1",
-        "PERO2",
-        "PERO3",
-        "PERO4",
-        "PERO5",
-        "MEPERO",
-        "PERO7",
-        "PERO8",
-        "PERO9",
-        "ISOM",
-    ]
-    # notes = ['HABS', 'MJ19', 'RA07', 'OLDH', 'IUPA', 'LV09', 'RXEX']
 
     ## Read dictionary to build the species list
     species, sps_info = [], {}  # Save species objects and name for index
@@ -281,11 +301,12 @@ def process_gecko_reactions_and_species(geckopath, pvapfile="pvap.nan.dat", remo
 
     with open(ifile, "r") as f:
         lines = f.read().splitlines()
-    lines = iter(lines)
-    for line in lines:
+    rows = enumerate(lines)
+    for row, line in rows:
         line = line.strip()
         while line.endswith("+"):
-            line += next(lines).strip()
+            row, continuation = next(rows)
+            line += continuation.strip()
         if "WIN " in line:
             species[sps_info[line.split("+", 1)[0].strip()[1:]]].wall_loss = True
         # No process for certain conditions
@@ -330,16 +351,15 @@ def process_gecko_reactions_and_species(geckopath, pvapfile="pvap.nan.dat", remo
                     raise ValueError(f"Find species {s} in {line} but not in dictionary.")
             else:  # Add for further analysis
                 rtype.append(i)
-                if i not in rtypes:
-                    raise NameError(f"Find new type {i} not in rtypes from reaction: {line}")
-
-        # Check number of rtype
-        if len(rtype) > 1:
-            raise NameError(f"Find multiple rtype: {rtype} for reaction {line}")
 
         # Products
         rt = 1.0  # default ratio
-        for i in parts[ind + 1 : -3]:  # Remove arrhenius coefs
+        # Rate parameters follow the final product, even when a coefficient is missing.
+        rate_start = ind + 1
+        for pos in range(ind + 1, len(parts)):
+            if parts[pos].startswith("G") or parts[pos] == "NOTHING":
+                rate_start = pos + 1
+        for i in parts[ind + 1 : rate_start]:
             if i == "NOTHING":
                 continue  # No products
             elif isfloat(i):
@@ -356,21 +376,24 @@ def process_gecko_reactions_and_species(geckopath, pvapfile="pvap.nan.dat", remo
 
         ## Kinetic rate
         # Prepare string
-        rate_str = " ".join(parts[-3:])
+        rate_str = " ".join(parts[rate_start:])
         # Read more paramters to the string if need
         if rtype != []:
-            itype = rtype[0]
+            itype = "+".join(rtype)
             rate_str += f" T:{itype} "
-            if itype in ["HV", "FALLOFF", "EXTRA", "ISOM"]:
-                rate_str += next(lines).replace("/", "").replace(itype, "").strip()
+            if row + 1 < len(lines):
+                label, slash, params = lines[row + 1].partition("/")
+                if slash and label.strip() == itype:
+                    rate_str += params.strip().rstrip("/").strip()
 
         # Process string
         rate_ssh = gecko_to_ssh_kinetic_rate(rate_str)
         # Update
         rcn.rate.str = rate_str
-        rcn.rate.ssh = rate_ssh
+        rcn.rate.ssh = checked_ssh_rate(rate_ssh, f"{ifile}:{row + 1}: {line} | {rate_str}")
         rcn.rate.update_flags_from_ssh()
-        rcn.update_info()
+        if rcn.rate.ssh != "KINETIC !!!":
+            rcn.update_info()
 
     # Print to check
     print(f"Read # {len(reactions)} reactions. Removed # {npero} reactions with empty pero files: {pero_empty}.")
@@ -390,27 +413,27 @@ def process_facsmile_reactions(reaction_file):
     reactions = []  # Save reactions
     for line in lines:
         line = line.strip()
-        if line.startswith("%") and "=" in line:  # Find reaction e.g., % 3.31D-11 : C722OOH + OH = C722O2 ;
+        if line.startswith("%") and (":" in line or "=" in line):  # e.g., % 3.31D-11 : C722OOH + OH = C722O2 ;
             parts = [i.strip() for i in line.replace("%", "").replace(";", "").split(":")]
-            if len(parts) != 2:
-                raise ValueError(f"Find reaction that can not be processed: {line}")
+            if len(parts) != 2 or parts[1].count("=") != 1:
+                raise ValueError(f"{reaction_file}: invalid FACSMILE reaction: {line}")
 
             # Check if need to update notation
             if "D" in parts[0]:
                 # Replace D+ with E+, D- with E-
                 parts[0] = parts[0].replace("D+", "E+").replace("D-", "E-")
-                # Replace 'D' with 'E', but not if it's part of 'KDEC'
-                if "D" in parts[0]:  # Still find D, change to E+ if not followed by EC
-                    parts[0] = re.sub(r"D(?!EC)", "E+", parts[0])
+                # Convert unsigned exponents such as 1.0D3 while preserving KDEC.
+                if "D" in parts[0]:
+                    parts[0] = re.sub(r"D(?=[0-9])", "E+", parts[0])
             # Record kinetic
-            rates = mcm_split_rates.get(parts[0]) or [mcm_to_ssh_kinetic_rate(parts[0])]
+            rates = mcm_split_rates.get(parts[0].replace(" ", "")) or [mcm_to_ssh_kinetic_rate(parts[0])]
             for rate in rates:
-                if "!!!" in rate:
-                    raise ValueError(f"Manual kinetic conversion is required for: {line}")
                 rcn = md.Reaction()
-                rcn.from_line_wo_kinetic(parts[1], separator=" =")
+                rcn.from_line_wo_kinetic(parts[1], separator="=")
+                if not rcn.reactants or rcn.rt_fnc:
+                    raise ValueError(f"{reaction_file}: expected reactants and constant yields in {line}")
                 rcn.rate.str = parts[0]
-                rcn.rate.ssh = rate
+                rcn.rate.ssh = checked_ssh_rate(rate, f"{reaction_file}: {line}")
                 rcn.rate.update_flags_from_ssh()
                 reactions.append(rcn)
 
@@ -470,7 +493,7 @@ def process_ssh_species(species_file, check_exist=None):
     return species
 
 
-def process_mcm_species(species_file, check_exist=None):
+def process_mcm_species(species_file, check_exist=None, ro2_pool=None):
     """
     Processes MCM species from a species .tsv file and returns a list of Species instances.
     Current format: \t is the separator, with 9 columns
@@ -498,7 +521,7 @@ def process_mcm_species(species_file, check_exist=None):
             if ncol != 9:
                 raise ValueError(f"DS: Find {ncol} columns in {line}. Default is 9, please check {species_file}.")
         else:  # Read species info
-            parts = [i.strip() for i in line.split("\t") if i != ""]
+            parts = [i.strip() for i in line.split("\t")]
             if len(parts) < 6:
                 print(f"!!! Not read line with {len(parts)} columns < {ncol}: {line}")
                 continue
@@ -524,7 +547,7 @@ def process_mcm_species(species_file, check_exist=None):
         # Add new species
         species.append(md.Species(name=sp, mass=spLists[sp][2]))
         isp = species[-1]
-        if "C" not in spLists[sp][1]:
+        if "C" not in spLists[sp][1].replace("Cl", ""):
             isp.status = 2
             print(f"Read inorganic: {sp}")
             continue  # inorganic
@@ -538,9 +561,18 @@ def process_mcm_species(species_file, check_exist=None):
             print(isp.SMILES)
             isp.update_based_on_smiles()
 
-        # Check name
-        # if sp.endswith('O2') and not isp.RO2:
-        #    print(f'Warning: Find species {sp} is not RO2: {isp.SMILES}.')
+        if ro2_pool is not None:
+            isp.set_mcm_ro2(sp in ro2_pool)
+        if isp.status == 1:
+            suffixes = ("OO", "O2", "O3") if isp.Radical else ("PAN", "OOH", "CO3H", "CO2H")
+            for suffix in suffixes:
+                if sp.endswith(suffix):
+                    isp.functionalGroups[suffix] = 1
+            if "=C" in isp.SMILES:
+                isp.functionalGroups["w="] = 1
+            if "N" in isp.SMILES:
+                isp.functionalGroups["wN"] = 1
+            isp.update_type(mode="group")
     print(f"Read # {len(species)} species.")
 
     # Add BaseSpecies if needed
@@ -650,7 +682,7 @@ def to_ssh_sets(path, chem, reactions, species, tag_folder=True, tag_fake=False)
     os.makedirs(ipath, exist_ok=True)
 
     # Save reaction list for all mode
-    RO2s_used, nRO2_used = set(), 0  # Record RO2 species with RO2-RO2 reactions
+    RO2s_used = set()
     with open(os.path.join(ipath, f"{chem}.reactions"), "w") as f:
         nrcn = 0
         separator = "=" * 10
@@ -659,7 +691,7 @@ def to_ssh_sets(path, chem, reactions, species, tag_folder=True, tag_fake=False)
                 continue
             nrcn += 1  # Count
             if "RO2 " in rcn.rate.ssh:
-                RO2s_used.update(rcn.reactants)  # Update used RO2 pool
+                RO2s_used.update(rcn.reactants)
             f.write(f"%{separator}{nrcn}{separator}\n{rcn.to_SSH_rcn()}\n")
         f.write("END\n")
 
@@ -687,7 +719,7 @@ def to_ssh_sets(path, chem, reactions, species, tag_folder=True, tag_fake=False)
                     faero.write(isp.to_ssh_aerosol_list(mode="vectors"))
                     faero_1st.write(isp.to_ssh_aerosol_list(mode="smiles", firstRun=True))
                     faero_sml.write(isp.to_ssh_aerosol_list(mode="smiles"))
-                elif isp.RO2:
+                if isp.RO2:
                     RO2s.add(isp.name)
             # Add water
             faero.write(faer0[-1])
@@ -705,21 +737,15 @@ def to_ssh_sets(path, chem, reactions, species, tag_folder=True, tag_fake=False)
         fmol.write("\n")
 
     # Check and write RO2 species
-    RO2s_used = RO2s & RO2s_used
-    nRO2, nRO2_used = len(RO2s), len(RO2s_used)
+    nRO2_used = len(RO2s & RO2s_used)
     with open(os.path.join(ipath, f"{chem}.RO2"), "w") as f:
-        # Hearder
-        f.write(f"# {nRO2_used} out of {nRO2} RO2 species with RO2 reactions.\n")
+        f.write(f"# {nRO2_used} out of {len(RO2s)} RO2 species with RO2 reactions.\n")
         # Content
-        for s in RO2s_used:
+        for s in sorted(RO2s):
             f.write(f"{s}    {species[sps_info[s]].RO2:d}\n")
 
     n = len(reactions)
     if nrcn != n:
         print(f"Write # {nrcn} out of # {n} reactions. Find # {n-nrcn} invalid reactions in the list.")
-    if nRO2_used:
-        print(
-            f"Write # {nRO2_used} out of # {nRO2} RO2 species with RO2-RO2 reactions."
-        )  #'RO2 without RO2-RO2: ', RO2s - RO2s_used)
 
     return None

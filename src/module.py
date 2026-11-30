@@ -147,11 +147,18 @@ class Species:
             if not line.strip():
                 continue
             key, val_json = line.strip().split("\t", 1)
-            if key not in species_attr:
+            if key not in species_attr and key not in species_aliases.values() and key not in ("organic", "psat_torr"):
                 continue
             val = json.loads(val_json)
             if val is not None:
                 setattr(self, species_aliases.get(key, key), val)
+        if isinstance(self.status, bool):  # v2 used an active flag for both basic and organic species
+            active = 2 if self.name in BaseSpecies or not self.organic else 1
+            self.status = active if self.status else 0
+        self.RO2 = int(self.RO2)
+        self.non_volatile = bool(self.non_volatile)
+        if self.psat_torr and not self.psat_atm:
+            self.psat_atm = self.psat_torr / 760.0
 
     def update_based_on_smiles(self):
         """Updates various properties based on SMILES string. Only can be used before reduction."""
@@ -181,11 +188,6 @@ class Species:
         self.psat_torr = self.psat_atm * 760.0  # unit conversion
         self.dHvap_KJ = mp.get_enthalpy_vaporization(pymol, vptype) / 1000.0  # unit in KJ
 
-        # Check for non-volatility
-        if psat_nvoc and self.psat_atm < psat_nvoc:
-            print(f"species {self.name} is set to non_volatile, with P_sat = {self.psat_atm} < {psat_nvoc}")
-            self.non_volatile = True
-
         # Update type information
         self.update_flags()
         self.update_type()
@@ -205,14 +207,25 @@ class Species:
 
     def update_condensable(self, Psat_condense=psat_svoc):
         """Update the volatility of  a species based on SVOC setting. Caution!! It may change VOC to SVOC."""
-        if not self.Radical and (self.psat_atm != 0.0 and self.psat_atm <= Psat_condense):
+        if not self.Radical and self.psat_atm > 0 and (not Psat_condense or self.psat_atm <= Psat_condense):
             self.condensable = True
         else:
             self.condensable = False
+        self.non_volatile = self.condensable and psat_nvoc is not None and self.psat_atm < psat_nvoc
+
+    def set_mcm_ro2(self, member):
+        if member and not self.status:
+            raise ValueError(f"Inactive species {self.name} in the RO2 declaration")
+        if self.RO2 != int(member):
+            self.RO2 = int(member)
+            if member:
+                self.Radical = True
+                self.condensable = self.non_volatile = False
+            self.update_type(mode="group")
 
     def update_type(self, mode="none"):
         """update the type of species based on its characteristics."""
-        if not self.organic:
+        if not (self.organic or self.Radical or self.condensable):
             self.type = None
             return  # Skip inorganic species
 
@@ -231,7 +244,9 @@ class Species:
                 pass
             elif mode == "group":
                 # Additional checks for functional groups
-                itype += " ".join(self.functionalGroups)
+                itype += ",".join(
+                    k for k, n in self.functionalGroups.items() if n > 0 and k not in ("C", "H", "N", "O")
+                )
             elif mode == "vector":
                 if self.SOAPStructure != None:
                     itype += " ".join([f"{self.SOAPStructure[i]}:.1f" for i in sorted(self.SOAPStructure.keys())])
@@ -288,7 +303,7 @@ class Species:
             "30.D-03",  # surf_tens
             "1.0",  # accomod
             "1.30D-06",  # mass_dens
-            "0",  #'1' if self.non_volatile else '0',  # non_volatile
+            "1" if self.non_volatile else "0",
             "BOTH",  # partitioning
             struc,  # smiles/vector
             f"{self.psat_atm * 760.:5.2E}",  # psat_torr
@@ -487,7 +502,7 @@ class Reaction:
         self.reset_species()
 
         # Record reactants
-        parts = [s for s in rcline.strip().split(" ") if (s != "" and s != "+")]
+        parts = [s for s in rcline.split() if s != "+"]
         for s in parts:
             self.reactants[s] += 1
 
@@ -497,7 +512,7 @@ class Reaction:
             return
 
         # Products
-        parts = [i for i in pdline.strip().split(" ") if i != ""]
+        parts = pdline.split()
         n = len(parts)
         if n == 0:
             return True  # No product

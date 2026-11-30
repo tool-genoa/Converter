@@ -7,8 +7,6 @@ import os
 from parameters import (
     reaction_type,
     reaction_file,
-    species_file,
-    species_type,
     chem_id,
     output_dir,
     tag_fake,
@@ -23,13 +21,14 @@ if __name__ == "__main__":
     # Read the mechanism
     if reaction_type == "GECKO":
         print("Reading GECKO mechanism from folder:", reaction_file)
-    elif reaction_type in ("FACSMILE", "MCM"):
-        print("Reading MCM mechanism from files:", reaction_file, species_file)
-    elif reaction_type in ("SSH", "GENOA"):
-        print("Reading SSH mechanism from files:", reaction_file, species_file)
+        reactions, species = read_chem_sets(reaction_file, reaction_type=reaction_type, aero_vfile=soap_file)
+    elif reaction_type in ("FACSMILE", "MCM", "SSH", "GENOA"):
+        from parameters import species_file, species_type
+
+        print(f"Reading {reaction_type} mechanism from files:", reaction_file, species_file)
+        reactions, species = read_chem_sets(reaction_file, species_file, reaction_type, species_type, aero_vfile=soap_file)
     else:
         raise ValueError("Unknown reaction type:", reaction_type)
-    reactions, species = read_chem_sets(reaction_file, species_file, reaction_type, species_type, aero_vfile=soap_file)
 
     # Modification of the mechanism is done here if needed
     # ...

@@ -3,6 +3,7 @@
   This is a part of the GENOA algorithm.
 """
 
+from math import isfinite
 from utils import isfloat
 
 # GECKO
@@ -34,6 +35,55 @@ mcm_simple_rate_coefs = {
 
 mcm_complex_rate_coefs = {f"KMT{i:02}": i for i in range(1, 19)}  # KMT01 to KMT18
 mcm_complex_rate_coefs.update({"KFPAN": 21, "KBPAN": 22, "KBPPN": 23})
+
+# Number of coefficients before the optional ratio in GENOA v3.0.0.
+ssh_rate_lengths = {
+    "ARR": 3,
+    "PHOT": 1,
+    "PHOTOLYSIS": 11,
+    "FALLOFF": 10,
+    "EXTRA 10": 1,
+    "EXTRA 91": 3,
+    "EXTRA 92": 1,
+    "EXTRA 93": 1,
+    "EXTRA 99": 1,
+    "EXTRA 100": 3,
+    "EXTRA 200": 8,
+    "EXTRA 500": 3,
+    "EXTRA 501": 6,
+    "EXTRA 502": 3,
+    "EXTRA 550": 9,
+}
+ssh_rate_ids = {
+    "EXTRA 10": range(1, 8),
+    "EXTRA 92": mcm_simple_rate_coefs.values(),
+    "EXTRA 93": mcm_complex_rate_coefs.values(),
+    "EXTRA 99": range(1, 10),
+}
+
+
+def is_supported_ssh_kinetic(line):
+    """Return whether GENOA can read the kinetic keyword, modifiers and coefficients."""
+    words = line.split()
+    if not words or words.pop(0) != "KINETIC":
+        return False
+    if words and words[0] in ("TB", "RO2"):
+        choices = ("M", "O2", "N2", "H2", "H2O") if words[0] == "TB" else tuple("123456789")
+        if len(words) < 2 or words[1] not in choices:
+            return False
+        words = words[2:]
+    n = 2 if words and words[0] == "EXTRA" else 1
+    key, values = " ".join(words[:n]), words[n:]
+    count = ssh_rate_lengths.get(key)
+    if count is None or len(values) not in (count, count + 1):
+        return False
+    if not all(isfloat(v) and "_" not in v and isfinite(float(v)) for v in values):
+        return False
+    first = float(values[0])
+    if key in ssh_rate_ids and first not in ssh_rate_ids[key]:
+        return False
+    return key != "PHOT" or (first.is_integer() and first >= 1)
+
 
 # KMT06 = 1 + 1.40E-21 * exp(2200/T) * H2O. Write its two terms separately.
 mcm_split_rates = {
@@ -140,24 +190,30 @@ def mcm_manual_rates(kin):
                     return f"KINETIC {val} 1.0"  # Add a ratio
                 else:
                     return f"KINETIC {val}"
-            else:  # Check if there is a factor
-                res = kin.replace(key, "").strip()
-                try:  # Update factor - 1st case
-                    factor = float(eval(res[1:]))
-                except:
-                    try:  # Update factor - 2nd case
-                        factor = float(eval(res[:-1]))
-                    except:
-                        print(f"MCM maunal can not process rate sting: {kin} with key: {key} and res: {res}")
-                        return None
-            # Process factor
-            operator = res[0]
-            if operator == "*":
-                ratio = factor
-            elif operator == "/":
-                ratio = 1 / factor
-            else:
-                raise ValueError(f"Found unrecognized operator {operator} in {kin}")
+            before, _, after = kin.partition(key)
+            if before.endswith("(") and after.startswith(")"):
+                before, after = before[:-1], after[1:]
+            elif val == "EXTRA 99 4":  # A multiplier applies to the whole sum only in parentheses.
+                continue
+            if (before and not before.endswith("*")) or (after and after[0] not in "*/"):
+                continue
+            # Put the known rate in the product as 1 and read only numeric factors.
+            ratio = 1.0
+            try:
+                for term in (before + "1" + after).replace("/", "*/").split("*"):
+                    number = term[1:] if term.startswith("/") else term
+                    if number.startswith("(") and number.endswith(")"):
+                        number = number[1:-1]
+                    factor = float(number)
+                    if not isfinite(factor):
+                        return "KINETIC !!!"
+                    ratio = ratio / factor if term.startswith("/") else ratio * factor
+            except ValueError:
+                continue
+            except ZeroDivisionError:
+                return "KINETIC !!!"
+            if not isfinite(ratio):
+                return "KINETIC !!!"
 
             if "EXTRA " in val:
                 return f"KINETIC {val} {ratio:6.3E}"  # Add a ratio
@@ -240,21 +296,24 @@ def parse_kinetic_rate(kin):
         return {"TB": kin}
     # EXP(-Ea/TEMP), return Ea
     elif kin.startswith("EXP(") and kin.endswith("/TEMP)"):
-        val = kin.split("EXP(")[1].split("/TEMP")[0]
+        val = kin[len("EXP(") : -len("/TEMP)")]
         if isfloat(val):
             return {"C3": float(val) * -1}
         else:
             return {"UK": kin}
     # (TEMP/300)@(-n), return c2 = n, c1 = 1/(300 ** -n)
     elif kin.startswith("(TEMP/300)@(") and kin.endswith(")"):
-        val = kin.split("TEMP/300)@(")[1].split(")")[0]
+        val = kin[len("(TEMP/300)@(") : -1]
         if isfloat(val):
-            return {"C2": float(val), "C1": 1 / (300.0 ** float(val))}
+            try:
+                return {"C2": float(val), "C1": 1 / (300.0 ** float(val))}
+            except (OverflowError, ZeroDivisionError):
+                return {"UK": kin}
         else:
             return {"UK": kin}
     # TEMP@(n), return n
     elif kin.startswith("TEMP@(") and kin.endswith(")"):
-        val = kin.split("TEMP@(")[1].split(")")[0]
+        val = kin[len("TEMP@(") : -1]
         if isfloat(val):
             return {"C2": float(val)}
         else:
@@ -284,8 +343,6 @@ def mcm_to_ssh_kinetic_rate(kin):
     df = {}
     for val in klist:
         val = val.strip()
-        if val == "":
-            continue
         tmp = parse_kinetic_rate(val)
         for key, value in tmp.items():
             # Record new element
@@ -373,13 +430,9 @@ def gecko_to_ssh_kinetic_rate(rate_str):
         rate_type, rate_info = None, []
 
     # Get arrhenius's law coefficients
-    arrhenius = []
-    for i in rate_str.split(" "):
-        if not isfloat(i):
-            continue
-        arrhenius.append(i.strip())
-        if len(arrhenius) == 3:
-            break
+    arrhenius = rate_str.partition("T:")[0].split()
+    if len(arrhenius) != 3 or not all(isfloat(v) and isfinite(float(v)) for v in arrhenius):
+        return "KINETIC !!!"
     # Build ssh kinetic
     rate_ssh = "KINETIC "
 
@@ -390,13 +443,13 @@ def gecko_to_ssh_kinetic_rate(rate_str):
         elif rate_type in RO2s:  # Check RO2 pool index
             rate_ssh += f"{gecko_to_ssh_keywords['PERO']}{RO2s.index(rate_type)+1} "
         else:
-            raise NameError(f"Not found kinetic rate type: {rate_type}")
+            return "KINETIC !!!"
 
     # Photolysis
     if rate_type == "HV":
         # Check read len
         if len(rate_info) != 2:
-            raise ValueError(f"Invalid parameters for 'HV' type: {rate_str}")
+            return "KINETIC !!!"
 
         rate_ssh += " ".join(map(str, rate_info))  # index and ratio
 
@@ -404,7 +457,7 @@ def gecko_to_ssh_kinetic_rate(rate_str):
     elif rate_type == "FALLOFF":  # arrhenius(3) + FALLOFF(7) + ratio = 11
         # Check read len
         if len(rate_info) != 7:
-            raise ValueError(f"Invalid parameters for 'FALLOFF' type: {rate_info}")
+            return "KINETIC !!!"
 
         # Write 11 params
         rate_ssh += " ".join(map(str, arrhenius + rate_info + [1.0]))
@@ -412,10 +465,11 @@ def gecko_to_ssh_kinetic_rate(rate_str):
     elif rate_type == "EXTRA":  # arrhenius(3) + EXTRA(?) + ratio = ?
 
         # Check type
-        if rate_info[0] not in ["100", "500", "501", "502", "550"]:
-            raise NameError(f"READ EXTRA, type not found: {rate_info[0]}")
-        else:  # write type
-            rate_ssh += f"{rate_info[0]} "
+        if not rate_info or rate_info[0] not in ["100", "500", "501", "502", "550"]:
+            return "KINETIC !!!"
+        if len(arrhenius) + len(rate_info) - 1 != ssh_rate_lengths[f"EXTRA {rate_info[0]}"]:
+            return "KINETIC !!!"
+        rate_ssh += f"{rate_info[0]} "
 
         # Write the rest of params
         rate_ssh += " ".join(map(str, arrhenius + rate_info[1:] + [1.0]))
@@ -423,8 +477,8 @@ def gecko_to_ssh_kinetic_rate(rate_str):
     elif rate_type == "ISOM":  # as EXTRA 200
 
         # Check read len isom(5)
-        if len(rate_info) != 5:
-            raise ValueError(f"Expected 5 parameters for 'ISOM' type: {rate_str}")
+        if len(rate_info) != 5 or not all(isfloat(v) for v in rate_info):
+            return "KINETIC !!!"
 
         # specific case: if rate info is [0,0,0,0,1], then it is a simple rate
         rate_val = [float(i) for i in rate_info]
@@ -436,6 +490,8 @@ def gecko_to_ssh_kinetic_rate(rate_str):
             # print('ISOM find complex rate: ',rate_ssh)
     else:
         # Write 3 params
+        if rate_info:
+            return "KINETIC !!!"
         rate_ssh += " ".join(map(str, ["ARR"] + arrhenius))
 
     return rate_ssh

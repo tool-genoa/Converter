@@ -74,6 +74,16 @@ def get_functional_groups(smiles):
             functionalGroups[key] = len(tmp) * 1.0
         else:
             functionalGroups[key] = 0.0
+    rings = {"R": 0, "Rc": 0, "RC": 0, "RN": 0}
+    for ring in pymol.OBMol.GetSSSR():
+        # Match the atom indexing of the published GENOA v3.0.0 ring descriptors.
+        atoms = [pymol.OBMol.GetAtom(i + 1) for i in ring._path]
+        elements = [atom.GetAtomicNum() for atom in atoms if atom]
+        rings["R"] += 1
+        rings["Rc"] += all(atom.IsAromatic() for atom in atoms if atom)
+        rings["RC"] += all(number == 6 for number in elements)
+        rings["RN"] += any(number not in (1, 6) for number in elements)
+    functionalGroups.update((key, n) for key, n in rings.items() if n)
     return functionalGroups
 
 

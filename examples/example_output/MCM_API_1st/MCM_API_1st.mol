@@ -17,11 +17,11 @@ mass	104.06146
 condensable	true
 formula	"C3H4O4"
 smiles	"OOCC(=O)C=O"
-fgroups	{"C": 3.0, "H": 4.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 3.0, "H": 4.0, "O": 4.0, "N": 0.0, "OOH": 1}
 ratios	{"OM/OC": 2.891, "H/C": 1.333, "O/C": 1.333, "N/C": 0.0}
 psat_atm	7.448588610233799e-05
 dhvap_kj	55.83477783576501
-rdc_id	"A"
+rdc_id	"AOOH"
 note	"MCM"
 
 name	"APINANO3"
@@ -30,11 +30,11 @@ mass	215.24628
 condensable	true
 formula	"C10H17NO4"
 smiles	"O=N(=O)OC1(C)C(O)CC2CC1C2(C)C"
-fgroups	{"C": 10.0, "H": 17.0, "O": 4.0, "N": 1.0}
+fgroups	{"C": 10.0, "H": 17.0, "O": 4.0, "N": 1.0, "R": 2, "RC": 1, "RN": 1, "wN": 1}
 ratios	{"OM/OC": 1.794, "H/C": 1.7, "O/C": 0.4, "N/C": 0.1}
 psat_atm	1.5238088492109015e-07
 dhvap_kj	84.06062970656244
-rdc_id	"A"
+rdc_id	"AR,RC,RN,wN"
 note	"MCM"
 
 name	"APINAO"
@@ -43,7 +43,7 @@ mass	169.24077999999997
 radical	true
 formula	"C10H17O2"
 smiles	"OC1CC2CC(C1(C)[O])C2(C)C"
-fgroups	{"C": 10.0, "H": 17.0, "O": 2.0, "N": 0.0}
+fgroups	{"C": 10.0, "H": 17.0, "O": 2.0, "N": 0.0, "R": 2, "RC": 2}
 ratios	{"OM/OC": 1.41, "H/C": 1.7, "O/C": 0.2, "N/C": 0.0}
 psat_atm	2.3371167781650962e-05
 dhvap_kj	69.11062662664811
@@ -57,7 +57,7 @@ radical	true
 RO2	1
 formula	"C10H17O3"
 smiles	"[O]OC1(C)C(O)CC2CC1C2(C)C"
-fgroups	{"C": 10.0, "H": 17.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 10.0, "H": 17.0, "O": 3.0, "N": 0.0, "R": 2, "RC": 1, "RN": 1, "O2": 1}
 ratios	{"OM/OC": 1.544, "H/C": 1.7, "O/C": 0.3, "N/C": 0.0}
 psat_atm	2.3371167781650962e-05
 dhvap_kj	69.11062662664811
@@ -70,11 +70,11 @@ mass	186.24811999999997
 condensable	true
 formula	"C10H18O3"
 smiles	"OOC1(C)C(O)CC2CC1C2(C)C"
-fgroups	{"C": 10.0, "H": 18.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 10.0, "H": 18.0, "O": 3.0, "N": 0.0, "R": 2, "RC": 1, "RN": 1, "OOH": 1}
 ratios	{"OM/OC": 1.552, "H/C": 1.8, "O/C": 0.3, "N/C": 0.0}
 psat_atm	8.478489287603977e-08
 dhvap_kj	84.86978623224091
-rdc_id	"A"
+rdc_id	"AR,RC,RN,OOH"
 note	"MCM"
 
 name	"APINBCO"
@@ -83,11 +83,11 @@ mass	168.23284
 condensable	true
 formula	"C10H16O2"
 smiles	"O=C1CC2CC(C2(C)C)C1(C)O"
-fgroups	{"C": 10.0, "H": 16.0, "O": 2.0, "N": 0.0}
+fgroups	{"C": 10.0, "H": 16.0, "O": 2.0, "N": 0.0, "R": 2, "RC": 2, "w=": 1}
 ratios	{"OM/OC": 1.402, "H/C": 1.6, "O/C": 0.2, "N/C": 0.0}
 psat_atm	2.705322232806919e-06
 dhvap_kj	68.73449995702393
-rdc_id	"A"
+rdc_id	"AR,RC,w="
 note	"MCM"
 
 name	"APINBNO3"
@@ -96,11 +96,11 @@ mass	215.24627999999996
 condensable	true
 formula	"C10H17NO4"
 smiles	"O=N(=O)OC1CC2CC(C1(C)O)C2(C)C"
-fgroups	{"C": 10.0, "H": 17.0, "O": 4.0, "N": 1.0}
+fgroups	{"C": 10.0, "H": 17.0, "O": 4.0, "N": 1.0, "R": 2, "RC": 2, "wN": 1}
 ratios	{"OM/OC": 1.794, "H/C": 1.7, "O/C": 0.4, "N/C": 0.1}
 psat_atm	1.5238088492109015e-07
 dhvap_kj	84.06062970656244
-rdc_id	"A"
+rdc_id	"AR,RC,wN"
 note	"MCM"
 
 name	"APINBO"
@@ -109,7 +109,7 @@ mass	169.24077999999997
 radical	true
 formula	"C10H17O2"
 smiles	"[O]C1CC2CC(C1(C)O)C2(C)C"
-fgroups	{"C": 10.0, "H": 17.0, "O": 2.0, "N": 0.0}
+fgroups	{"C": 10.0, "H": 17.0, "O": 2.0, "N": 0.0, "R": 2, "RC": 2}
 ratios	{"OM/OC": 1.41, "H/C": 1.7, "O/C": 0.2, "N/C": 0.0}
 psat_atm	2.3371167781650962e-05
 dhvap_kj	69.11062662664811
@@ -123,7 +123,7 @@ radical	true
 RO2	1
 formula	"C10H17O3"
 smiles	"[O]OC1CC2CC(C1(C)O)C2(C)C"
-fgroups	{"C": 10.0, "H": 17.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 10.0, "H": 17.0, "O": 3.0, "N": 0.0, "R": 2, "RC": 2, "O2": 1}
 ratios	{"OM/OC": 1.544, "H/C": 1.7, "O/C": 0.3, "N/C": 0.0}
 psat_atm	2.3371167781650962e-05
 dhvap_kj	69.11062662664811
@@ -136,11 +136,11 @@ mass	170.24872
 condensable	true
 formula	"C10H18O2"
 smiles	"OC1CC2CC(C1(C)O)C2(C)C"
-fgroups	{"C": 10.0, "H": 18.0, "O": 2.0, "N": 0.0}
+fgroups	{"C": 10.0, "H": 18.0, "O": 2.0, "N": 0.0, "R": 2, "RC": 2}
 ratios	{"OM/OC": 1.419, "H/C": 1.8, "O/C": 0.2, "N/C": 0.0}
 psat_atm	1.5320152347143677e-07
 dhvap_kj	86.06016523311557
-rdc_id	"A"
+rdc_id	"AR,RC"
 note	"MCM"
 
 name	"APINBOO"
@@ -149,7 +149,7 @@ mass	184.23224
 radical	true
 formula	"C10H16O3"
 smiles	"[O-][O+]=CCC1CC(C(=O)C)C1(C)C"
-fgroups	{"C": 10.0, "H": 16.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 10.0, "H": 16.0, "O": 3.0, "N": 0.0, "R": 1, "RC": 1, "OO": 1, "w=": 1}
 ratios	{"OM/OC": 1.535, "H/C": 1.6, "O/C": 0.3, "N/C": 0.0}
 psat_atm	2.0806044601174594e-05
 dhvap_kj	65.97334564883738
@@ -162,11 +162,11 @@ mass	186.24811999999997
 condensable	true
 formula	"C10H18O3"
 smiles	"OOC1CC2CC(C1(C)O)C2(C)C"
-fgroups	{"C": 10.0, "H": 18.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 10.0, "H": 18.0, "O": 3.0, "N": 0.0, "R": 2, "RC": 2, "OOH": 1}
 ratios	{"OM/OC": 1.552, "H/C": 1.8, "O/C": 0.3, "N/C": 0.0}
 psat_atm	8.478489287603977e-08
 dhvap_kj	84.86978623224091
-rdc_id	"A"
+rdc_id	"AR,RC,OOH"
 note	"MCM"
 
 name	"APINCNO3"
@@ -175,11 +175,11 @@ mass	215.24628000000004
 condensable	true
 formula	"C10H17NO4"
 smiles	"O=N(=O)OC(C)(C)C1CC=C(C)C(O)C1"
-fgroups	{"C": 10.0, "H": 17.0, "O": 4.0, "N": 1.0}
+fgroups	{"C": 10.0, "H": 17.0, "O": 4.0, "N": 1.0, "R": 1, "RN": 1, "w=": 1, "wN": 1}
 ratios	{"OM/OC": 1.794, "H/C": 1.7, "O/C": 0.4, "N/C": 0.1}
 psat_atm	1.2499667092480506e-07
 dhvap_kj	87.22158346097095
-rdc_id	"A"
+rdc_id	"AR,RN,w=,wN"
 note	"MCM"
 
 name	"APINCO"
@@ -188,7 +188,7 @@ mass	169.24078
 radical	true
 formula	"C10H17O2"
 smiles	"CC1=CCC(CC1O)C(C)(C)[O]"
-fgroups	{"C": 10.0, "H": 17.0, "O": 2.0, "N": 0.0}
+fgroups	{"C": 10.0, "H": 17.0, "O": 2.0, "N": 0.0, "R": 1, "RN": 1, "w=": 1}
 ratios	{"OM/OC": 1.41, "H/C": 1.7, "O/C": 0.2, "N/C": 0.0}
 psat_atm	1.917115896684966e-05
 dhvap_kj	72.2715803810568
@@ -202,7 +202,7 @@ radical	true
 RO2	1
 formula	"C10H17O3"
 smiles	"[O]OC(C)(C)C1CC=C(C)C(O)C1"
-fgroups	{"C": 10.0, "H": 17.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 10.0, "H": 17.0, "O": 3.0, "N": 0.0, "R": 1, "RN": 1, "O2": 1, "w=": 1}
 ratios	{"OM/OC": 1.544, "H/C": 1.7, "O/C": 0.3, "N/C": 0.0}
 psat_atm	1.917115896684966e-05
 dhvap_kj	72.2715803810568
@@ -215,11 +215,11 @@ mass	170.24872
 condensable	true
 formula	"C10H18O2"
 smiles	"CC1=CCC(CC1O)C(C)(C)O"
-fgroups	{"C": 10.0, "H": 18.0, "O": 2.0, "N": 0.0}
+fgroups	{"C": 10.0, "H": 18.0, "O": 2.0, "N": 0.0, "R": 1, "RN": 1, "w=": 1}
 ratios	{"OM/OC": 1.419, "H/C": 1.8, "O/C": 0.2, "N/C": 0.0}
 psat_atm	1.2566983335511381e-07
 dhvap_kj	89.22111898752377
-rdc_id	"A"
+rdc_id	"AR,RN,w="
 note	"MCM"
 
 name	"APINCOOH"
@@ -228,11 +228,11 @@ mass	186.24812
 condensable	true
 formula	"C10H18O3"
 smiles	"OOC(C)(C)C1CC=C(C)C(O)C1"
-fgroups	{"C": 10.0, "H": 18.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 10.0, "H": 18.0, "O": 3.0, "N": 0.0, "R": 1, "RN": 1, "OOH": 1, "w=": 1}
 ratios	{"OM/OC": 1.552, "H/C": 1.8, "O/C": 0.3, "N/C": 0.0}
 psat_atm	6.954828592647497e-08
 dhvap_kj	88.03073998664941
-rdc_id	"A"
+rdc_id	"AR,RN,OOH,w="
 note	"MCM"
 
 name	"APINENE"
@@ -240,11 +240,11 @@ status	1
 mass	136.23404
 formula	"C10H16"
 smiles	"CC1=CCC2CC1C2(C)C"
-fgroups	{"C": 10.0, "H": 16.0, "O": 0.0, "N": 0.0}
+fgroups	{"C": 10.0, "H": 16.0, "O": 0.0, "N": 0.0, "R": 2, "RC": 2, "w=": 1}
 ratios	{"OM/OC": 1.135, "H/C": 1.6, "O/C": 0.0, "N/C": 0.0}
 psat_atm	0.0027792151411626075
 dhvap_kj	50.9899463222325
-rdc_id	"G"
+rdc_id	"GR,RC,w="
 note	"MCM"
 
 name	"APINOOA"
@@ -253,7 +253,7 @@ mass	184.23223999999993
 radical	true
 formula	"C10H16O3"
 smiles	"O=CCC1CC(C(=[O+][O-])C)C1(C)C"
-fgroups	{"C": 10.0, "H": 16.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 10.0, "H": 16.0, "O": 3.0, "N": 0.0, "R": 1, "RC": 1, "w=": 1}
 ratios	{"OM/OC": 1.535, "H/C": 1.6, "O/C": 0.3, "N/C": 0.0}
 psat_atm	2.0806044601174594e-05
 dhvap_kj	65.97334564883738
@@ -266,7 +266,7 @@ mass	184.23224
 radical	true
 formula	"C10H16O3"
 smiles	"[O-][O+]=CCC1CC(C(=O)C)C1(C)C"
-fgroups	{"C": 10.0, "H": 16.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 10.0, "H": 16.0, "O": 3.0, "N": 0.0, "R": 1, "RC": 1, "w=": 1}
 ratios	{"OM/OC": 1.535, "H/C": 1.6, "O/C": 0.3, "N/C": 0.0}
 psat_atm	2.0806044601174594e-05
 dhvap_kj	65.97334564883738
@@ -293,7 +293,7 @@ radical	true
 RO2	1
 formula	"C4H5O4"
 smiles	"CC(=O)C(=O)CO[O]"
-fgroups	{"C": 4.0, "H": 5.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 4.0, "H": 5.0, "O": 4.0, "N": 0.0, "O2": 1}
 ratios	{"OM/OC": 2.439, "H/C": 1.25, "O/C": 1.0, "N/C": 0.0}
 psat_atm	0.018662882689399026
 dhvap_kj	34.16174883905759
@@ -319,11 +319,11 @@ mass	118.08803999999999
 condensable	true
 formula	"C4H6O4"
 smiles	"CC(=O)C(=O)COO"
-fgroups	{"C": 4.0, "H": 6.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 4.0, "H": 6.0, "O": 4.0, "N": 0.0, "OOH": 1}
 ratios	{"OM/OC": 2.46, "H/C": 1.5, "O/C": 1.0, "N/C": 0.0}
 psat_atm	6.770438363893449e-05
 dhvap_kj	49.9209084446501
-rdc_id	"A"
+rdc_id	"AOOH"
 note	"MCM"
 
 name	"C106NO3"
@@ -332,11 +332,11 @@ mass	245.2292
 condensable	true
 formula	"C10H15NO6"
 smiles	"O=CCC(=O)CC(C(=O)C)C(C)(C)ON(=O)=O"
-fgroups	{"C": 10.0, "H": 15.0, "O": 6.0, "N": 1.0}
+fgroups	{"C": 10.0, "H": 15.0, "O": 6.0, "N": 1.0, "w=": 1, "wN": 1}
 ratios	{"OM/OC": 2.044, "H/C": 1.5, "O/C": 0.6, "N/C": 0.1}
 psat_atm	1.6524248673303822e-08
 dhvap_kj	84.87931751148497
-rdc_id	"A"
+rdc_id	"Aw=,wN"
 note	"MCM"
 
 name	"C106O"
@@ -345,7 +345,7 @@ mass	199.22369999999998
 radical	true
 formula	"C10H15O4"
 smiles	"O=CCC(=O)CC(C(=O)C)C(C)(C)[O]"
-fgroups	{"C": 10.0, "H": 15.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 10.0, "H": 15.0, "O": 4.0, "N": 0.0, "w=": 1}
 ratios	{"OM/OC": 1.66, "H/C": 1.5, "O/C": 0.4, "N/C": 0.0}
 psat_atm	2.5343794821082344e-06
 dhvap_kj	69.92931443157035
@@ -359,7 +359,7 @@ radical	true
 RO2	1
 formula	"C10H15O5"
 smiles	"O=CCC(=O)CC(C(=O)C)C(C)(C)O[O]"
-fgroups	{"C": 10.0, "H": 15.0, "O": 5.0, "N": 0.0}
+fgroups	{"C": 10.0, "H": 15.0, "O": 5.0, "N": 0.0, "O2": 1, "w=": 1}
 ratios	{"OM/OC": 1.794, "H/C": 1.5, "O/C": 0.5, "N/C": 0.0}
 psat_atm	2.5343794821082344e-06
 dhvap_kj	69.92931443157035
@@ -372,11 +372,11 @@ mass	200.23163999999997
 condensable	true
 formula	"C10H16O4"
 smiles	"O=CCC(=O)CC(C(=O)C)C(C)(C)O"
-fgroups	{"C": 10.0, "H": 16.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 10.0, "H": 16.0, "O": 4.0, "N": 0.0, "w=": 1}
 ratios	{"OM/OC": 1.669, "H/C": 1.6, "O/C": 0.4, "N/C": 0.0}
 psat_atm	1.6613239070517195e-08
 dhvap_kj	86.87885303803654
-rdc_id	"A"
+rdc_id	"Aw="
 note	"MCM"
 
 name	"C106OOH"
@@ -385,11 +385,11 @@ mass	216.23103999999998
 condensable	true
 formula	"C10H16O5"
 smiles	"O=CCC(=O)CC(C(=O)C)C(C)(C)OO"
-fgroups	{"C": 10.0, "H": 16.0, "O": 5.0, "N": 0.0}
+fgroups	{"C": 10.0, "H": 16.0, "O": 5.0, "N": 0.0, "OOH": 1, "w=": 1}
 ratios	{"OM/OC": 1.802, "H/C": 1.6, "O/C": 0.5, "N/C": 0.0}
 psat_atm	9.19411023468341e-09
 dhvap_kj	85.68847403716345
-rdc_id	"A"
+rdc_id	"AOOH,w="
 note	"MCM"
 
 name	"C107O"
@@ -398,7 +398,7 @@ mass	183.22429999999997
 radical	true
 formula	"C10H15O3"
 smiles	"O=CCC1CC([O])(C(=O)C)C1(C)C"
-fgroups	{"C": 10.0, "H": 15.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 10.0, "H": 15.0, "O": 3.0, "N": 0.0, "R": 1, "RN": 1, "w=": 1}
 ratios	{"OM/OC": 1.527, "H/C": 1.5, "O/C": 0.3, "N/C": 0.0}
 psat_atm	2.0806044601174594e-05
 dhvap_kj	65.97334564883738
@@ -412,7 +412,7 @@ radical	true
 RO2	1
 formula	"C10H15O4"
 smiles	"O=CCC1CC(O[O])(C(=O)C)C1(C)C"
-fgroups	{"C": 10.0, "H": 15.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 10.0, "H": 15.0, "O": 4.0, "N": 0.0, "R": 1, "RN": 1, "O2": 1, "w=": 1}
 ratios	{"OM/OC": 1.66, "H/C": 1.5, "O/C": 0.4, "N/C": 0.0}
 psat_atm	2.0806044601174594e-05
 dhvap_kj	65.97334564883738
@@ -425,11 +425,11 @@ mass	184.23223999999993
 condensable	true
 formula	"C10H16O3"
 smiles	"O=CCC1CC(O)(C(=O)C)C1(C)C"
-fgroups	{"C": 10.0, "H": 16.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 10.0, "H": 16.0, "O": 3.0, "N": 0.0, "R": 1, "RN": 1, "w=": 1}
 ratios	{"OM/OC": 1.535, "H/C": 1.6, "O/C": 0.3, "N/C": 0.0}
 psat_atm	1.3638675482947874e-07
 dhvap_kj	82.92288425530342
-rdc_id	"A"
+rdc_id	"AR,RN,w="
 note	"MCM"
 
 name	"C107OOH"
@@ -438,11 +438,11 @@ mass	200.23163999999997
 condensable	true
 formula	"C10H16O4"
 smiles	"O=CCC1CC(OO)(C(=O)C)C1(C)C"
-fgroups	{"C": 10.0, "H": 16.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 10.0, "H": 16.0, "O": 4.0, "N": 0.0, "R": 1, "RN": 1, "OOH": 1, "w=": 1}
 ratios	{"OM/OC": 1.669, "H/C": 1.6, "O/C": 0.4, "N/C": 0.0}
 psat_atm	7.54792520068114e-08
 dhvap_kj	81.73250525442954
-rdc_id	"A"
+rdc_id	"AR,RN,OOH,w="
 note	"MCM"
 
 name	"C108NO3"
@@ -451,11 +451,11 @@ mass	245.2292
 condensable	true
 formula	"C10H15NO6"
 smiles	"O=CCC(CC(=O)C(=O)C)C(C)(C)ON(=O)=O"
-fgroups	{"C": 10.0, "H": 15.0, "O": 6.0, "N": 1.0}
+fgroups	{"C": 10.0, "H": 15.0, "O": 6.0, "N": 1.0, "w=": 1, "wN": 1}
 ratios	{"OM/OC": 2.044, "H/C": 1.5, "O/C": 0.6, "N/C": 0.1}
 psat_atm	1.6524248673303822e-08
 dhvap_kj	84.87931751148497
-rdc_id	"A"
+rdc_id	"Aw=,wN"
 note	"MCM"
 
 name	"C108O"
@@ -464,7 +464,7 @@ mass	199.22369999999998
 radical	true
 formula	"C10H15O4"
 smiles	"O=CCC(CC(=O)C(=O)C)C(C)(C)[O]"
-fgroups	{"C": 10.0, "H": 15.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 10.0, "H": 15.0, "O": 4.0, "N": 0.0, "w=": 1}
 ratios	{"OM/OC": 1.66, "H/C": 1.5, "O/C": 0.4, "N/C": 0.0}
 psat_atm	2.5343794821082344e-06
 dhvap_kj	69.92931443157035
@@ -478,7 +478,7 @@ radical	true
 RO2	1
 formula	"C10H15O5"
 smiles	"O=CCC(CC(=O)C(=O)C)C(C)(C)O[O]"
-fgroups	{"C": 10.0, "H": 15.0, "O": 5.0, "N": 0.0}
+fgroups	{"C": 10.0, "H": 15.0, "O": 5.0, "N": 0.0, "O2": 1, "w=": 1}
 ratios	{"OM/OC": 1.794, "H/C": 1.5, "O/C": 0.5, "N/C": 0.0}
 psat_atm	2.5343794821082344e-06
 dhvap_kj	69.92931443157035
@@ -491,11 +491,11 @@ mass	200.23163999999997
 condensable	true
 formula	"C10H16O4"
 smiles	"O=CCC(CC(=O)C(=O)C)C(C)(C)O"
-fgroups	{"C": 10.0, "H": 16.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 10.0, "H": 16.0, "O": 4.0, "N": 0.0, "w=": 1}
 ratios	{"OM/OC": 1.669, "H/C": 1.6, "O/C": 0.4, "N/C": 0.0}
 psat_atm	1.6613239070517195e-08
 dhvap_kj	86.87885303803654
-rdc_id	"A"
+rdc_id	"Aw="
 note	"MCM"
 
 name	"C108OOH"
@@ -504,11 +504,11 @@ mass	216.23103999999998
 condensable	true
 formula	"C10H16O5"
 smiles	"O=CCC(CC(=O)C(=O)C)C(C)(C)OO"
-fgroups	{"C": 10.0, "H": 16.0, "O": 5.0, "N": 0.0}
+fgroups	{"C": 10.0, "H": 16.0, "O": 5.0, "N": 0.0, "OOH": 1, "w=": 1}
 ratios	{"OM/OC": 1.802, "H/C": 1.6, "O/C": 0.5, "N/C": 0.0}
 psat_atm	9.19411023468341e-09
 dhvap_kj	85.68847403716345
-rdc_id	"A"
+rdc_id	"AOOH,w="
 note	"MCM"
 
 name	"C109CO"
@@ -517,11 +517,11 @@ mass	182.21635999999995
 condensable	true
 formula	"C10H14O3"
 smiles	"O=CCC1CC(C(=O)C=O)C1(C)C"
-fgroups	{"C": 10.0, "H": 14.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 10.0, "H": 14.0, "O": 3.0, "N": 0.0, "R": 1, "RC": 1, "w=": 1}
 ratios	{"OM/OC": 1.518, "H/C": 1.4, "O/C": 0.3, "N/C": 0.0}
 psat_atm	9.967797098696082e-07
 dhvap_kj	75.8296344947591
-rdc_id	"A"
+rdc_id	"AR,RC,w="
 note	"MCM"
 
 name	"C109O"
@@ -530,7 +530,7 @@ mass	183.22429999999997
 radical	true
 formula	"C10H15O3"
 smiles	"O=CCC1CC(C(=O)C[O])C1(C)C"
-fgroups	{"C": 10.0, "H": 15.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 10.0, "H": 15.0, "O": 3.0, "N": 0.0, "R": 1, "RC": 1, "w=": 1}
 ratios	{"OM/OC": 1.527, "H/C": 1.5, "O/C": 0.3, "N/C": 0.0}
 psat_atm	2.0806044601174594e-05
 dhvap_kj	65.97334564883738
@@ -544,7 +544,7 @@ radical	true
 RO2	1
 formula	"C10H15O4"
 smiles	"[O]OCC(=O)C1CC(CC=O)C1(C)C"
-fgroups	{"C": 10.0, "H": 15.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 10.0, "H": 15.0, "O": 4.0, "N": 0.0, "R": 1, "RC": 1, "O2": 1}
 ratios	{"OM/OC": 1.66, "H/C": 1.5, "O/C": 0.4, "N/C": 0.0}
 psat_atm	2.0806044601174594e-05
 dhvap_kj	65.97334564883738
@@ -557,11 +557,11 @@ mass	184.23223999999993
 condensable	true
 formula	"C10H16O3"
 smiles	"O=CCC1CC(C(=O)CO)C1(C)C"
-fgroups	{"C": 10.0, "H": 16.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 10.0, "H": 16.0, "O": 3.0, "N": 0.0, "R": 1, "RC": 1, "w=": 1}
 ratios	{"OM/OC": 1.535, "H/C": 1.6, "O/C": 0.3, "N/C": 0.0}
 psat_atm	1.3638675482947874e-07
 dhvap_kj	82.92288425530342
-rdc_id	"A"
+rdc_id	"AR,RC,w="
 note	"MCM"
 
 name	"C109OOH"
@@ -570,11 +570,11 @@ mass	200.23163999999997
 condensable	true
 formula	"C10H16O4"
 smiles	"OOCC(=O)C1CC(CC=O)C1(C)C"
-fgroups	{"C": 10.0, "H": 16.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 10.0, "H": 16.0, "O": 4.0, "N": 0.0, "R": 1, "RC": 1, "OOH": 1}
 ratios	{"OM/OC": 1.669, "H/C": 1.6, "O/C": 0.4, "N/C": 0.0}
 psat_atm	7.54792520068114e-08
 dhvap_kj	81.73250525442954
-rdc_id	"A"
+rdc_id	"AR,RC,OOH"
 note	"MCM"
 
 name	"C10PAN2"
@@ -583,11 +583,11 @@ mass	245.2292
 condensable	true
 formula	"C10H15NO6"
 smiles	"O=N(=O)OOC(=O)CC1CC(C(=O)C)C1(C)C"
-fgroups	{"C": 10.0, "H": 15.0, "O": 6.0, "N": 1.0}
+fgroups	{"C": 10.0, "H": 15.0, "O": 6.0, "N": 1.0, "R": 1, "RC": 1, "wN": 1}
 ratios	{"OM/OC": 2.044, "H/C": 1.5, "O/C": 0.6, "N/C": 0.1}
 psat_atm	2.05324388535056e-06
 dhvap_kj	59.599032544986855
-rdc_id	"A"
+rdc_id	"AR,RC,wN"
 note	"MCM"
 
 name	"C235C6CO3H"
@@ -596,11 +596,11 @@ mass	188.13482000000005
 condensable	true
 formula	"C7H8O6"
 smiles	"OOC(=O)CC(=O)CC(=O)C(=O)C"
-fgroups	{"C": 7.0, "H": 8.0, "O": 6.0, "N": 0.0}
+fgroups	{"C": 7.0, "H": 8.0, "O": 6.0, "N": 0.0, "CO3H": 1}
 ratios	{"OM/OC": 2.24, "H/C": 1.143, "O/C": 0.857, "N/C": 0.0}
 psat_atm	4.2806154942570716e-07
 dhvap_kj	63.67452116198085
-rdc_id	"A"
+rdc_id	"ACO3H"
 note	"MCM"
 
 name	"C312COCO3"
@@ -610,7 +610,7 @@ radical	true
 RO2	1
 formula	"C4H3O5"
 smiles	"[O]OC(=O)CC(=O)C=O"
-fgroups	{"C": 4.0, "H": 3.0, "O": 5.0, "N": 0.0}
+fgroups	{"C": 4.0, "H": 3.0, "O": 5.0, "N": 0.0, "O3": 1}
 ratios	{"OM/OC": 2.73, "H/C": 0.75, "O/C": 1.25, "N/C": 0.0}
 psat_atm	0.007724134040549831
 dhvap_kj	44.394164354604165
@@ -623,11 +623,11 @@ mass	132.07156
 condensable	true
 formula	"C4H4O5"
 smiles	"OOC(=O)CC(=O)C=O"
-fgroups	{"C": 4.0, "H": 4.0, "O": 5.0, "N": 0.0}
+fgroups	{"C": 4.0, "H": 4.0, "O": 5.0, "N": 0.0, "CO3H": 1}
 ratios	{"OM/OC": 2.751, "H/C": 1.0, "O/C": 1.25, "N/C": 0.0}
 psat_atm	2.8747301198231227e-05
 dhvap_kj	61.32742497385656
-rdc_id	"A"
+rdc_id	"ACO3H"
 note	"MCM"
 
 name	"C312COPAN"
@@ -636,11 +636,11 @@ mass	177.06912
 condensable	true
 formula	"C4H3NO7"
 smiles	"O=CC(=O)CC(=O)OON(=O)=O"
-fgroups	{"C": 4.0, "H": 3.0, "O": 7.0, "N": 1.0}
+fgroups	{"C": 4.0, "H": 3.0, "O": 7.0, "N": 1.0, "PAN": 1, "w=": 1, "wN": 1}
 ratios	{"OM/OC": 3.689, "H/C": 0.75, "O/C": 1.75, "N/C": 0.25}
 psat_atm	3.651829382510033e-05
 dhvap_kj	47.87614009667597
-rdc_id	"A"
+rdc_id	"APAN,w=,wN"
 note	"MCM"
 
 name	"C33CO"
@@ -649,11 +649,11 @@ mass	86.04617999999999
 condensable	true
 formula	"C3H2O3"
 smiles	"O=CC(=O)C=O"
-fgroups	{"C": 3.0, "H": 2.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 3.0, "H": 2.0, "O": 3.0, "N": 0.0, "w=": 1}
 ratios	{"OM/OC": 2.39, "H/C": 0.667, "O/C": 1.0, "N/C": 0.0}
 psat_atm	0.000983661310419041
 dhvap_kj	49.93190707609426
-rdc_id	"A"
+rdc_id	"Aw="
 note	"MCM"
 
 name	"C3PAN2"
@@ -662,11 +662,11 @@ mass	149.05902
 condensable	true
 formula	"C3H3NO6"
 smiles	"O=CCC(=O)OON(=O)=O"
-fgroups	{"C": 3.0, "H": 3.0, "O": 6.0, "N": 1.0}
+fgroups	{"C": 3.0, "H": 3.0, "O": 6.0, "N": 1.0, "w=": 1, "wN": 1}
 ratios	{"OM/OC": 4.141, "H/C": 1.0, "O/C": 2.0, "N/C": 0.333}
 psat_atm	0.0008386060950506395
 dhvap_kj	43.93372064186822
-rdc_id	"A"
+rdc_id	"Aw=,wN"
 note	"MCM"
 
 name	"C413COOOH"
@@ -675,11 +675,11 @@ mass	118.08803999999999
 condensable	true
 formula	"C4H6O4"
 smiles	"OOCC(=O)CC=O"
-fgroups	{"C": 4.0, "H": 6.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 4.0, "H": 6.0, "O": 4.0, "N": 0.0, "OOH": 1}
 ratios	{"OM/OC": 2.46, "H/C": 1.5, "O/C": 1.0, "N/C": 0.0}
 psat_atm	2.8021273190394753e-05
 dhvap_kj	60.153323960196644
-rdc_id	"A"
+rdc_id	"AOOH"
 note	"MCM"
 
 name	"C44O"
@@ -688,7 +688,7 @@ mass	117.08009999999999
 radical	true
 formula	"C4H5O4"
 smiles	"O=CCC([O])C(=O)O"
-fgroups	{"C": 4.0, "H": 5.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 4.0, "H": 5.0, "O": 4.0, "N": 0.0, "w=": 1}
 ratios	{"OM/OC": 2.439, "H/C": 1.25, "O/C": 1.0, "N/C": 0.0}
 psat_atm	2.051993046082289e-05
 dhvap_kj	67.95040672285391
@@ -702,7 +702,7 @@ radical	true
 RO2	1
 formula	"C4H5O5"
 smiles	"O=CCC(O[O])C(=O)O"
-fgroups	{"C": 4.0, "H": 5.0, "O": 5.0, "N": 0.0}
+fgroups	{"C": 4.0, "H": 5.0, "O": 5.0, "N": 0.0, "O2": 1, "w=": 1}
 ratios	{"OM/OC": 2.772, "H/C": 1.25, "O/C": 1.25, "N/C": 0.0}
 psat_atm	2.051993046082289e-05
 dhvap_kj	67.95040672285391
@@ -715,11 +715,11 @@ mass	134.08744
 condensable	true
 formula	"C4H6O5"
 smiles	"O=CCC(OO)C(=O)O"
-fgroups	{"C": 4.0, "H": 6.0, "O": 5.0, "N": 0.0}
+fgroups	{"C": 4.0, "H": 6.0, "O": 5.0, "N": 0.0, "OOH": 1, "w=": 1}
 ratios	{"OM/OC": 2.793, "H/C": 1.5, "O/C": 1.25, "N/C": 0.0}
 psat_atm	7.444129973302365e-08
 dhvap_kj	83.7095663284467
-rdc_id	"A"
+rdc_id	"AOOH,w="
 note	"MCM"
 
 name	"C4CODIAL"
@@ -728,11 +728,11 @@ mass	100.07276
 condensable	true
 formula	"C4H4O3"
 smiles	"O=CCC(=O)C=O"
-fgroups	{"C": 4.0, "H": 4.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 4.0, "H": 4.0, "O": 3.0, "N": 0.0, "w=": 1}
 ratios	{"OM/OC": 2.085, "H/C": 1.0, "O/C": 0.75, "N/C": 0.0}
 psat_atm	0.0003700491965444761
 dhvap_kj	54.25045320052618
-rdc_id	"A"
+rdc_id	"Aw="
 note	"MCM"
 
 name	"C4PAN6"
@@ -741,11 +741,11 @@ mass	179.08500000000004
 condensable	true
 formula	"C4H5NO7"
 smiles	"O=N(=O)OOC(=O)C(O)C(=O)C"
-fgroups	{"C": 4.0, "H": 5.0, "O": 7.0, "N": 1.0}
+fgroups	{"C": 4.0, "H": 5.0, "O": 7.0, "N": 1.0, "wN": 1}
 ratios	{"OM/OC": 3.731, "H/C": 1.25, "O/C": 1.75, "N/C": 0.25}
 psat_atm	4.996702418196651e-06
 dhvap_kj	54.96938985722028
-rdc_id	"A"
+rdc_id	"AwN"
 note	"MCM"
 
 name	"C511O"
@@ -754,7 +754,7 @@ mass	115.10727999999999
 radical	true
 formula	"C5H7O3"
 smiles	"O=CCC([O])C(=O)C"
-fgroups	{"C": 5.0, "H": 7.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 5.0, "H": 7.0, "O": 3.0, "N": 0.0, "w=": 1}
 ratios	{"OM/OC": 1.918, "H/C": 1.4, "O/C": 0.6, "N/C": 0.0}
 psat_atm	0.0029057863366504324
 dhvap_kj	48.712710479035785
@@ -768,7 +768,7 @@ radical	true
 RO2	1
 formula	"C5H7O4"
 smiles	"O=CCC(O[O])C(=O)C"
-fgroups	{"C": 5.0, "H": 7.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 5.0, "H": 7.0, "O": 4.0, "N": 0.0, "O2": 1, "w=": 1}
 ratios	{"OM/OC": 2.185, "H/C": 1.4, "O/C": 0.8, "N/C": 0.0}
 psat_atm	0.0029057863366504324
 dhvap_kj	48.712710479035785
@@ -781,11 +781,11 @@ mass	132.11462
 condensable	true
 formula	"C5H8O4"
 smiles	"O=CCC(OO)C(=O)C"
-fgroups	{"C": 5.0, "H": 8.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 5.0, "H": 8.0, "O": 4.0, "N": 0.0, "OOH": 1, "w=": 1}
 ratios	{"OM/OC": 2.202, "H/C": 1.6, "O/C": 0.8, "N/C": 0.0}
 psat_atm	1.0541483659494138e-05
 dhvap_kj	64.4718700846284
-rdc_id	"A"
+rdc_id	"AOOH,w="
 note	"MCM"
 
 name	"C514NO3"
@@ -794,11 +794,11 @@ mass	161.11278000000001
 condensable	true
 formula	"C5H7NO5"
 smiles	"O=CCC(CC=O)ON(=O)=O"
-fgroups	{"C": 5.0, "H": 7.0, "O": 5.0, "N": 1.0}
+fgroups	{"C": 5.0, "H": 7.0, "O": 5.0, "N": 1.0, "w=": 1, "wN": 1}
 ratios	{"OM/OC": 2.685, "H/C": 1.4, "O/C": 1.0, "N/C": 0.2}
 psat_atm	7.841241520898897e-06
 dhvap_kj	73.89512907449617
-rdc_id	"A"
+rdc_id	"Aw=,wN"
 note	"MCM"
 
 name	"C514O"
@@ -807,7 +807,7 @@ mass	115.10727999999999
 radical	true
 formula	"C5H7O3"
 smiles	"O=CCC([O])CC=O"
-fgroups	{"C": 5.0, "H": 7.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 5.0, "H": 7.0, "O": 3.0, "N": 0.0, "w=": 1}
 ratios	{"OM/OC": 1.918, "H/C": 1.4, "O/C": 0.6, "N/C": 0.0}
 psat_atm	0.0012026375309230847
 dhvap_kj	58.94512599458265
@@ -821,7 +821,7 @@ radical	true
 RO2	1
 formula	"C5H7O4"
 smiles	"O=CCC(O[O])CC=O"
-fgroups	{"C": 5.0, "H": 7.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 5.0, "H": 7.0, "O": 4.0, "N": 0.0, "O2": 1, "w=": 1}
 ratios	{"OM/OC": 2.185, "H/C": 1.4, "O/C": 0.8, "N/C": 0.0}
 psat_atm	0.0012026375309230847
 dhvap_kj	58.94512599458265
@@ -834,11 +834,11 @@ mass	116.11522
 condensable	true
 formula	"C5H8O3"
 smiles	"O=CCC(O)CC=O"
-fgroups	{"C": 5.0, "H": 8.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 5.0, "H": 8.0, "O": 3.0, "N": 0.0, "w=": 1}
 ratios	{"OM/OC": 1.935, "H/C": 1.6, "O/C": 0.6, "N/C": 0.0}
 psat_atm	7.883470079145969e-06
 dhvap_kj	75.89466460104946
-rdc_id	"A"
+rdc_id	"Aw="
 note	"MCM"
 
 name	"C514OOH"
@@ -847,11 +847,11 @@ mass	132.11462
 condensable	true
 formula	"C5H8O4"
 smiles	"O=CCC(OO)CC=O"
-fgroups	{"C": 5.0, "H": 8.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 5.0, "H": 8.0, "O": 4.0, "N": 0.0, "OOH": 1, "w=": 1}
 ratios	{"OM/OC": 2.202, "H/C": 1.6, "O/C": 0.8, "N/C": 0.0}
 psat_atm	4.362875453235792e-06
 dhvap_kj	74.70428560017527
-rdc_id	"A"
+rdc_id	"AOOH,w="
 note	"MCM"
 
 name	"C516O"
@@ -874,7 +874,7 @@ radical	true
 RO2	1
 formula	"C5H7O6"
 smiles	"OCC(O[O])CC(=O)C(=O)O"
-fgroups	{"C": 5.0, "H": 7.0, "O": 6.0, "N": 0.0}
+fgroups	{"C": 5.0, "H": 7.0, "O": 6.0, "N": 0.0, "O2": 1}
 ratios	{"OM/OC": 2.718, "H/C": 1.4, "O/C": 1.2, "N/C": 0.0}
 psat_atm	1.2226477575103912e-07
 dhvap_kj	78.98607593820597
@@ -887,11 +887,11 @@ mass	164.11342
 condensable	true
 formula	"C5H8O6"
 smiles	"OCC(OO)CC(=O)C(=O)O"
-fgroups	{"C": 5.0, "H": 8.0, "O": 6.0, "N": 0.0}
+fgroups	{"C": 5.0, "H": 8.0, "O": 6.0, "N": 0.0, "OOH": 1}
 ratios	{"OM/OC": 2.735, "H/C": 1.6, "O/C": 1.2, "N/C": 0.0}
 psat_atm	4.4354676717111413e-10
 dhvap_kj	94.74523554379829
-rdc_id	"A"
+rdc_id	"AOOH"
 note	"MCM"
 
 name	"C5PAN9"
@@ -900,11 +900,11 @@ mass	191.09570000000002
 condensable	true
 formula	"C5H5NO7"
 smiles	"O=N(=O)OOC(=O)CC(=O)C(=O)C"
-fgroups	{"C": 5.0, "H": 5.0, "O": 7.0, "N": 1.0}
+fgroups	{"C": 5.0, "H": 5.0, "O": 7.0, "N": 1.0, "wN": 1}
 ratios	{"OM/OC": 3.185, "H/C": 1.0, "O/C": 1.4, "N/C": 0.2}
 psat_atm	3.319351764946419e-05
 dhvap_kj	41.962270705561046
-rdc_id	"A"
+rdc_id	"AwN"
 note	"MCM"
 
 name	"C614CO"
@@ -926,11 +926,11 @@ mass	191.13876
 condensable	true
 formula	"C6H9NO6"
 smiles	"OCC(ON(=O)=O)CC(=O)C(=O)C"
-fgroups	{"C": 6.0, "H": 9.0, "O": 6.0, "N": 1.0}
+fgroups	{"C": 6.0, "H": 9.0, "O": 6.0, "N": 1.0, "wN": 1}
 ratios	{"OM/OC": 2.655, "H/C": 1.5, "O/C": 1.0, "N/C": 0.167}
 psat_atm	1.1288577694448572e-07
 dhvap_kj	74.69838277430217
-rdc_id	"A"
+rdc_id	"AwN"
 note	"MCM"
 
 name	"C614O"
@@ -953,7 +953,7 @@ radical	true
 RO2	1
 formula	"C6H9O5"
 smiles	"OCC(O[O])CC(=O)C(=O)C"
-fgroups	{"C": 6.0, "H": 9.0, "O": 5.0, "N": 0.0}
+fgroups	{"C": 6.0, "H": 9.0, "O": 5.0, "N": 0.0, "O2": 1}
 ratios	{"OM/OC": 2.238, "H/C": 1.5, "O/C": 0.833, "N/C": 0.0}
 psat_atm	1.731367050728052e-05
 dhvap_kj	59.74837969438802
@@ -979,11 +979,11 @@ mass	162.1406
 condensable	true
 formula	"C6H10O5"
 smiles	"OCC(OO)CC(=O)C(=O)C"
-fgroups	{"C": 6.0, "H": 10.0, "O": 5.0, "N": 0.0}
+fgroups	{"C": 6.0, "H": 10.0, "O": 5.0, "N": 0.0, "OOH": 1}
 ratios	{"OM/OC": 2.252, "H/C": 1.667, "O/C": 0.833, "N/C": 0.0}
 psat_atm	6.280977112334694e-08
 dhvap_kj	75.50753929998048
-rdc_id	"A"
+rdc_id	"AOOH"
 note	"MCM"
 
 name	"C621O"
@@ -1006,7 +1006,7 @@ radical	true
 RO2	1
 formula	"C6H9O6"
 smiles	"OCC(O[O])CC(=O)C(=O)CO"
-fgroups	{"C": 6.0, "H": 9.0, "O": 6.0, "N": 0.0}
+fgroups	{"C": 6.0, "H": 9.0, "O": 6.0, "N": 0.0, "O2": 1}
 ratios	{"OM/OC": 2.46, "H/C": 1.5, "O/C": 1.0, "N/C": 0.0}
 psat_atm	1.1349371684714841e-07
 dhvap_kj	76.69791830085467
@@ -1019,11 +1019,11 @@ mass	178.14000000000001
 condensable	true
 formula	"C6H10O6"
 smiles	"OCC(OO)CC(=O)C(=O)CO"
-fgroups	{"C": 6.0, "H": 10.0, "O": 6.0, "N": 0.0}
+fgroups	{"C": 6.0, "H": 10.0, "O": 6.0, "N": 0.0, "OOH": 1}
 ratios	{"OM/OC": 2.474, "H/C": 1.667, "O/C": 1.0, "N/C": 0.0}
 psat_atm	4.1172750608310857e-10
 dhvap_kj	92.4570779064479
-rdc_id	"A"
+rdc_id	"AOOH"
 note	"MCM"
 
 name	"C716O"
@@ -1032,7 +1032,7 @@ mass	157.14396
 radical	true
 formula	"C7H9O4"
 smiles	"O=CCC(=O)CC([O])C(=O)C"
-fgroups	{"C": 7.0, "H": 9.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 7.0, "H": 9.0, "O": 4.0, "N": 0.0, "w=": 1}
 ratios	{"OM/OC": 1.871, "H/C": 1.286, "O/C": 0.571, "N/C": 0.0}
 psat_atm	4.760252798567251e-05
 dhvap_kj	56.97367605827485
@@ -1046,7 +1046,7 @@ radical	true
 RO2	1
 formula	"C7H9O5"
 smiles	"O=CCC(=O)CC(O[O])C(=O)C"
-fgroups	{"C": 7.0, "H": 9.0, "O": 5.0, "N": 0.0}
+fgroups	{"C": 7.0, "H": 9.0, "O": 5.0, "N": 0.0, "O2": 1, "w=": 1}
 ratios	{"OM/OC": 2.061, "H/C": 1.286, "O/C": 0.714, "N/C": 0.0}
 psat_atm	4.760252798567251e-05
 dhvap_kj	56.97367605827485
@@ -1059,11 +1059,11 @@ mass	158.1519
 condensable	true
 formula	"C7H10O4"
 smiles	"O=CCC(=O)CC(O)C(=O)C"
-fgroups	{"C": 7.0, "H": 10.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 7.0, "H": 10.0, "O": 4.0, "N": 0.0, "w=": 1}
 ratios	{"OM/OC": 1.883, "H/C": 1.429, "O/C": 0.571, "N/C": 0.0}
 psat_atm	3.12041737778392e-07
 dhvap_kj	73.92321466474199
-rdc_id	"A"
+rdc_id	"Aw="
 note	"MCM"
 
 name	"C716OOH"
@@ -1072,11 +1072,11 @@ mass	174.1513
 condensable	true
 formula	"C7H10O5"
 smiles	"O=CCC(=O)CC(OO)C(=O)C"
-fgroups	{"C": 7.0, "H": 10.0, "O": 5.0, "N": 0.0}
+fgroups	{"C": 7.0, "H": 10.0, "O": 5.0, "N": 0.0, "OOH": 1, "w=": 1}
 ratios	{"OM/OC": 2.073, "H/C": 1.429, "O/C": 0.714, "N/C": 0.0}
 psat_atm	1.7269035392671477e-07
 dhvap_kj	72.73283566386748
-rdc_id	"A"
+rdc_id	"AOOH,w="
 note	"MCM"
 
 name	"C717NO3"
@@ -1085,11 +1085,11 @@ mass	203.14946000000003
 condensable	true
 formula	"C7H9NO6"
 smiles	"O=CCC(ON(=O)=O)CC(=O)C(=O)C"
-fgroups	{"C": 7.0, "H": 9.0, "O": 6.0, "N": 1.0}
+fgroups	{"C": 7.0, "H": 9.0, "O": 6.0, "N": 1.0, "w=": 1, "wN": 1}
 ratios	{"OM/OC": 2.418, "H/C": 1.286, "O/C": 0.857, "N/C": 0.143}
 psat_atm	3.103702564932471e-07
 dhvap_kj	71.92367913818885
-rdc_id	"A"
+rdc_id	"Aw=,wN"
 note	"MCM"
 
 name	"C717O"
@@ -1098,7 +1098,7 @@ mass	157.14396
 radical	true
 formula	"C7H9O4"
 smiles	"O=CCC([O])CC(=O)C(=O)C"
-fgroups	{"C": 7.0, "H": 9.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 7.0, "H": 9.0, "O": 4.0, "N": 0.0, "w=": 1}
 ratios	{"OM/OC": 1.871, "H/C": 1.286, "O/C": 0.571, "N/C": 0.0}
 psat_atm	4.760252798567251e-05
 dhvap_kj	56.97367605827485
@@ -1112,7 +1112,7 @@ radical	true
 RO2	1
 formula	"C7H9O5"
 smiles	"O=CCC(O[O])CC(=O)C(=O)C"
-fgroups	{"C": 7.0, "H": 9.0, "O": 5.0, "N": 0.0}
+fgroups	{"C": 7.0, "H": 9.0, "O": 5.0, "N": 0.0, "O2": 1, "w=": 1}
 ratios	{"OM/OC": 2.061, "H/C": 1.286, "O/C": 0.714, "N/C": 0.0}
 psat_atm	4.760252798567251e-05
 dhvap_kj	56.97367605827485
@@ -1125,11 +1125,11 @@ mass	158.1519
 condensable	true
 formula	"C7H10O4"
 smiles	"O=CCC(O)CC(=O)C(=O)C"
-fgroups	{"C": 7.0, "H": 10.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 7.0, "H": 10.0, "O": 4.0, "N": 0.0, "w=": 1}
 ratios	{"OM/OC": 1.883, "H/C": 1.429, "O/C": 0.571, "N/C": 0.0}
 psat_atm	3.12041737778392e-07
 dhvap_kj	73.92321466474199
-rdc_id	"A"
+rdc_id	"Aw="
 note	"MCM"
 
 name	"C717OOH"
@@ -1138,11 +1138,11 @@ mass	174.1513
 condensable	true
 formula	"C7H10O5"
 smiles	"O=CCC(OO)CC(=O)C(=O)C"
-fgroups	{"C": 7.0, "H": 10.0, "O": 5.0, "N": 0.0}
+fgroups	{"C": 7.0, "H": 10.0, "O": 5.0, "N": 0.0, "OOH": 1, "w=": 1}
 ratios	{"OM/OC": 2.073, "H/C": 1.429, "O/C": 0.714, "N/C": 0.0}
 psat_atm	1.7269035392671477e-07
 dhvap_kj	72.73283566386748
-rdc_id	"A"
+rdc_id	"AOOH,w="
 note	"MCM"
 
 name	"C719NO3"
@@ -1151,11 +1151,11 @@ mass	205.16534000000004
 condensable	true
 formula	"C7H11NO6"
 smiles	"O=C1CC(O)C(C)(ON(=O)=O)C(O)C1"
-fgroups	{"C": 7.0, "H": 11.0, "O": 6.0, "N": 1.0}
+fgroups	{"C": 7.0, "H": 11.0, "O": 6.0, "N": 1.0, "R": 1, "RN": 1, "w=": 1, "wN": 1}
 ratios	{"OM/OC": 2.442, "H/C": 1.571, "O/C": 0.857, "N/C": 0.143}
 psat_atm	2.2853549075013412e-09
 dhvap_kj	92.01049872246763
-rdc_id	"A"
+rdc_id	"AR,RN,w=,wN"
 note	"MCM"
 
 name	"C719O"
@@ -1164,7 +1164,7 @@ mass	159.15984
 radical	true
 formula	"C7H11O4"
 smiles	"O=C1CC(O)C(C)([O])C(O)C1"
-fgroups	{"C": 7.0, "H": 11.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 7.0, "H": 11.0, "O": 4.0, "N": 0.0, "R": 1, "RN": 1, "w=": 1}
 ratios	{"OM/OC": 1.895, "H/C": 1.571, "O/C": 0.571, "N/C": 0.0}
 psat_atm	3.505125528801853e-07
 dhvap_kj	77.06049564255301
@@ -1178,7 +1178,7 @@ radical	true
 RO2	1
 formula	"C7H11O5"
 smiles	"[O]OC1(C)C(O)CC(=O)CC1O"
-fgroups	{"C": 7.0, "H": 11.0, "O": 5.0, "N": 0.0}
+fgroups	{"C": 7.0, "H": 11.0, "O": 5.0, "N": 0.0, "R": 1, "RN": 1, "O2": 1}
 ratios	{"OM/OC": 2.085, "H/C": 1.571, "O/C": 0.714, "N/C": 0.0}
 psat_atm	3.505125528801853e-07
 dhvap_kj	77.06049564255301
@@ -1191,11 +1191,11 @@ mass	160.16778000000002
 condensable	true
 formula	"C7H12O4"
 smiles	"O=C1CC(O)C(C)(O)C(O)C1"
-fgroups	{"C": 7.0, "H": 12.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 7.0, "H": 12.0, "O": 4.0, "N": 0.0, "R": 1, "RN": 1, "w=": 1}
 ratios	{"OM/OC": 1.907, "H/C": 1.714, "O/C": 0.571, "N/C": 0.0}
 psat_atm	2.2976625557952382e-09
 dhvap_kj	94.01003424902
-rdc_id	"A"
+rdc_id	"AR,RN,w="
 note	"MCM"
 
 name	"C719OOH"
@@ -1204,11 +1204,11 @@ mass	176.16718
 condensable	true
 formula	"C7H12O5"
 smiles	"OOC1(C)C(O)CC(=O)CC1O"
-fgroups	{"C": 7.0, "H": 12.0, "O": 5.0, "N": 0.0}
+fgroups	{"C": 7.0, "H": 12.0, "O": 5.0, "N": 0.0, "R": 1, "RN": 1, "OOH": 1}
 ratios	{"OM/OC": 2.097, "H/C": 1.714, "O/C": 0.714, "N/C": 0.0}
 psat_atm	1.2715739977266434e-09
 dhvap_kj	92.81965524814578
-rdc_id	"A"
+rdc_id	"AR,RN,OOH"
 note	"MCM"
 
 name	"C720NO3"
@@ -1217,11 +1217,11 @@ mass	173.16654000000003
 condensable	true
 formula	"C7H11NO4"
 smiles	"O=N(=O)OC1CC=C(C)C(O)C1"
-fgroups	{"C": 7.0, "H": 11.0, "O": 4.0, "N": 1.0}
+fgroups	{"C": 7.0, "H": 11.0, "O": 4.0, "N": 1.0, "R": 1, "RN": 1, "w=": 1, "wN": 1}
 ratios	{"OM/OC": 2.062, "H/C": 1.571, "O/C": 0.571, "N/C": 0.143}
 psat_atm	2.3477768691783496e-06
 dhvap_kj	74.26594508767529
-rdc_id	"A"
+rdc_id	"AR,RN,w=,wN"
 note	"MCM"
 
 name	"C720O"
@@ -1230,7 +1230,7 @@ mass	127.16104
 radical	true
 formula	"C7H11O2"
 smiles	"CC1=CCC([O])CC1O"
-fgroups	{"C": 7.0, "H": 11.0, "O": 2.0, "N": 0.0}
+fgroups	{"C": 7.0, "H": 11.0, "O": 2.0, "N": 0.0, "R": 1, "RN": 1, "w=": 1}
 ratios	{"OM/OC": 1.514, "H/C": 1.571, "O/C": 0.286, "N/C": 0.0}
 psat_atm	0.00036008641865979885
 dhvap_kj	59.31594200776178
@@ -1244,7 +1244,7 @@ radical	true
 RO2	1
 formula	"C7H11O3"
 smiles	"[O]OC1CC=C(C)C(O)C1"
-fgroups	{"C": 7.0, "H": 11.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 7.0, "H": 11.0, "O": 3.0, "N": 0.0, "R": 1, "RN": 1, "O2": 1, "w=": 1}
 ratios	{"OM/OC": 1.704, "H/C": 1.571, "O/C": 0.429, "N/C": 0.0}
 psat_atm	0.00036008641865979885
 dhvap_kj	59.31594200776178
@@ -1257,11 +1257,11 @@ mass	128.16898
 condensable	true
 formula	"C7H12O2"
 smiles	"CC1=CCC(O)CC1O"
-fgroups	{"C": 7.0, "H": 12.0, "O": 2.0, "N": 0.0}
+fgroups	{"C": 7.0, "H": 12.0, "O": 2.0, "N": 0.0, "R": 1, "RN": 1, "w=": 1}
 ratios	{"OM/OC": 1.526, "H/C": 1.714, "O/C": 0.286, "N/C": 0.0}
 psat_atm	2.3604206873807524e-06
 dhvap_kj	76.26548061422827
-rdc_id	"A"
+rdc_id	"AR,RN,w="
 note	"MCM"
 
 name	"C720OOH"
@@ -1270,11 +1270,11 @@ mass	144.16837999999998
 condensable	true
 formula	"C7H12O3"
 smiles	"OOC1CC=C(C)C(O)C1"
-fgroups	{"C": 7.0, "H": 12.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 7.0, "H": 12.0, "O": 3.0, "N": 0.0, "R": 1, "RN": 1, "OOH": 1, "w=": 1}
 ratios	{"OM/OC": 1.716, "H/C": 1.714, "O/C": 0.429, "N/C": 0.0}
 psat_atm	1.3063056462312184e-06
 dhvap_kj	75.07510161335469
-rdc_id	"A"
+rdc_id	"AR,RN,OOH,w="
 note	"MCM"
 
 name	"C721CHO"
@@ -1283,11 +1283,11 @@ mass	156.17908
 condensable	true
 formula	"C8H12O3"
 smiles	"O=CC1CC(C(=O)O)C1(C)C"
-fgroups	{"C": 8.0, "H": 12.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 8.0, "H": 12.0, "O": 3.0, "N": 0.0, "R": 1, "RC": 1, "w=": 1}
 ratios	{"OM/OC": 1.627, "H/C": 1.5, "O/C": 0.375, "N/C": 0.0}
 psat_atm	3.9056008522470065e-07
 dhvap_kj	80.89249576822294
-rdc_id	"A"
+rdc_id	"AR,RC,w="
 note	"MCM"
 
 name	"C721CO3"
@@ -1297,7 +1297,7 @@ radical	true
 RO2	1
 formula	"C8H11O5"
 smiles	"[O]OC(=O)C1CC(C(=O)O)C1(C)C"
-fgroups	{"C": 8.0, "H": 11.0, "O": 5.0, "N": 0.0}
+fgroups	{"C": 8.0, "H": 11.0, "O": 5.0, "N": 0.0, "R": 1, "RC": 1, "O3": 1}
 ratios	{"OM/OC": 1.95, "H/C": 1.375, "O/C": 0.625, "N/C": 0.0}
 psat_atm	8.152263205364248e-06
 dhvap_kj	71.03620692230092
@@ -1310,11 +1310,11 @@ mass	188.17787999999996
 condensable	true
 formula	"C8H12O5"
 smiles	"OOC(=O)C1CC(C(=O)O)C1(C)C"
-fgroups	{"C": 8.0, "H": 12.0, "O": 5.0, "N": 0.0}
+fgroups	{"C": 8.0, "H": 12.0, "O": 5.0, "N": 0.0, "R": 1, "RC": 1, "CO3H": 1}
 ratios	{"OM/OC": 1.96, "H/C": 1.5, "O/C": 0.625, "N/C": 0.0}
 psat_atm	3.0340691212963814e-08
 dhvap_kj	87.96946754155314
-rdc_id	"A"
+rdc_id	"AR,RC,CO3H"
 note	"MCM"
 
 name	"C721O"
@@ -1323,7 +1323,7 @@ mass	143.16044
 radical	true
 formula	"C7H11O3"
 smiles	"OC(=O)C1CC([O])C1(C)C"
-fgroups	{"C": 7.0, "H": 11.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 7.0, "H": 11.0, "O": 3.0, "N": 0.0, "R": 1, "RN": 1}
 ratios	{"OM/OC": 1.704, "H/C": 1.571, "O/C": 0.429, "N/C": 0.0}
 psat_atm	2.1670269743460137e-05
 dhvap_kj	66.71766079786913
@@ -1337,7 +1337,7 @@ radical	true
 RO2	1
 formula	"C7H11O4"
 smiles	"[O]OC1CC(C(=O)O)C1(C)C"
-fgroups	{"C": 7.0, "H": 11.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 7.0, "H": 11.0, "O": 4.0, "N": 0.0, "R": 1, "RC": 1, "O2": 1}
 ratios	{"OM/OC": 1.895, "H/C": 1.571, "O/C": 0.571, "N/C": 0.0}
 psat_atm	2.1670269743460137e-05
 dhvap_kj	66.71766079786913
@@ -1350,11 +1350,11 @@ mass	160.16778
 condensable	true
 formula	"C7H12O4"
 smiles	"OOC1CC(C(=O)O)C1(C)C"
-fgroups	{"C": 7.0, "H": 12.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 7.0, "H": 12.0, "O": 4.0, "N": 0.0, "R": 1, "RC": 1, "OOH": 1}
 ratios	{"OM/OC": 1.907, "H/C": 1.714, "O/C": 0.571, "N/C": 0.0}
 psat_atm	7.861444990509512e-08
 dhvap_kj	82.47682040346206
-rdc_id	"A"
+rdc_id	"AR,RC,OOH"
 note	"MCM"
 
 name	"C721PAN"
@@ -1363,11 +1363,11 @@ mass	233.17544000000004
 condensable	true
 formula	"C8H11NO7"
 smiles	"O=N(=O)OOC(=O)C1CC(C(=O)O)C1(C)C"
-fgroups	{"C": 8.0, "H": 11.0, "O": 7.0, "N": 1.0}
+fgroups	{"C": 8.0, "H": 11.0, "O": 7.0, "N": 1.0, "R": 1, "RC": 1, "PAN": 1, "wN": 1}
 ratios	{"OM/OC": 2.429, "H/C": 1.375, "O/C": 0.875, "N/C": 0.125}
 psat_atm	3.8542410257273996e-08
 dhvap_kj	74.5181826643727
-rdc_id	"A"
+rdc_id	"AR,RC,PAN,wN"
 note	"MCM"
 
 name	"C722O"
@@ -1376,7 +1376,7 @@ mass	159.15984
 radical	true
 formula	"C7H11O4"
 smiles	"O=CCC(C(=O)O)C(C)(C)[O]"
-fgroups	{"C": 7.0, "H": 11.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 7.0, "H": 11.0, "O": 4.0, "N": 0.0, "w=": 1}
 ratios	{"OM/OC": 1.895, "H/C": 1.571, "O/C": 0.571, "N/C": 0.0}
 psat_atm	1.0924901036736965e-06
 dhvap_kj	80.90604509614943
@@ -1390,7 +1390,7 @@ radical	true
 RO2	1
 formula	"C7H11O5"
 smiles	"O=CCC(C(=O)O)C(C)(C)O[O]"
-fgroups	{"C": 7.0, "H": 11.0, "O": 5.0, "N": 0.0}
+fgroups	{"C": 7.0, "H": 11.0, "O": 5.0, "N": 0.0, "O2": 1, "w=": 1}
 ratios	{"OM/OC": 2.085, "H/C": 1.571, "O/C": 0.714, "N/C": 0.0}
 psat_atm	1.0924901036736965e-06
 dhvap_kj	80.90604509614943
@@ -1403,11 +1403,11 @@ mass	176.16718
 condensable	true
 formula	"C7H12O5"
 smiles	"O=CCC(C(=O)O)C(C)(C)OO"
-fgroups	{"C": 7.0, "H": 12.0, "O": 5.0, "N": 0.0}
+fgroups	{"C": 7.0, "H": 12.0, "O": 5.0, "N": 0.0, "OOH": 1, "w=": 1}
 ratios	{"OM/OC": 2.097, "H/C": 1.714, "O/C": 0.714, "N/C": 0.0}
 psat_atm	3.963287469136703e-09
 dhvap_kj	96.66520470174173
-rdc_id	"A"
+rdc_id	"AOOH,w="
 note	"MCM"
 
 name	"C7PAN3"
@@ -1416,11 +1416,11 @@ mass	233.13238000000007
 condensable	true
 formula	"C7H7NO8"
 smiles	"O=C(OON(=O)=O)CC(=O)CC(=O)C(=O)C"
-fgroups	{"C": 7.0, "H": 7.0, "O": 8.0, "N": 1.0}
+fgroups	{"C": 7.0, "H": 7.0, "O": 8.0, "N": 1.0, "w=": 1, "wN": 1}
 ratios	{"OM/OC": 2.775, "H/C": 1.0, "O/C": 1.143, "N/C": 0.143}
 psat_atm	5.43775477543521e-07
 dhvap_kj	50.223236284799796
-rdc_id	"A"
+rdc_id	"Aw=,wN"
 note	"MCM"
 
 name	"C810NO3"
@@ -1429,11 +1429,11 @@ mass	203.19252
 condensable	true
 formula	"C8H13NO5"
 smiles	"O=CCC(CC=O)C(C)(C)ON(=O)=O"
-fgroups	{"C": 8.0, "H": 13.0, "O": 5.0, "N": 1.0}
+fgroups	{"C": 8.0, "H": 13.0, "O": 5.0, "N": 1.0, "w=": 1, "wN": 1}
 ratios	{"OM/OC": 2.117, "H/C": 1.625, "O/C": 0.625, "N/C": 0.125}
 psat_atm	4.174711399949709e-07
 dhvap_kj	86.85076744779181
-rdc_id	"A"
+rdc_id	"Aw=,wN"
 note	"MCM"
 
 name	"C810O"
@@ -1442,7 +1442,7 @@ mass	157.18702
 radical	true
 formula	"C8H13O3"
 smiles	"O=CCC(CC=O)C(C)(C)[O]"
-fgroups	{"C": 8.0, "H": 13.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 8.0, "H": 13.0, "O": 3.0, "N": 0.0, "w=": 1}
 ratios	{"OM/OC": 1.637, "H/C": 1.625, "O/C": 0.375, "N/C": 0.0}
 psat_atm	6.402894996883682e-05
 dhvap_kj	71.9007643678775
@@ -1456,7 +1456,7 @@ radical	true
 RO2	1
 formula	"C8H13O4"
 smiles	"O=CCC(CC=O)C(C)(C)O[O]"
-fgroups	{"C": 8.0, "H": 13.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 8.0, "H": 13.0, "O": 4.0, "N": 0.0, "O2": 1, "w=": 1}
 ratios	{"OM/OC": 1.804, "H/C": 1.625, "O/C": 0.5, "N/C": 0.0}
 psat_atm	6.402894996883682e-05
 dhvap_kj	71.9007643678775
@@ -1469,11 +1469,11 @@ mass	158.19495999999998
 condensable	true
 formula	"C8H14O3"
 smiles	"O=CCC(CC=O)C(C)(C)O"
-fgroups	{"C": 8.0, "H": 14.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 8.0, "H": 14.0, "O": 3.0, "N": 0.0, "w=": 1}
 ratios	{"OM/OC": 1.648, "H/C": 1.75, "O/C": 0.375, "N/C": 0.0}
 psat_atm	4.1971940696962997e-07
 dhvap_kj	88.8503029743451
-rdc_id	"A"
+rdc_id	"Aw="
 note	"MCM"
 
 name	"C810OOH"
@@ -1482,11 +1482,11 @@ mass	174.19436
 condensable	true
 formula	"C8H14O4"
 smiles	"O=CCC(CC=O)C(C)(C)OO"
-fgroups	{"C": 8.0, "H": 14.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 8.0, "H": 14.0, "O": 4.0, "N": 0.0, "OOH": 1, "w=": 1}
 ratios	{"OM/OC": 1.815, "H/C": 1.75, "O/C": 0.5, "N/C": 0.0}
 psat_atm	2.3228140394145538e-07
 dhvap_kj	87.65992397347
-rdc_id	"A"
+rdc_id	"AOOH,w="
 note	"MCM"
 
 name	"C811CO3"
@@ -1496,7 +1496,7 @@ radical	true
 RO2	1
 formula	"C9H13O5"
 smiles	"[O]OC(=O)CC1CC(C(=O)O)C1(C)C"
-fgroups	{"C": 9.0, "H": 13.0, "O": 5.0, "N": 0.0}
+fgroups	{"C": 9.0, "H": 13.0, "O": 5.0, "N": 0.0, "R": 1, "RC": 1, "O3": 1}
 ratios	{"OM/OC": 1.863, "H/C": 1.444, "O/C": 0.556, "N/C": 0.0}
 psat_atm	3.0668467054773157e-06
 dhvap_kj	75.35475304673255
@@ -1509,11 +1509,11 @@ mass	202.20445999999998
 condensable	true
 formula	"C9H14O5"
 smiles	"OOC(=O)CC1CC(C(=O)O)C1(C)C"
-fgroups	{"C": 9.0, "H": 14.0, "O": 5.0, "N": 0.0}
+fgroups	{"C": 9.0, "H": 14.0, "O": 5.0, "N": 0.0, "R": 1, "RC": 1, "CO3H": 1}
 ratios	{"OM/OC": 1.872, "H/C": 1.556, "O/C": 0.556, "N/C": 0.0}
 psat_atm	1.141403884349012e-08
 dhvap_kj	92.28801366598587
-rdc_id	"A"
+rdc_id	"AR,RC,CO3H"
 note	"MCM"
 
 name	"C811NO3"
@@ -1522,11 +1522,11 @@ mass	203.19252
 condensable	true
 formula	"C8H13NO5"
 smiles	"O=N(=O)OCC1CC(C(=O)O)C1(C)C"
-fgroups	{"C": 8.0, "H": 13.0, "O": 5.0, "N": 1.0}
+fgroups	{"C": 8.0, "H": 13.0, "O": 5.0, "N": 1.0, "R": 1, "RC": 1, "wN": 1}
 ratios	{"OM/OC": 2.117, "H/C": 1.625, "O/C": 0.625, "N/C": 0.125}
 psat_atm	5.3153059913350136e-08
 dhvap_kj	85.98621000221475
-rdc_id	"A"
+rdc_id	"AR,RC,wN"
 note	"MCM"
 
 name	"C811O"
@@ -1535,7 +1535,7 @@ mass	157.18702000000002
 radical	true
 formula	"C8H13O3"
 smiles	"[O]CC1CC(C(=O)O)C1(C)C"
-fgroups	{"C": 8.0, "H": 13.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 8.0, "H": 13.0, "O": 3.0, "N": 0.0, "R": 1, "RC": 1}
 ratios	{"OM/OC": 1.637, "H/C": 1.625, "O/C": 0.375, "N/C": 0.0}
 psat_atm	8.152263205364248e-06
 dhvap_kj	71.03620692230092
@@ -1549,7 +1549,7 @@ radical	true
 RO2	1
 formula	"C8H13O4"
 smiles	"[O]OCC1CC(C(=O)O)C1(C)C"
-fgroups	{"C": 8.0, "H": 13.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 8.0, "H": 13.0, "O": 4.0, "N": 0.0, "R": 1, "RC": 1, "O2": 1}
 ratios	{"OM/OC": 1.804, "H/C": 1.625, "O/C": 0.5, "N/C": 0.0}
 psat_atm	8.152263205364248e-06
 dhvap_kj	71.03620692230092
@@ -1562,11 +1562,11 @@ mass	158.19495999999998
 condensable	true
 formula	"C8H14O3"
 smiles	"OCC1CC(C(=O)O)C1(C)C"
-fgroups	{"C": 8.0, "H": 14.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 8.0, "H": 14.0, "O": 3.0, "N": 0.0, "R": 1, "RC": 1}
 ratios	{"OM/OC": 1.648, "H/C": 1.75, "O/C": 0.375, "N/C": 0.0}
 psat_atm	5.343931268092244e-08
 dhvap_kj	87.9857455287679
-rdc_id	"A"
+rdc_id	"AR,RC"
 note	"MCM"
 
 name	"C811OOH"
@@ -1575,11 +1575,11 @@ mass	174.19435999999996
 condensable	true
 formula	"C8H14O4"
 smiles	"OOCC1CC(C(=O)O)C1(C)C"
-fgroups	{"C": 8.0, "H": 14.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 8.0, "H": 14.0, "O": 4.0, "N": 0.0, "R": 1, "RC": 1, "OOH": 1}
 ratios	{"OM/OC": 1.815, "H/C": 1.75, "O/C": 0.5, "N/C": 0.0}
 psat_atm	2.957442131354486e-08
 dhvap_kj	86.79536652789389
-rdc_id	"A"
+rdc_id	"AR,RC,OOH"
 note	"MCM"
 
 name	"C811PAN"
@@ -1588,11 +1588,11 @@ mass	247.20202
 condensable	true
 formula	"C9H13NO7"
 smiles	"O=N(=O)OOC(=O)CC1CC(C(=O)O)C1(C)C"
-fgroups	{"C": 9.0, "H": 13.0, "O": 7.0, "N": 1.0}
+fgroups	{"C": 9.0, "H": 13.0, "O": 7.0, "N": 1.0, "R": 1, "RC": 1, "PAN": 1, "wN": 1}
 ratios	{"OM/OC": 2.289, "H/C": 1.444, "O/C": 0.778, "N/C": 0.111}
 psat_atm	1.4499490624995734e-08
 dhvap_kj	78.83672878880418
-rdc_id	"A"
+rdc_id	"AR,RC,PAN,wN"
 note	"MCM"
 
 name	"C812O"
@@ -1601,7 +1601,7 @@ mass	173.18641999999994
 radical	true
 formula	"C8H13O4"
 smiles	"OCC1CC([O])(C(=O)O)C1(C)C"
-fgroups	{"C": 8.0, "H": 13.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 8.0, "H": 13.0, "O": 4.0, "N": 0.0, "R": 1, "RN": 1}
 ratios	{"OM/OC": 1.804, "H/C": 1.625, "O/C": 0.5, "N/C": 0.0}
 psat_atm	5.343931268092244e-08
 dhvap_kj	87.9857455287679
@@ -1615,7 +1615,7 @@ radical	true
 RO2	1
 formula	"C8H13O5"
 smiles	"OCC1CC(O[O])(C(=O)O)C1(C)C"
-fgroups	{"C": 8.0, "H": 13.0, "O": 5.0, "N": 0.0}
+fgroups	{"C": 8.0, "H": 13.0, "O": 5.0, "N": 0.0, "R": 1, "RN": 1, "O2": 1}
 ratios	{"OM/OC": 1.971, "H/C": 1.625, "O/C": 0.625, "N/C": 0.0}
 psat_atm	5.343931268092244e-08
 dhvap_kj	87.9857455287679
@@ -1628,11 +1628,11 @@ mass	174.19435999999996
 condensable	true
 formula	"C8H14O4"
 smiles	"OCC1CC(O)(C(=O)O)C1(C)C"
-fgroups	{"C": 8.0, "H": 14.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 8.0, "H": 14.0, "O": 4.0, "N": 0.0, "R": 1, "RN": 1}
 ratios	{"OM/OC": 1.815, "H/C": 1.75, "O/C": 0.5, "N/C": 0.0}
 psat_atm	3.5030274021701174e-10
 dhvap_kj	104.93528413523516
-rdc_id	"A"
+rdc_id	"AR,RN"
 note	"MCM"
 
 name	"C812OOH"
@@ -1641,11 +1641,11 @@ mass	190.19375999999994
 condensable	true
 formula	"C8H14O5"
 smiles	"OCC1CC(OO)(C(=O)O)C1(C)C"
-fgroups	{"C": 8.0, "H": 14.0, "O": 5.0, "N": 0.0}
+fgroups	{"C": 8.0, "H": 14.0, "O": 5.0, "N": 0.0, "R": 1, "RN": 1, "OOH": 1}
 ratios	{"OM/OC": 1.981, "H/C": 1.75, "O/C": 0.625, "N/C": 0.0}
 psat_atm	1.9386478430823212e-10
 dhvap_kj	103.74490513436005
-rdc_id	"A"
+rdc_id	"AR,RN,OOH"
 note	"MCM"
 
 name	"C813NO3"
@@ -1654,11 +1654,11 @@ mass	235.19131999999996
 condensable	true
 formula	"C8H13NO7"
 smiles	"OCC(CC(=O)C(=O)O)C(C)(C)ON(=O)=O"
-fgroups	{"C": 8.0, "H": 13.0, "O": 7.0, "N": 1.0}
+fgroups	{"C": 8.0, "H": 13.0, "O": 7.0, "N": 1.0, "wN": 1}
 ratios	{"OM/OC": 2.45, "H/C": 1.625, "O/C": 0.875, "N/C": 0.125}
 psat_atm	4.244172828602685e-11
 dhvap_kj	106.89171739141517
-rdc_id	"A"
+rdc_id	"AwN"
 note	"MCM"
 
 name	"C813O"
@@ -1681,7 +1681,7 @@ radical	true
 RO2	1
 formula	"C8H13O6"
 smiles	"OCC(CC(=O)C(=O)O)C(C)(C)O[O]"
-fgroups	{"C": 8.0, "H": 13.0, "O": 6.0, "N": 0.0}
+fgroups	{"C": 8.0, "H": 13.0, "O": 6.0, "N": 0.0, "O2": 1}
 ratios	{"OM/OC": 2.137, "H/C": 1.625, "O/C": 0.75, "N/C": 0.0}
 psat_atm	6.509430321458188e-09
 dhvap_kj	91.94171431150117
@@ -1707,11 +1707,11 @@ mass	206.19315999999995
 condensable	true
 formula	"C8H14O6"
 smiles	"OCC(CC(=O)C(=O)O)C(C)(C)OO"
-fgroups	{"C": 8.0, "H": 14.0, "O": 6.0, "N": 0.0}
+fgroups	{"C": 8.0, "H": 14.0, "O": 6.0, "N": 0.0, "OOH": 1}
 ratios	{"OM/OC": 2.148, "H/C": 1.75, "O/C": 0.75, "N/C": 0.0}
 psat_atm	2.3614624551289405e-11
 dhvap_kj	107.70087391709363
-rdc_id	"A"
+rdc_id	"AOOH"
 note	"MCM"
 
 name	"C85CO3"
@@ -1721,7 +1721,7 @@ radical	true
 RO2	1
 formula	"C9H13O4"
 smiles	"[O]OC(=O)C1CC(C(=O)C)C1(C)C"
-fgroups	{"C": 9.0, "H": 13.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 9.0, "H": 13.0, "O": 4.0, "N": 0.0, "R": 1, "RC": 1, "O3": 1}
 ratios	{"OM/OC": 1.715, "H/C": 1.444, "O/C": 0.444, "N/C": 0.0}
 psat_atm	0.0011544256975018704
 dhvap_kj	51.798510678483424
@@ -1734,11 +1734,11 @@ mass	186.20505999999995
 condensable	true
 formula	"C9H14O4"
 smiles	"OOC(=O)C1CC(C(=O)C)C1(C)C"
-fgroups	{"C": 9.0, "H": 14.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 9.0, "H": 14.0, "O": 4.0, "N": 0.0, "R": 1, "RC": 1, "CO3H": 1}
 ratios	{"OM/OC": 1.724, "H/C": 1.556, "O/C": 0.444, "N/C": 0.0}
 psat_atm	4.296484636703996e-06
 dhvap_kj	68.7317712977358
-rdc_id	"A"
+rdc_id	"AR,RC,CO3H"
 note	"MCM"
 
 name	"C85O"
@@ -1747,7 +1747,7 @@ mass	141.18761999999998
 radical	true
 formula	"C8H13O2"
 smiles	"CC(=O)C1CC([O])C1(C)C"
-fgroups	{"C": 8.0, "H": 13.0, "O": 2.0, "N": 0.0}
+fgroups	{"C": 8.0, "H": 13.0, "O": 2.0, "N": 0.0, "R": 1, "RN": 1}
 ratios	{"OM/OC": 1.471, "H/C": 1.625, "O/C": 0.25, "N/C": 0.0}
 psat_atm	0.003068683583128992
 dhvap_kj	47.479964554051335
@@ -1761,7 +1761,7 @@ radical	true
 RO2	1
 formula	"C8H13O3"
 smiles	"[O]OC1CC(C(=O)C)C1(C)C"
-fgroups	{"C": 8.0, "H": 13.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 8.0, "H": 13.0, "O": 3.0, "N": 0.0, "R": 1, "RC": 1, "O2": 1}
 ratios	{"OM/OC": 1.637, "H/C": 1.625, "O/C": 0.375, "N/C": 0.0}
 psat_atm	0.003068683583128992
 dhvap_kj	47.479964554051335
@@ -1774,11 +1774,11 @@ mass	158.19495999999998
 condensable	true
 formula	"C8H14O3"
 smiles	"OOC1CC(C(=O)C)C1(C)C"
-fgroups	{"C": 8.0, "H": 14.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 8.0, "H": 14.0, "O": 3.0, "N": 0.0, "R": 1, "RC": 1, "OOH": 1}
 ratios	{"OM/OC": 1.648, "H/C": 1.75, "O/C": 0.375, "N/C": 0.0}
 psat_atm	1.1132435113932306e-05
 dhvap_kj	63.23912415964396
-rdc_id	"A"
+rdc_id	"AR,RC,OOH"
 note	"MCM"
 
 name	"C86O"
@@ -1787,7 +1787,7 @@ mass	157.18702
 radical	true
 formula	"C8H13O3"
 smiles	"O=CCC(C(=O)C)C(C)(C)[O]"
-fgroups	{"C": 8.0, "H": 13.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 8.0, "H": 13.0, "O": 3.0, "N": 0.0, "w=": 1}
 ratios	{"OM/OC": 1.637, "H/C": 1.625, "O/C": 0.375, "N/C": 0.0}
 psat_atm	0.000154705339876357
 dhvap_kj	61.668348852331434
@@ -1801,7 +1801,7 @@ radical	true
 RO2	1
 formula	"C8H13O4"
 smiles	"O=CCC(C(=O)C)C(C)(C)O[O]"
-fgroups	{"C": 8.0, "H": 13.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 8.0, "H": 13.0, "O": 4.0, "N": 0.0, "O2": 1, "w=": 1}
 ratios	{"OM/OC": 1.804, "H/C": 1.625, "O/C": 0.5, "N/C": 0.0}
 psat_atm	0.000154705339876357
 dhvap_kj	61.668348852331434
@@ -1814,11 +1814,11 @@ mass	174.19436
 condensable	true
 formula	"C8H14O4"
 smiles	"O=CCC(C(=O)C)C(C)(C)OO"
-fgroups	{"C": 8.0, "H": 14.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 8.0, "H": 14.0, "O": 4.0, "N": 0.0, "OOH": 1, "w=": 1}
 ratios	{"OM/OC": 1.815, "H/C": 1.75, "O/C": 0.5, "N/C": 0.0}
 psat_atm	5.612332165561042e-07
 dhvap_kj	77.42750845792376
-rdc_id	"A"
+rdc_id	"AOOH,w="
 note	"MCM"
 
 name	"C89CO2"
@@ -1827,7 +1827,7 @@ mass	169.19771999999995
 radical	true
 formula	"C9H13O3"
 smiles	"O=CCC1CC(C(=O)[O])C1(C)C"
-fgroups	{"C": 9.0, "H": 13.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 9.0, "H": 13.0, "O": 3.0, "N": 0.0, "R": 1, "RC": 1, "O2": 1, "w=": 1}
 ratios	{"OM/OC": 1.567, "H/C": 1.444, "O/C": 0.333, "N/C": 0.0}
 psat_atm	0.00047779000574357713
 dhvap_kj	62.03092619403011
@@ -1840,11 +1840,11 @@ mass	170.20565999999997
 condensable	true
 formula	"C9H14O3"
 smiles	"O=CCC1CC(C(=O)O)C1(C)C"
-fgroups	{"C": 9.0, "H": 14.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 9.0, "H": 14.0, "O": 3.0, "N": 0.0, "R": 1, "RC": 1, "CO2H": 1, "w=": 1}
 ratios	{"OM/OC": 1.576, "H/C": 1.556, "O/C": 0.333, "N/C": 0.0}
 psat_atm	1.4692704105458282e-07
 dhvap_kj	85.21104189265505
-rdc_id	"A"
+rdc_id	"AR,RC,CO2H,w="
 note	"MCM"
 
 name	"C89CO3"
@@ -1854,7 +1854,7 @@ radical	true
 RO2	1
 formula	"C9H13O4"
 smiles	"O=CCC1CC(C(=O)O[O])C1(C)C"
-fgroups	{"C": 9.0, "H": 13.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 9.0, "H": 13.0, "O": 4.0, "N": 0.0, "R": 1, "RC": 1, "O3": 1, "w=": 1}
 ratios	{"OM/OC": 1.715, "H/C": 1.444, "O/C": 0.444, "N/C": 0.0}
 psat_atm	0.00047779000574357713
 dhvap_kj	62.03092619403011
@@ -1867,11 +1867,11 @@ mass	186.20505999999995
 condensable	true
 formula	"C9H14O4"
 smiles	"O=CCC1CC(C(=O)OO)C1(C)C"
-fgroups	{"C": 9.0, "H": 14.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 9.0, "H": 14.0, "O": 4.0, "N": 0.0, "R": 1, "RC": 1, "CO3H": 1, "w=": 1}
 ratios	{"OM/OC": 1.724, "H/C": 1.556, "O/C": 0.444, "N/C": 0.0}
 psat_atm	1.7782152837468927e-06
 dhvap_kj	78.96418681328234
-rdc_id	"A"
+rdc_id	"AR,RC,CO3H,w="
 note	"MCM"
 
 name	"C89NO3"
@@ -1880,11 +1880,11 @@ mass	187.19311999999996
 condensable	true
 formula	"C8H13NO4"
 smiles	"O=CCC1CC(ON(=O)=O)C1(C)C"
-fgroups	{"C": 8.0, "H": 13.0, "O": 4.0, "N": 1.0}
+fgroups	{"C": 8.0, "H": 13.0, "O": 4.0, "N": 1.0, "R": 1, "RN": 1, "w=": 1, "wN": 1}
 ratios	{"OM/OC": 1.95, "H/C": 1.625, "O/C": 0.5, "N/C": 0.125}
 psat_atm	8.280818456276768e-06
 dhvap_kj	72.662383149512
-rdc_id	"A"
+rdc_id	"AR,RN,w=,wN"
 note	"MCM"
 
 name	"C89O"
@@ -1893,7 +1893,7 @@ mass	141.18761999999998
 radical	true
 formula	"C8H13O2"
 smiles	"O=CCC1CC([O])C1(C)C"
-fgroups	{"C": 8.0, "H": 13.0, "O": 2.0, "N": 0.0}
+fgroups	{"C": 8.0, "H": 13.0, "O": 2.0, "N": 0.0, "R": 1, "RN": 1, "w=": 1}
 ratios	{"OM/OC": 1.471, "H/C": 1.625, "O/C": 0.25, "N/C": 0.0}
 psat_atm	0.0012700569209271638
 dhvap_kj	57.71238006959803
@@ -1907,7 +1907,7 @@ radical	true
 RO2	1
 formula	"C8H13O3"
 smiles	"O=CCC1CC(O[O])C1(C)C"
-fgroups	{"C": 8.0, "H": 13.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 8.0, "H": 13.0, "O": 3.0, "N": 0.0, "R": 1, "RN": 1, "O2": 1, "w=": 1}
 ratios	{"OM/OC": 1.637, "H/C": 1.625, "O/C": 0.375, "N/C": 0.0}
 psat_atm	0.0012700569209271638
 dhvap_kj	57.71238006959803
@@ -1920,11 +1920,11 @@ mass	142.19556
 condensable	true
 formula	"C8H14O2"
 smiles	"O=CCC1CC(O)C1(C)C"
-fgroups	{"C": 8.0, "H": 14.0, "O": 2.0, "N": 0.0}
+fgroups	{"C": 8.0, "H": 14.0, "O": 2.0, "N": 0.0, "R": 1, "RN": 1, "w=": 1}
 ratios	{"OM/OC": 1.481, "H/C": 1.75, "O/C": 0.25, "N/C": 0.0}
 psat_atm	8.325414330996696e-06
 dhvap_kj	74.6619186760639
-rdc_id	"A"
+rdc_id	"AR,RN,w="
 note	"MCM"
 
 name	"C89OOH"
@@ -1933,11 +1933,11 @@ mass	158.19495999999998
 condensable	true
 formula	"C8H14O3"
 smiles	"O=CCC1CC(OO)C1(C)C"
-fgroups	{"C": 8.0, "H": 14.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 8.0, "H": 14.0, "O": 3.0, "N": 0.0, "R": 1, "RN": 1, "OOH": 1, "w=": 1}
 ratios	{"OM/OC": 1.648, "H/C": 1.75, "O/C": 0.375, "N/C": 0.0}
 psat_atm	4.607456546173358e-06
 dhvap_kj	73.47153967519047
-rdc_id	"A"
+rdc_id	"AR,RN,OOH,w="
 note	"MCM"
 
 name	"C89PAN"
@@ -1946,11 +1946,11 @@ mass	231.20261999999997
 condensable	true
 formula	"C9H13NO6"
 smiles	"O=CCC1CC(C(=O)OON(=O)=O)C1(C)C"
-fgroups	{"C": 9.0, "H": 13.0, "O": 6.0, "N": 1.0}
+fgroups	{"C": 9.0, "H": 13.0, "O": 6.0, "N": 1.0, "R": 1, "RC": 1, "PAN": 1, "w=": 1, "wN": 1}
 ratios	{"OM/OC": 2.141, "H/C": 1.444, "O/C": 0.667, "N/C": 0.111}
 psat_atm	2.2589038104261606e-06
 dhvap_kj	65.51290193610144
-rdc_id	"A"
+rdc_id	"AR,RC,PAN,w=,wN"
 note	"MCM"
 
 name	"C920CO3"
@@ -1960,7 +1960,7 @@ radical	true
 RO2	1
 formula	"C10H15O5"
 smiles	"[O]OC(=O)CC1CC(C(=O)CO)C1(C)C"
-fgroups	{"C": 10.0, "H": 15.0, "O": 5.0, "N": 0.0}
+fgroups	{"C": 10.0, "H": 15.0, "O": 5.0, "N": 0.0, "R": 1, "RC": 1, "O3": 1}
 ratios	{"OM/OC": 1.794, "H/C": 1.5, "O/C": 0.5, "N/C": 0.0}
 psat_atm	2.8468365436158502e-06
 dhvap_kj	73.06659540938172
@@ -1973,11 +1973,11 @@ mass	216.23104
 condensable	true
 formula	"C10H16O5"
 smiles	"OOC(=O)CC1CC(C(=O)CO)C1(C)C"
-fgroups	{"C": 10.0, "H": 16.0, "O": 5.0, "N": 0.0}
+fgroups	{"C": 10.0, "H": 16.0, "O": 5.0, "N": 0.0, "R": 1, "RC": 1, "CO3H": 1}
 ratios	{"OM/OC": 1.802, "H/C": 1.6, "O/C": 0.5, "N/C": 0.0}
 psat_atm	1.0595215871685033e-08
 dhvap_kj	89.99985602863453
-rdc_id	"A"
+rdc_id	"AR,RC,CO3H"
 note	"MCM"
 
 name	"C920O"
@@ -1986,7 +1986,7 @@ mass	171.21359999999999
 radical	true
 formula	"C9H15O3"
 smiles	"OCC(=O)C1CC(C[O])C1(C)C"
-fgroups	{"C": 9.0, "H": 15.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 9.0, "H": 15.0, "O": 3.0, "N": 0.0, "R": 1, "RC": 1}
 ratios	{"OM/OC": 1.585, "H/C": 1.667, "O/C": 0.333, "N/C": 0.0}
 psat_atm	7.567434252503186e-06
 dhvap_kj	68.74804928495008
@@ -2000,7 +2000,7 @@ radical	true
 RO2	1
 formula	"C9H15O4"
 smiles	"[O]OCC1CC(C(=O)CO)C1(C)C"
-fgroups	{"C": 9.0, "H": 15.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 9.0, "H": 15.0, "O": 4.0, "N": 0.0, "R": 1, "RC": 1, "O2": 1}
 ratios	{"OM/OC": 1.733, "H/C": 1.667, "O/C": 0.444, "N/C": 0.0}
 psat_atm	7.567434252503186e-06
 dhvap_kj	68.74804928495008
@@ -2013,11 +2013,11 @@ mass	188.22093999999998
 condensable	true
 formula	"C9H16O4"
 smiles	"OOCC1CC(C(=O)CO)C1(C)C"
-fgroups	{"C": 9.0, "H": 16.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 9.0, "H": 16.0, "O": 4.0, "N": 0.0, "R": 1, "RC": 1, "OOH": 1}
 ratios	{"OM/OC": 1.743, "H/C": 1.778, "O/C": 0.444, "N/C": 0.0}
 psat_atm	2.745280460263048e-08
 dhvap_kj	84.5072088905427
-rdc_id	"A"
+rdc_id	"AR,RC,OOH"
 note	"MCM"
 
 name	"C920PAN"
@@ -2026,11 +2026,11 @@ mass	261.22860000000003
 condensable	true
 formula	"C10H15NO7"
 smiles	"OCC(=O)C1CC(CC(=O)OON(=O)=O)C1(C)C"
-fgroups	{"C": 10.0, "H": 15.0, "O": 7.0, "N": 1.0}
+fgroups	{"C": 10.0, "H": 15.0, "O": 7.0, "N": 1.0, "R": 1, "RC": 1, "PAN": 1, "wN": 1}
 ratios	{"OM/OC": 2.177, "H/C": 1.5, "O/C": 0.7, "N/C": 0.1}
 psat_atm	1.3459322796060195e-08
 dhvap_kj	76.54857115145333
-rdc_id	"A"
+rdc_id	"AR,RC,PAN,wN"
 note	"MCM"
 
 name	"C921O"
@@ -2039,7 +2039,7 @@ mass	187.21299999999997
 radical	true
 formula	"C9H15O4"
 smiles	"OCC(=O)C1([O])CC(CO)C1(C)C"
-fgroups	{"C": 9.0, "H": 15.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 9.0, "H": 15.0, "O": 4.0, "N": 0.0, "R": 1, "RN": 1}
 ratios	{"OM/OC": 1.733, "H/C": 1.667, "O/C": 0.444, "N/C": 0.0}
 psat_atm	4.960567084558115e-08
 dhvap_kj	85.6975878914169
@@ -2053,7 +2053,7 @@ radical	true
 RO2	1
 formula	"C9H15O5"
 smiles	"OCC(=O)C1(O[O])CC(CO)C1(C)C"
-fgroups	{"C": 9.0, "H": 15.0, "O": 5.0, "N": 0.0}
+fgroups	{"C": 9.0, "H": 15.0, "O": 5.0, "N": 0.0, "R": 1, "RN": 1, "O2": 1}
 ratios	{"OM/OC": 1.882, "H/C": 1.667, "O/C": 0.556, "N/C": 0.0}
 psat_atm	4.960567084558115e-08
 dhvap_kj	85.6975878914169
@@ -2066,11 +2066,11 @@ mass	204.22033999999996
 condensable	true
 formula	"C9H16O5"
 smiles	"OCC(=O)C1(OO)CC(CO)C1(C)C"
-fgroups	{"C": 9.0, "H": 16.0, "O": 5.0, "N": 0.0}
+fgroups	{"C": 9.0, "H": 16.0, "O": 5.0, "N": 0.0, "R": 1, "RN": 1, "OOH": 1}
 ratios	{"OM/OC": 1.891, "H/C": 1.778, "O/C": 0.556, "N/C": 0.0}
 psat_atm	1.7995726734668302e-10
 dhvap_kj	101.45674749700936
-rdc_id	"A"
+rdc_id	"AR,RN,OOH"
 note	"MCM"
 
 name	"C922O"
@@ -2093,7 +2093,7 @@ radical	true
 RO2	1
 formula	"C9H15O6"
 smiles	"OCC(=O)C(=O)CC(CO)C(C)(C)O[O]"
-fgroups	{"C": 9.0, "H": 15.0, "O": 6.0, "N": 0.0}
+fgroups	{"C": 9.0, "H": 15.0, "O": 6.0, "N": 0.0, "O2": 1}
 ratios	{"OM/OC": 2.03, "H/C": 1.667, "O/C": 0.667, "N/C": 0.0}
 psat_atm	6.042455295907569e-09
 dhvap_kj	89.65355667415018
@@ -2106,11 +2106,11 @@ mass	220.21973999999997
 condensable	true
 formula	"C9H16O6"
 smiles	"OCC(=O)C(=O)CC(CO)C(C)(C)OO"
-fgroups	{"C": 9.0, "H": 16.0, "O": 6.0, "N": 0.0}
+fgroups	{"C": 9.0, "H": 16.0, "O": 6.0, "N": 0.0, "OOH": 1}
 ratios	{"OM/OC": 2.039, "H/C": 1.778, "O/C": 0.667, "N/C": 0.0}
 psat_atm	2.1920553125890727e-11
 dhvap_kj	105.41271627974263
-rdc_id	"A"
+rdc_id	"AOOH"
 note	"MCM"
 
 name	"C96CO3"
@@ -2120,7 +2120,7 @@ radical	true
 RO2	1
 formula	"C10H15O4"
 smiles	"[O]OC(=O)CC1CC(C(=O)C)C1(C)C"
-fgroups	{"C": 10.0, "H": 15.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 10.0, "H": 15.0, "O": 4.0, "N": 0.0, "R": 1, "RC": 1, "O3": 1}
 ratios	{"OM/OC": 1.66, "H/C": 1.5, "O/C": 0.4, "N/C": 0.0}
 psat_atm	0.0004342900318493568
 dhvap_kj	56.11705680291535
@@ -2133,11 +2133,11 @@ mass	201.2197
 condensable	true
 formula	"C9H15NO4"
 smiles	"O=N(=O)OCC1CC(C(=O)C)C1(C)C"
-fgroups	{"C": 9.0, "H": 15.0, "O": 4.0, "N": 1.0}
+fgroups	{"C": 9.0, "H": 15.0, "O": 4.0, "N": 1.0, "R": 1, "RC": 1, "wN": 1}
 ratios	{"OM/OC": 1.863, "H/C": 1.667, "O/C": 0.444, "N/C": 0.111}
 psat_atm	7.52689857025863e-06
 dhvap_kj	66.74851375839695
-rdc_id	"A"
+rdc_id	"AR,RC,wN"
 note	"MCM"
 
 name	"C96O"
@@ -2146,7 +2146,7 @@ mass	155.2142
 radical	true
 formula	"C9H15O2"
 smiles	"[O]CC1CC(C(=O)C)C1(C)C"
-fgroups	{"C": 9.0, "H": 15.0, "O": 2.0, "N": 0.0}
+fgroups	{"C": 9.0, "H": 15.0, "O": 2.0, "N": 0.0, "R": 1, "RC": 1}
 ratios	{"OM/OC": 1.437, "H/C": 1.667, "O/C": 0.222, "N/C": 0.0}
 psat_atm	0.0011544256975018704
 dhvap_kj	51.798510678483424
@@ -2160,7 +2160,7 @@ radical	true
 RO2	1
 formula	"C9H15O3"
 smiles	"[O]OCC1CC(C(=O)C)C1(C)C"
-fgroups	{"C": 9.0, "H": 15.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 9.0, "H": 15.0, "O": 3.0, "N": 0.0, "R": 1, "RC": 1, "O2": 1}
 ratios	{"OM/OC": 1.585, "H/C": 1.667, "O/C": 0.333, "N/C": 0.0}
 psat_atm	0.0011544256975018704
 dhvap_kj	51.798510678483424
@@ -2173,11 +2173,11 @@ mass	156.22213999999997
 condensable	true
 formula	"C9H16O2"
 smiles	"OCC1CC(C(=O)C)C1(C)C"
-fgroups	{"C": 9.0, "H": 16.0, "O": 2.0, "N": 0.0}
+fgroups	{"C": 9.0, "H": 16.0, "O": 2.0, "N": 0.0, "R": 1, "RC": 1}
 ratios	{"OM/OC": 1.447, "H/C": 1.778, "O/C": 0.222, "N/C": 0.0}
 psat_atm	7.567434252503186e-06
 dhvap_kj	68.74804928495008
-rdc_id	"A"
+rdc_id	"AR,RC"
 note	"MCM"
 
 name	"C96OOH"
@@ -2186,11 +2186,11 @@ mass	172.22153999999995
 condensable	true
 formula	"C9H16O3"
 smiles	"OOCC1CC(C(=O)C)C1(C)C"
-fgroups	{"C": 9.0, "H": 16.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 9.0, "H": 16.0, "O": 3.0, "N": 0.0, "R": 1, "RC": 1, "OOH": 1}
 ratios	{"OM/OC": 1.595, "H/C": 1.778, "O/C": 0.333, "N/C": 0.0}
 psat_atm	4.187974687892588e-06
 dhvap_kj	67.55767028407557
-rdc_id	"A"
+rdc_id	"AR,RC,OOH"
 note	"MCM"
 
 name	"C97O"
@@ -2199,7 +2199,7 @@ mass	171.21359999999993
 radical	true
 formula	"C9H15O3"
 smiles	"OCC1CC([O])(C(=O)C)C1(C)C"
-fgroups	{"C": 9.0, "H": 15.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 9.0, "H": 15.0, "O": 3.0, "N": 0.0, "R": 1, "RN": 1}
 ratios	{"OM/OC": 1.585, "H/C": 1.667, "O/C": 0.333, "N/C": 0.0}
 psat_atm	7.567434252503186e-06
 dhvap_kj	68.74804928495008
@@ -2213,7 +2213,7 @@ radical	true
 RO2	1
 formula	"C9H15O4"
 smiles	"OCC1CC(O[O])(C(=O)C)C1(C)C"
-fgroups	{"C": 9.0, "H": 15.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 9.0, "H": 15.0, "O": 4.0, "N": 0.0, "R": 1, "RN": 1, "O2": 1}
 ratios	{"OM/OC": 1.733, "H/C": 1.667, "O/C": 0.444, "N/C": 0.0}
 psat_atm	7.567434252503186e-06
 dhvap_kj	68.74804928495008
@@ -2226,11 +2226,11 @@ mass	172.22153999999995
 condensable	true
 formula	"C9H16O3"
 smiles	"OCC1CC(O)(C(=O)C)C1(C)C"
-fgroups	{"C": 9.0, "H": 16.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 9.0, "H": 16.0, "O": 3.0, "N": 0.0, "R": 1, "RN": 1}
 ratios	{"OM/OC": 1.595, "H/C": 1.778, "O/C": 0.333, "N/C": 0.0}
 psat_atm	4.960567084558115e-08
 dhvap_kj	85.6975878914169
-rdc_id	"A"
+rdc_id	"AR,RN"
 note	"MCM"
 
 name	"C97OOH"
@@ -2239,11 +2239,11 @@ mass	188.22093999999993
 condensable	true
 formula	"C9H16O4"
 smiles	"OCC1CC(OO)(C(=O)C)C1(C)C"
-fgroups	{"C": 9.0, "H": 16.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 9.0, "H": 16.0, "O": 4.0, "N": 0.0, "R": 1, "RN": 1, "OOH": 1}
 ratios	{"OM/OC": 1.743, "H/C": 1.778, "O/C": 0.444, "N/C": 0.0}
 psat_atm	2.745280460263048e-08
 dhvap_kj	84.5072088905427
-rdc_id	"A"
+rdc_id	"AR,RN,OOH"
 note	"MCM"
 
 name	"C98NO3"
@@ -2252,11 +2252,11 @@ mass	233.21849999999995
 condensable	true
 formula	"C9H15NO6"
 smiles	"OCC(CC(=O)C(=O)C)C(C)(C)ON(=O)=O"
-fgroups	{"C": 9.0, "H": 15.0, "O": 6.0, "N": 1.0}
+fgroups	{"C": 9.0, "H": 15.0, "O": 6.0, "N": 1.0, "wN": 1}
 ratios	{"OM/OC": 2.159, "H/C": 1.667, "O/C": 0.667, "N/C": 0.111}
 psat_atm	6.010088308672629e-09
 dhvap_kj	87.65402114759705
-rdc_id	"A"
+rdc_id	"AwN"
 note	"MCM"
 
 name	"C98O"
@@ -2279,7 +2279,7 @@ radical	true
 RO2	1
 formula	"C9H15O5"
 smiles	"OCC(CC(=O)C(=O)C)C(C)(C)O[O]"
-fgroups	{"C": 9.0, "H": 15.0, "O": 5.0, "N": 0.0}
+fgroups	{"C": 9.0, "H": 15.0, "O": 5.0, "N": 0.0, "O2": 1}
 ratios	{"OM/OC": 1.882, "H/C": 1.667, "O/C": 0.556, "N/C": 0.0}
 psat_atm	9.217874165599133e-07
 dhvap_kj	72.7040180676835
@@ -2305,11 +2305,11 @@ mass	204.22033999999994
 condensable	true
 formula	"C9H16O5"
 smiles	"OCC(CC(=O)C(=O)C)C(C)(C)OO"
-fgroups	{"C": 9.0, "H": 16.0, "O": 5.0, "N": 0.0}
+fgroups	{"C": 9.0, "H": 16.0, "O": 5.0, "N": 0.0, "OOH": 1}
 ratios	{"OM/OC": 1.891, "H/C": 1.778, "O/C": 0.556, "N/C": 0.0}
 psat_atm	3.344019781025821e-09
 dhvap_kj	88.46317767327581
-rdc_id	"A"
+rdc_id	"AOOH"
 note	"MCM"
 
 name	"C9PAN2"
@@ -2318,11 +2318,11 @@ mass	231.20262000000002
 condensable	true
 formula	"C9H13NO6"
 smiles	"O=N(=O)OOC(=O)C1CC(C(=O)C)C1(C)C"
-fgroups	{"C": 9.0, "H": 13.0, "O": 6.0, "N": 1.0}
+fgroups	{"C": 9.0, "H": 13.0, "O": 6.0, "N": 1.0, "R": 1, "RC": 1, "wN": 1}
 ratios	{"OM/OC": 2.141, "H/C": 1.444, "O/C": 0.667, "N/C": 0.111}
 psat_atm	5.457913676705038e-06
 dhvap_kj	55.280486420554894
-rdc_id	"A"
+rdc_id	"AR,RC,wN"
 note	"MCM"
 
 name	"CH3CO2H"
@@ -2330,11 +2330,11 @@ status	1
 mass	60.05196
 formula	"C2H4O2"
 smiles	"CC(=O)O"
-fgroups	{"C": 2.0, "H": 4.0, "O": 2.0, "N": 0.0}
+fgroups	{"C": 2.0, "H": 4.0, "O": 2.0, "N": 0.0, "CO2H": 1}
 ratios	{"OM/OC": 2.502, "H/C": 2.0, "O/C": 1.0, "N/C": 0.0}
 psat_atm	0.0030264846076760326
 dhvap_kj	49.45702562806825
-rdc_id	"G"
+rdc_id	"GCO2H"
 note	"MCM"
 
 name	"CH3CO3"
@@ -2344,7 +2344,7 @@ radical	true
 RO2	1
 formula	"C2H3O3"
 smiles	"CC(=O)O[O]"
-fgroups	{"C": 2.0, "H": 3.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 2.0, "H": 3.0, "O": 3.0, "N": 0.0, "O3": 1}
 ratios	{"OM/OC": 3.127, "H/C": 1.5, "O/C": 1.5, "N/C": 0.0}
 psat_atm	9.84178329397644
 dhvap_kj	26.276909929443026
@@ -2356,11 +2356,11 @@ status	1
 mass	76.05136
 formula	"C2H4O3"
 smiles	"CC(=O)OO"
-fgroups	{"C": 2.0, "H": 4.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 2.0, "H": 4.0, "O": 3.0, "N": 0.0, "CO3H": 1}
 ratios	{"OM/OC": 3.169, "H/C": 2.0, "O/C": 1.5, "N/C": 0.0}
 psat_atm	0.03662866376921677
 dhvap_kj	43.210170548695615
-rdc_id	"G"
+rdc_id	"GCO3H"
 note	"MCM"
 
 name	"CH3COCH2O"
@@ -2383,7 +2383,7 @@ radical	true
 RO2	1
 formula	"C3H5O3"
 smiles	"CC(=O)CO[O]"
-fgroups	{"C": 3.0, "H": 5.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 3.0, "H": 5.0, "O": 3.0, "N": 0.0, "O2": 1}
 ratios	{"OM/OC": 2.474, "H/C": 1.667, "O/C": 1.0, "N/C": 0.0}
 psat_atm	0.4285744358567941
 dhvap_kj	30.219329384250365
@@ -2407,11 +2407,11 @@ status	1
 mass	77.03942
 formula	"CH3NO3"
 smiles	"CON(=O)=O"
-fgroups	{"C": 1.0, "H": 3.0, "O": 3.0, "N": 1.0}
+fgroups	{"C": 1.0, "H": 3.0, "O": 3.0, "N": 1.0, "wN": 1}
 ratios	{"OM/OC": 6.42, "H/C": 3.0, "O/C": 3.0, "N/C": 1.0}
 psat_atm	0.1705728871758264
 dhvap_kj	36.90836688492516
-rdc_id	"G"
+rdc_id	"GwN"
 note	"MCM"
 
 name	"CH3O"
@@ -2434,7 +2434,7 @@ radical	true
 RO2	1
 formula	"CH3O2"
 smiles	"CO[O]"
-fgroups	{"C": 1.0, "H": 3.0, "O": 2.0, "N": 0.0}
+fgroups	{"C": 1.0, "H": 3.0, "O": 2.0, "N": 0.0, "O2": 1}
 ratios	{"OM/OC": 3.919, "H/C": 3.0, "O/C": 2.0, "N/C": 0.0}
 psat_atm	26.16133622830211
 dhvap_kj	21.958363805011196
@@ -2446,11 +2446,11 @@ status	1
 mass	93.03882
 formula	"CH3NO4"
 smiles	"COON(=O)=O"
-fgroups	{"C": 1.0, "H": 3.0, "O": 4.0, "N": 1.0}
+fgroups	{"C": 1.0, "H": 3.0, "O": 4.0, "N": 1.0, "wN": 1}
 ratios	{"OM/OC": 7.753, "H/C": 3.0, "O/C": 4.0, "N/C": 1.0}
 psat_atm	26.16133622830211
 dhvap_kj	21.958363805011196
-rdc_id	"G"
+rdc_id	"GwN"
 note	"MCM"
 
 name	"CH3OH"
@@ -2470,11 +2470,11 @@ status	1
 mass	48.04126
 formula	"CH4O2"
 smiles	"COO"
-fgroups	{"C": 1.0, "H": 4.0, "O": 2.0, "N": 0.0}
+fgroups	{"C": 1.0, "H": 4.0, "O": 2.0, "N": 0.0, "OOH": 1}
 ratios	{"OM/OC": 4.003, "H/C": 4.0, "O/C": 2.0, "N/C": 0.0}
 psat_atm	0.09490694304766936
 dhvap_kj	37.717523410603775
-rdc_id	"G"
+rdc_id	"GOOH"
 note	"MCM"
 
 name	"CHOC3COCO3"
@@ -2484,7 +2484,7 @@ radical	true
 RO2	1
 formula	"C5H5O5"
 smiles	"[O]OC(=O)CC(=O)CC=O"
-fgroups	{"C": 5.0, "H": 5.0, "O": 5.0, "N": 0.0}
+fgroups	{"C": 5.0, "H": 5.0, "O": 5.0, "N": 0.0, "O3": 1}
 ratios	{"OM/OC": 2.418, "H/C": 1.0, "O/C": 1.0, "N/C": 0.0}
 psat_atm	0.0029057863366504324
 dhvap_kj	48.712710479035785
@@ -2497,7 +2497,7 @@ mass	101.08070000000001
 radical	true
 formula	"C4H5O3"
 smiles	"[O]CC(=O)CC=O"
-fgroups	{"C": 4.0, "H": 5.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 4.0, "H": 5.0, "O": 3.0, "N": 0.0, "OO": 1}
 ratios	{"OM/OC": 2.106, "H/C": 1.25, "O/C": 0.75, "N/C": 0.0}
 psat_atm	0.007724134040549831
 dhvap_kj	44.394164354604165
@@ -2511,7 +2511,7 @@ radical	true
 RO2	1
 formula	"C4H5O4"
 smiles	"[O]OCC(=O)CC=O"
-fgroups	{"C": 4.0, "H": 5.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 4.0, "H": 5.0, "O": 4.0, "N": 0.0, "O2": 1}
 ratios	{"OM/OC": 2.439, "H/C": 1.25, "O/C": 1.0, "N/C": 0.0}
 psat_atm	0.007724134040549831
 dhvap_kj	44.394164354604165
@@ -2524,11 +2524,11 @@ mass	146.09814
 condensable	true
 formula	"C5H6O5"
 smiles	"OOC(=O)CC(=O)CC=O"
-fgroups	{"C": 5.0, "H": 6.0, "O": 5.0, "N": 0.0}
+fgroups	{"C": 5.0, "H": 6.0, "O": 5.0, "N": 0.0, "OOH": 1}
 ratios	{"OM/OC": 2.435, "H/C": 1.2, "O/C": 1.0, "N/C": 0.0}
 psat_atm	1.0814612304611069e-05
 dhvap_kj	65.64597109828816
-rdc_id	"A"
+rdc_id	"AOOH"
 note	"MCM"
 
 name	"CHOC3COPAN"
@@ -2537,11 +2537,11 @@ mass	191.09570000000002
 condensable	true
 formula	"C5H5NO7"
 smiles	"O=CCC(=O)CC(=O)OON(=O)=O"
-fgroups	{"C": 5.0, "H": 5.0, "O": 7.0, "N": 1.0}
+fgroups	{"C": 5.0, "H": 5.0, "O": 7.0, "N": 1.0, "PAN": 1, "w=": 1, "wN": 1}
 ratios	{"OM/OC": 3.185, "H/C": 1.0, "O/C": 1.4, "N/C": 0.2}
 psat_atm	1.3738026641910659e-05
 dhvap_kj	52.194686221107595
-rdc_id	"A"
+rdc_id	"APAN,w=,wN"
 note	"MCM"
 
 name	"CHOCOCH2O"
@@ -2564,7 +2564,7 @@ radical	true
 RO2	1
 formula	"C3H3O4"
 smiles	"[O]OCC(=O)C=O"
-fgroups	{"C": 3.0, "H": 3.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 3.0, "H": 3.0, "O": 4.0, "N": 0.0, "O2": 1}
 ratios	{"OM/OC": 2.863, "H/C": 1.0, "O/C": 1.333, "N/C": 0.0}
 psat_atm	0.02053222080504192
 dhvap_kj	40.07561823017246
@@ -2590,11 +2590,11 @@ mass	116.07216
 condensable	true
 formula	"C4H4O4"
 smiles	"O=CCC(=O)C(=O)O"
-fgroups	{"C": 4.0, "H": 4.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 4.0, "H": 4.0, "O": 4.0, "N": 0.0, "CO2H": 1, "w=": 1}
 ratios	{"OM/OC": 2.418, "H/C": 1.0, "O/C": 1.0, "N/C": 0.0}
 psat_atm	2.375278146558867e-06
 dhvap_kj	67.57428005322957
-rdc_id	"A"
+rdc_id	"ACO2H,w="
 note	"MCM"
 
 name	"CO13C4CHO"
@@ -2603,11 +2603,11 @@ mass	114.09934
 condensable	true
 formula	"C5H6O3"
 smiles	"O=CCC(=O)CC=O"
-fgroups	{"C": 5.0, "H": 6.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 5.0, "H": 6.0, "O": 3.0, "N": 0.0, "w=": 1}
 ratios	{"OM/OC": 1.902, "H/C": 1.2, "O/C": 0.6, "N/C": 0.0}
 psat_atm	0.00013921093206855728
 dhvap_kj	58.56899932495797
-rdc_id	"A"
+rdc_id	"Aw="
 note	"MCM"
 
 name	"CO235C5CHO"
@@ -2616,11 +2616,11 @@ mass	142.10943999999998
 condensable	true
 formula	"C6H6O4"
 smiles	"O=CC(=O)CC(=O)C(=O)C"
-fgroups	{"C": 6.0, "H": 6.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 6.0, "H": 6.0, "O": 4.0, "N": 0.0, "w=": 1}
 ratios	{"OM/OC": 1.974, "H/C": 1.0, "O/C": 0.667, "N/C": 0.0}
 psat_atm	1.4647203984282254e-05
 dhvap_kj	52.279003264218865
-rdc_id	"A"
+rdc_id	"Aw="
 note	"MCM"
 
 name	"CO235C6CHO"
@@ -2629,11 +2629,11 @@ mass	156.13601999999997
 condensable	true
 formula	"C7H8O4"
 smiles	"O=CCC(=O)CC(=O)C(=O)C"
-fgroups	{"C": 7.0, "H": 8.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 7.0, "H": 8.0, "O": 4.0, "N": 0.0, "w=": 1}
 ratios	{"OM/OC": 1.859, "H/C": 1.143, "O/C": 0.571, "N/C": 0.0}
 psat_atm	5.510215771013424e-06
 dhvap_kj	56.59754938865049
-rdc_id	"A"
+rdc_id	"Aw="
 note	"MCM"
 
 name	"CO235C6CO3"
@@ -2643,7 +2643,7 @@ radical	true
 RO2	1
 formula	"C7H7O6"
 smiles	"[O]OC(=O)CC(=O)CC(=O)C(=O)C"
-fgroups	{"C": 7.0, "H": 7.0, "O": 6.0, "N": 0.0}
+fgroups	{"C": 7.0, "H": 7.0, "O": 6.0, "N": 0.0, "O3": 1}
 ratios	{"OM/OC": 2.228, "H/C": 1.0, "O/C": 0.857, "N/C": 0.0}
 psat_atm	0.00011501618056490915
 dhvap_kj	46.74126054272856
@@ -2670,7 +2670,7 @@ radical	true
 RO2	1
 formula	"C6H7O5"
 smiles	"CC(=O)C(=O)CC(=O)CO[O]"
-fgroups	{"C": 6.0, "H": 7.0, "O": 5.0, "N": 0.0}
+fgroups	{"C": 6.0, "H": 7.0, "O": 5.0, "N": 0.0, "O2": 1}
 ratios	{"OM/OC": 2.21, "H/C": 1.167, "O/C": 0.833, "N/C": 0.0}
 psat_atm	0.000305734934571797
 dhvap_kj	42.42271441829669
@@ -2683,11 +2683,11 @@ mass	160.12472
 condensable	true
 formula	"C6H8O5"
 smiles	"CC(=O)C(=O)CC(=O)COO"
-fgroups	{"C": 6.0, "H": 8.0, "O": 5.0, "N": 0.0}
+fgroups	{"C": 6.0, "H": 8.0, "O": 5.0, "N": 0.0, "OOH": 1}
 ratios	{"OM/OC": 2.224, "H/C": 1.333, "O/C": 0.833, "N/C": 0.0}
 psat_atm	1.109131726677532e-06
 dhvap_kj	58.18187402388993
-rdc_id	"A"
+rdc_id	"AOOH"
 note	"MCM"
 
 name	"CO23C3CHO"
@@ -2696,11 +2696,11 @@ mass	100.07275999999999
 condensable	true
 formula	"C4H4O3"
 smiles	"O=CC(=O)C(=O)C"
-fgroups	{"C": 4.0, "H": 4.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 4.0, "H": 4.0, "O": 3.0, "N": 0.0, "w=": 1}
 ratios	{"OM/OC": 2.085, "H/C": 1.0, "O/C": 0.75, "N/C": 0.0}
 psat_atm	0.000894104725288317
 dhvap_kj	44.01803768497967
-rdc_id	"A"
+rdc_id	"Aw="
 note	"MCM"
 
 name	"CO23C4CHO"
@@ -2709,11 +2709,11 @@ mass	114.09934
 condensable	true
 formula	"C5H6O3"
 smiles	"O=CCC(=O)C(=O)C"
-fgroups	{"C": 5.0, "H": 6.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 5.0, "H": 6.0, "O": 3.0, "N": 0.0, "w=": 1}
 ratios	{"OM/OC": 1.902, "H/C": 1.2, "O/C": 0.6, "N/C": 0.0}
 psat_atm	0.00033635839055072287
 dhvap_kj	48.3365838094112
-rdc_id	"A"
+rdc_id	"Aw="
 note	"MCM"
 
 name	"CO23C4CO3"
@@ -2723,7 +2723,7 @@ radical	true
 RO2	1
 formula	"C5H5O5"
 smiles	"[O]OC(=O)CC(=O)C(=O)C"
-fgroups	{"C": 5.0, "H": 5.0, "O": 5.0, "N": 0.0}
+fgroups	{"C": 5.0, "H": 5.0, "O": 5.0, "N": 0.0, "O3": 1}
 ratios	{"OM/OC": 2.418, "H/C": 1.0, "O/C": 1.0, "N/C": 0.0}
 psat_atm	0.007020897001096729
 dhvap_kj	38.48029496348982
@@ -2736,11 +2736,11 @@ mass	146.09814
 condensable	true
 formula	"C5H6O5"
 smiles	"OOC(=O)CC(=O)C(=O)C"
-fgroups	{"C": 5.0, "H": 6.0, "O": 5.0, "N": 0.0}
+fgroups	{"C": 5.0, "H": 6.0, "O": 5.0, "N": 0.0, "CO3H": 1}
 ratios	{"OM/OC": 2.435, "H/C": 1.2, "O/C": 1.0, "N/C": 0.0}
 psat_atm	2.6130028261125305e-05
 dhvap_kj	55.41355558274195
-rdc_id	"A"
+rdc_id	"ACO3H"
 note	"MCM"
 
 name	"CO2H3CHO"
@@ -2749,11 +2749,11 @@ mass	102.08864
 condensable	true
 formula	"C4H6O3"
 smiles	"O=CC(O)C(=O)C"
-fgroups	{"C": 4.0, "H": 6.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 4.0, "H": 6.0, "O": 3.0, "N": 0.0, "w=": 1}
 ratios	{"OM/OC": 2.127, "H/C": 1.5, "O/C": 0.75, "N/C": 0.0}
 psat_atm	5.063286154827457e-05
 dhvap_kj	61.343702961070825
-rdc_id	"A"
+rdc_id	"Aw="
 note	"MCM"
 
 name	"CO2H3CO3"
@@ -2763,7 +2763,7 @@ radical	true
 RO2	1
 formula	"C4H5O5"
 smiles	"CC(=O)C(O)C(=O)O[O]"
-fgroups	{"C": 4.0, "H": 5.0, "O": 5.0, "N": 0.0}
+fgroups	{"C": 4.0, "H": 5.0, "O": 5.0, "N": 0.0, "O3": 1}
 ratios	{"OM/OC": 2.772, "H/C": 1.25, "O/C": 1.25, "N/C": 0.0}
 psat_atm	0.0010568730133926013
 dhvap_kj	51.48741411514871
@@ -2776,11 +2776,11 @@ mass	134.08744
 condensable	true
 formula	"C4H6O5"
 smiles	"CC(=O)C(O)C(=O)OO"
-fgroups	{"C": 4.0, "H": 6.0, "O": 5.0, "N": 0.0}
+fgroups	{"C": 4.0, "H": 6.0, "O": 5.0, "N": 0.0, "CO3H": 1}
 ratios	{"OM/OC": 2.793, "H/C": 1.5, "O/C": 1.25, "N/C": 0.0}
 psat_atm	3.933417867269008e-06
 dhvap_kj	68.42067473440119
-rdc_id	"A"
+rdc_id	"ACO3H"
 note	"MCM"
 
 name	"GLYOX"
@@ -2788,11 +2788,11 @@ status	1
 mass	58.03608
 formula	"C2H2O2"
 smiles	"O=CC=O"
-fgroups	{"C": 2.0, "H": 2.0, "O": 2.0, "N": 0.0}
+fgroups	{"C": 2.0, "H": 2.0, "O": 2.0, "N": 0.0, "w=": 1}
 ratios	{"OM/OC": 2.418, "H/C": 1.0, "O/C": 1.0, "N/C": 0.0}
 psat_atm	0.022588798215318607
 dhvap_kj	45.989487621286834
-rdc_id	"G"
+rdc_id	"Gw="
 note	"MCM"
 
 name	"H1C23C4CHO"
@@ -2815,7 +2815,7 @@ radical	true
 RO2	1
 formula	"C5H5O6"
 smiles	"[O]OC(=O)CC(=O)C(=O)CO"
-fgroups	{"C": 5.0, "H": 5.0, "O": 6.0, "N": 0.0}
+fgroups	{"C": 5.0, "H": 5.0, "O": 6.0, "N": 0.0, "O3": 1}
 ratios	{"OM/OC": 2.685, "H/C": 1.0, "O/C": 1.2, "N/C": 0.0}
 psat_atm	4.6023036878309146e-05
 dhvap_kj	55.42983356995623
@@ -2842,7 +2842,7 @@ radical	true
 RO2	1
 formula	"C4H5O5"
 smiles	"[O]OCC(=O)C(=O)CO"
-fgroups	{"C": 4.0, "H": 5.0, "O": 5.0, "N": 0.0}
+fgroups	{"C": 4.0, "H": 5.0, "O": 5.0, "N": 0.0, "O2": 1}
 ratios	{"OM/OC": 2.772, "H/C": 1.25, "O/C": 1.25, "N/C": 0.0}
 psat_atm	0.00012233800583253023
 dhvap_kj	51.11128744552445
@@ -2855,11 +2855,11 @@ mass	134.08744
 condensable	true
 formula	"C4H6O5"
 smiles	"OOCC(=O)C(=O)CO"
-fgroups	{"C": 4.0, "H": 6.0, "O": 5.0, "N": 0.0}
+fgroups	{"C": 4.0, "H": 6.0, "O": 5.0, "N": 0.0, "OOH": 1}
 ratios	{"OM/OC": 2.793, "H/C": 1.5, "O/C": 1.25, "N/C": 0.0}
 psat_atm	4.4381242803463917e-07
 dhvap_kj	66.87044705111724
-rdc_id	"A"
+rdc_id	"AOOH"
 note	"MCM"
 
 name	"H1C23C4PAN"
@@ -2868,11 +2868,11 @@ mass	207.09510000000003
 condensable	true
 formula	"C5H5NO8"
 smiles	"OCC(=O)C(=O)CC(=O)OON(=O)=O"
-fgroups	{"C": 5.0, "H": 5.0, "O": 8.0, "N": 1.0}
+fgroups	{"C": 5.0, "H": 5.0, "O": 8.0, "N": 1.0, "PAN": 1, "wN": 1}
 ratios	{"OM/OC": 3.452, "H/C": 1.0, "O/C": 1.6, "N/C": 0.2}
 psat_atm	2.1758850566579435e-07
 dhvap_kj	58.91180931202755
-rdc_id	"A"
+rdc_id	"APAN,wN"
 note	"MCM"
 
 name	"H1CO23CHO"
@@ -2902,11 +2902,11 @@ mass	144.12532
 condensable	true
 formula	"C6H8O4"
 smiles	"O=CC(=O)CC(O)C(=O)C"
-fgroups	{"C": 6.0, "H": 8.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 6.0, "H": 8.0, "O": 4.0, "N": 0.0, "w=": 1}
 ratios	{"OM/OC": 2.002, "H/C": 1.333, "O/C": 0.667, "N/C": 0.0}
 psat_atm	8.294664265042869e-07
 dhvap_kj	69.60466854031019
-rdc_id	"A"
+rdc_id	"Aw="
 note	"MCM"
 
 name	"H3C25C6CO3"
@@ -2916,7 +2916,7 @@ radical	true
 RO2	1
 formula	"C7H9O6"
 smiles	"[O]OC(=O)CC(=O)CC(O)C(=O)C"
-fgroups	{"C": 7.0, "H": 9.0, "O": 6.0, "N": 0.0}
+fgroups	{"C": 7.0, "H": 9.0, "O": 6.0, "N": 0.0, "O3": 1}
 ratios	{"OM/OC": 2.252, "H/C": 1.286, "O/C": 0.857, "N/C": 0.0}
 psat_atm	6.5133291231365085e-06
 dhvap_kj	64.06692581881964
@@ -2943,7 +2943,7 @@ radical	true
 RO2	1
 formula	"C6H9O5"
 smiles	"CC(=O)C(O)CC(=O)CO[O]"
-fgroups	{"C": 6.0, "H": 9.0, "O": 5.0, "N": 0.0}
+fgroups	{"C": 6.0, "H": 9.0, "O": 5.0, "N": 0.0, "O2": 1}
 ratios	{"OM/OC": 2.238, "H/C": 1.5, "O/C": 0.833, "N/C": 0.0}
 psat_atm	1.731367050728052e-05
 dhvap_kj	59.74837969438802
@@ -2969,11 +2969,11 @@ mass	162.1406
 condensable	true
 formula	"C6H10O5"
 smiles	"CC(=O)C(O)CC(=O)COO"
-fgroups	{"C": 6.0, "H": 10.0, "O": 5.0, "N": 0.0}
+fgroups	{"C": 6.0, "H": 10.0, "O": 5.0, "N": 0.0, "OOH": 1}
 ratios	{"OM/OC": 2.252, "H/C": 1.667, "O/C": 0.833, "N/C": 0.0}
 psat_atm	6.280977112334694e-08
 dhvap_kj	75.50753929998048
-rdc_id	"A"
+rdc_id	"AOOH"
 note	"MCM"
 
 name	"H3C25C6PAN"
@@ -2982,11 +2982,11 @@ mass	235.14826000000005
 condensable	true
 formula	"C7H9NO8"
 smiles	"O=C(OON(=O)=O)CC(=O)CC(O)C(=O)C"
-fgroups	{"C": 7.0, "H": 9.0, "O": 8.0, "N": 1.0}
+fgroups	{"C": 7.0, "H": 9.0, "O": 8.0, "N": 1.0, "PAN": 1, "w=": 1, "wN": 1}
 ratios	{"OM/OC": 2.799, "H/C": 1.286, "O/C": 1.143, "N/C": 0.143}
 psat_atm	3.079382950238797e-08
 dhvap_kj	67.54890156089128
-rdc_id	"A"
+rdc_id	"APAN,w=,wN"
 note	"MCM"
 
 name	"H3C25CCO2H"
@@ -2995,11 +2995,11 @@ mass	174.1513
 condensable	true
 formula	"C7H10O5"
 smiles	"OC(=O)CC(=O)CC(O)C(=O)C"
-fgroups	{"C": 7.0, "H": 10.0, "O": 5.0, "N": 0.0}
+fgroups	{"C": 7.0, "H": 10.0, "O": 5.0, "N": 0.0, "CO2H": 1}
 ratios	{"OM/OC": 2.073, "H/C": 1.429, "O/C": 0.714, "N/C": 0.0}
 psat_atm	2.002938872670106e-09
 dhvap_kj	87.24704151744486
-rdc_id	"A"
+rdc_id	"ACO2H"
 note	"MCM"
 
 name	"H3C25CCO3H"
@@ -3008,11 +3008,11 @@ mass	190.15070000000003
 condensable	true
 formula	"C7H10O6"
 smiles	"OOC(=O)CC(=O)CC(O)C(=O)C"
-fgroups	{"C": 7.0, "H": 10.0, "O": 6.0, "N": 0.0}
+fgroups	{"C": 7.0, "H": 10.0, "O": 6.0, "N": 0.0, "CO3H": 1}
 ratios	{"OM/OC": 2.264, "H/C": 1.429, "O/C": 0.857, "N/C": 0.0}
 psat_atm	2.4240987160897125e-08
 dhvap_kj	81.00018643807199
-rdc_id	"A"
+rdc_id	"ACO3H"
 note	"MCM"
 
 name	"H3C2C4CO2H"
@@ -3021,11 +3021,11 @@ mass	132.11462
 condensable	true
 formula	"C5H8O4"
 smiles	"OC(=O)CC(O)C(=O)C"
-fgroups	{"C": 5.0, "H": 8.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 5.0, "H": 8.0, "O": 4.0, "N": 0.0, "CO2H": 1}
 ratios	{"OM/OC": 2.202, "H/C": 1.6, "O/C": 0.8, "N/C": 0.0}
 psat_atm	1.2226477575103912e-07
 dhvap_kj	78.98607593820597
-rdc_id	"A"
+rdc_id	"ACO2H"
 note	"MCM"
 
 name	"H3C2C4CO3"
@@ -3035,7 +3035,7 @@ radical	true
 RO2	1
 formula	"C5H7O5"
 smiles	"CC(=O)C(O)CC(=O)O[O]"
-fgroups	{"C": 5.0, "H": 7.0, "O": 5.0, "N": 0.0}
+fgroups	{"C": 5.0, "H": 7.0, "O": 5.0, "N": 0.0, "O3": 1}
 ratios	{"OM/OC": 2.452, "H/C": 1.4, "O/C": 1.0, "N/C": 0.0}
 psat_atm	0.00039759112746730606
 dhvap_kj	55.80596023958043
@@ -3048,11 +3048,11 @@ mass	148.11401999999998
 condensable	true
 formula	"C5H8O5"
 smiles	"CC(=O)C(O)CC(=O)OO"
-fgroups	{"C": 5.0, "H": 8.0, "O": 5.0, "N": 0.0}
+fgroups	{"C": 5.0, "H": 8.0, "O": 5.0, "N": 0.0, "CO3H": 1}
 ratios	{"OM/OC": 2.469, "H/C": 1.6, "O/C": 1.0, "N/C": 0.0}
 psat_atm	1.4797350531521025e-06
 dhvap_kj	72.73922085883342
-rdc_id	"A"
+rdc_id	"ACO3H"
 note	"MCM"
 
 name	"H3C2C4PAN"
@@ -3061,11 +3061,11 @@ mass	193.11158
 condensable	true
 formula	"C5H7NO7"
 smiles	"O=N(=O)OOC(=O)CC(O)C(=O)C"
-fgroups	{"C": 5.0, "H": 7.0, "O": 7.0, "N": 1.0}
+fgroups	{"C": 5.0, "H": 7.0, "O": 7.0, "N": 1.0, "PAN": 1, "wN": 1}
 ratios	{"OM/OC": 3.219, "H/C": 1.4, "O/C": 1.4, "N/C": 0.2}
 psat_atm	1.8797381737397351e-06
 dhvap_kj	59.287935981652225
-rdc_id	"A"
+rdc_id	"APAN,wN"
 note	"MCM"
 
 name	"HC23C4CO3H"
@@ -3074,11 +3074,11 @@ mass	162.09754
 condensable	true
 formula	"C5H6O6"
 smiles	"OOC(=O)CC(=O)C(=O)CO"
-fgroups	{"C": 5.0, "H": 6.0, "O": 6.0, "N": 0.0}
+fgroups	{"C": 5.0, "H": 6.0, "O": 6.0, "N": 0.0, "CO3H": 1}
 ratios	{"OM/OC": 2.702, "H/C": 1.2, "O/C": 1.2, "N/C": 0.0}
 psat_atm	1.712862692765852e-07
 dhvap_kj	72.36309418920891
-rdc_id	"A"
+rdc_id	"ACO3H"
 note	"MCM"
 
 name	"HCC7CO"
@@ -3087,11 +3087,11 @@ mass	126.15310000000001
 condensable	true
 formula	"C7H10O2"
 smiles	"O=C1CC=C(C)C(O)C1"
-fgroups	{"C": 7.0, "H": 10.0, "O": 2.0, "N": 0.0}
+fgroups	{"C": 7.0, "H": 10.0, "O": 2.0, "N": 0.0, "R": 1, "RN": 1, "w=": 1}
 ratios	{"OM/OC": 1.502, "H/C": 1.429, "O/C": 0.286, "N/C": 0.0}
 psat_atm	4.168169101490055e-05
 dhvap_kj	58.939815338137564
-rdc_id	"A"
+rdc_id	"AR,RN,w="
 note	"MCM"
 
 name	"HCHO"
@@ -3111,11 +3111,11 @@ status	1
 mass	72.06266
 formula	"C3H4O2"
 smiles	"O=CCC=O"
-fgroups	{"C": 3.0, "H": 4.0, "O": 2.0, "N": 0.0}
+fgroups	{"C": 3.0, "H": 4.0, "O": 2.0, "N": 0.0, "w=": 1}
 ratios	{"OM/OC": 2.002, "H/C": 1.333, "O/C": 0.667, "N/C": 0.0}
 psat_atm	0.008497809705378164
 dhvap_kj	50.30803374571923
-rdc_id	"G"
+rdc_id	"Gw="
 note	"MCM"
 
 name	"HCOCH2CO2H"
@@ -3124,11 +3124,11 @@ mass	88.06206
 condensable	true
 formula	"C3H4O3"
 smiles	"O=CCC(=O)O"
-fgroups	{"C": 3.0, "H": 4.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 3.0, "H": 4.0, "O": 3.0, "N": 0.0, "CO2H": 1, "w=": 1}
 ratios	{"OM/OC": 2.446, "H/C": 1.333, "O/C": 1.0, "N/C": 0.0}
 psat_atm	5.4545887074706e-05
 dhvap_kj	63.63186059842183
-rdc_id	"A"
+rdc_id	"ACO2H,w="
 note	"MCM"
 
 name	"HCOCH2CO3"
@@ -3138,7 +3138,7 @@ radical	true
 RO2	1
 formula	"C3H3O4"
 smiles	"[O]OC(=O)CC=O"
-fgroups	{"C": 3.0, "H": 3.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 3.0, "H": 3.0, "O": 4.0, "N": 0.0, "O3": 1}
 ratios	{"OM/OC": 2.863, "H/C": 1.0, "O/C": 1.333, "N/C": 0.0}
 psat_atm	0.1773770131873183
 dhvap_kj	40.45174489979675
@@ -3151,11 +3151,11 @@ mass	104.06146
 condensable	true
 formula	"C3H4O4"
 smiles	"OOC(=O)CC=O"
-fgroups	{"C": 3.0, "H": 4.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 3.0, "H": 4.0, "O": 4.0, "N": 0.0, "CO3H": 1}
 ratios	{"OM/OC": 2.891, "H/C": 1.333, "O/C": 1.333, "N/C": 0.0}
 psat_atm	0.0006601530212926624
 dhvap_kj	57.385005519049116
-rdc_id	"A"
+rdc_id	"ACO3H"
 note	"MCM"
 
 name	"HCOCH2O"
@@ -3178,7 +3178,7 @@ radical	true
 RO2	1
 formula	"C2H3O3"
 smiles	"[O]OCC=O"
-fgroups	{"C": 2.0, "H": 3.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 2.0, "H": 3.0, "O": 3.0, "N": 0.0, "O2": 1}
 ratios	{"OM/OC": 3.127, "H/C": 1.5, "O/C": 1.5, "N/C": 0.0}
 psat_atm	0.471501916121799
 dhvap_kj	36.13319877536481
@@ -3190,11 +3190,11 @@ status	1
 mass	76.05136
 formula	"C2H4O3"
 smiles	"OOCC=O"
-fgroups	{"C": 2.0, "H": 4.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 2.0, "H": 4.0, "O": 3.0, "N": 0.0, "OOH": 1}
 ratios	{"OM/OC": 3.169, "H/C": 2.0, "O/C": 1.5, "N/C": 0.0}
 psat_atm	0.0017104938795835566
 dhvap_kj	51.892358380957745
-rdc_id	"G"
+rdc_id	"GOOH"
 note	"MCM"
 
 name	"HCOCO"
@@ -3215,11 +3215,11 @@ mass	74.03548
 condensable	true
 formula	"C2H2O3"
 smiles	"O=CC(=O)O"
-fgroups	{"C": 2.0, "H": 2.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 2.0, "H": 2.0, "O": 3.0, "N": 0.0, "CO2H": 1, "w=": 1}
 ratios	{"OM/OC": 3.085, "H/C": 1.0, "O/C": 1.5, "N/C": 0.0}
 psat_atm	0.00014499336644668373
 dhvap_kj	59.31331447399036
-rdc_id	"A"
+rdc_id	"ACO2H,w="
 note	"MCM"
 
 name	"HCOCO3"
@@ -3229,7 +3229,7 @@ radical	true
 RO2	1
 formula	"C2HO4"
 smiles	"[O]OC(=O)C=O"
-fgroups	{"C": 2.0, "H": 1.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 2.0, "H": 1.0, "O": 4.0, "N": 0.0, "O3": 1}
 ratios	{"OM/OC": 3.709, "H/C": 0.5, "O/C": 2.0, "N/C": 0.0}
 psat_atm	0.471501916121799
 dhvap_kj	36.13319877536481
@@ -3241,11 +3241,11 @@ status	1
 mass	90.03488
 formula	"C2H2O4"
 smiles	"OOC(=O)C=O"
-fgroups	{"C": 2.0, "H": 2.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 2.0, "H": 2.0, "O": 4.0, "N": 0.0, "CO3H": 1}
 ratios	{"OM/OC": 3.751, "H/C": 1.0, "O/C": 2.0, "N/C": 0.0}
 psat_atm	0.0017548125818556762
 dhvap_kj	53.06645939461733
-rdc_id	"G"
+rdc_id	"GCO3H"
 note	"MCM"
 
 name	"HMVKANO3"
@@ -3254,11 +3254,11 @@ mass	149.10208
 condensable	true
 formula	"C4H7NO5"
 smiles	"O=N(=O)OCC(O)C(=O)C"
-fgroups	{"C": 4.0, "H": 7.0, "O": 5.0, "N": 1.0}
+fgroups	{"C": 4.0, "H": 7.0, "O": 5.0, "N": 1.0, "wN": 1}
 ratios	{"OM/OC": 3.106, "H/C": 1.75, "O/C": 1.25, "N/C": 0.25}
 psat_atm	6.890851434322582e-06
 dhvap_kj	66.43741719506279
-rdc_id	"A"
+rdc_id	"AwN"
 note	"MCM"
 
 name	"HMVKAO"
@@ -3281,7 +3281,7 @@ radical	true
 RO2	1
 formula	"C4H7O4"
 smiles	"CC(=O)C(O)CO[O]"
-fgroups	{"C": 4.0, "H": 7.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 4.0, "H": 7.0, "O": 4.0, "N": 0.0, "O2": 1}
 ratios	{"OM/OC": 2.481, "H/C": 1.75, "O/C": 1.0, "N/C": 0.0}
 psat_atm	0.0010568730133926013
 dhvap_kj	51.48741411514871
@@ -3294,11 +3294,11 @@ mass	120.10391999999999
 condensable	true
 formula	"C4H8O4"
 smiles	"CC(=O)C(O)COO"
-fgroups	{"C": 4.0, "H": 8.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 4.0, "H": 8.0, "O": 4.0, "N": 0.0, "OOH": 1}
 ratios	{"OM/OC": 2.502, "H/C": 2.0, "O/C": 1.0, "N/C": 0.0}
 psat_atm	3.8340773581036596e-06
 dhvap_kj	67.24657372074158
-rdc_id	"A"
+rdc_id	"AOOH"
 note	"MCM"
 
 name	"HNO3"
@@ -3340,11 +3340,11 @@ mass	76.05136
 condensable	true
 formula	"C2H4O3"
 smiles	"OCC(=O)O"
-fgroups	{"C": 2.0, "H": 4.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 2.0, "H": 4.0, "O": 3.0, "N": 0.0, "CO2H": 1}
 ratios	{"OM/OC": 3.169, "H/C": 2.0, "O/C": 1.5, "N/C": 0.0}
 psat_atm	1.983906225784977e-05
 dhvap_kj	66.40656423453501
-rdc_id	"A"
+rdc_id	"ACO2H"
 note	"MCM"
 
 name	"HOCH2CO3"
@@ -3354,7 +3354,7 @@ radical	true
 RO2	1
 formula	"C2H3O4"
 smiles	"OCC(=O)O[O]"
-fgroups	{"C": 2.0, "H": 3.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 2.0, "H": 3.0, "O": 4.0, "N": 0.0, "O3": 1}
 ratios	{"OM/OC": 3.793, "H/C": 1.5, "O/C": 2.0, "N/C": 0.0}
 psat_atm	0.06451437122866907
 dhvap_kj	43.22644853590983
@@ -3367,11 +3367,11 @@ mass	92.05076
 condensable	true
 formula	"C2H4O4"
 smiles	"OCC(=O)OO"
-fgroups	{"C": 2.0, "H": 4.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 2.0, "H": 4.0, "O": 4.0, "N": 0.0, "CO3H": 1}
 ratios	{"OM/OC": 3.835, "H/C": 2.0, "O/C": 2.0, "N/C": 0.0}
 psat_atm	0.00024010640566162953
 dhvap_kj	60.15970915516235
-rdc_id	"A"
+rdc_id	"ACO3H"
 note	"MCM"
 
 name	"HOPINONIC"
@@ -3380,11 +3380,11 @@ mass	200.23163999999997
 condensable	true
 formula	"C10H16O4"
 smiles	"OCC(=O)C1CC(CC(=O)O)C1(C)C"
-fgroups	{"C": 10.0, "H": 16.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 10.0, "H": 16.0, "O": 4.0, "N": 0.0, "R": 1, "RC": 1}
 ratios	{"OM/OC": 1.669, "H/C": 1.6, "O/C": 0.4, "N/C": 0.0}
 psat_atm	8.75441647358383e-10
 dhvap_kj	96.24671110800695
-rdc_id	"A"
+rdc_id	"AR,RC"
 note	"MCM"
 
 name	"HYPERACET"
@@ -3404,11 +3404,11 @@ status	1
 mass	72.06266
 formula	"C3H4O2"
 smiles	"O=CC(=O)C"
-fgroups	{"C": 3.0, "H": 4.0, "O": 2.0, "N": 0.0}
+fgroups	{"C": 3.0, "H": 4.0, "O": 2.0, "N": 0.0, "w=": 1}
 ratios	{"OM/OC": 2.002, "H/C": 1.333, "O/C": 0.667, "N/C": 0.0}
 psat_atm	0.02053222080504192
 dhvap_kj	40.07561823017246
-rdc_id	"G"
+rdc_id	"Gw="
 note	"MCM"
 
 name	"NAPINAO"
@@ -3417,7 +3417,7 @@ mass	214.23834
 radical	true
 formula	"C10H16NO4"
 smiles	"O=N(=O)OC1CC2CC(C1(C)[O])C2(C)C"
-fgroups	{"C": 10.0, "H": 16.0, "O": 4.0, "N": 1.0}
+fgroups	{"C": 10.0, "H": 16.0, "O": 4.0, "N": 1.0, "R": 2, "RC": 2, "wN": 1}
 ratios	{"OM/OC": 1.785, "H/C": 1.6, "O/C": 0.4, "N/C": 0.1}
 psat_atm	2.3245977895716943e-05
 dhvap_kj	67.11109110009576
@@ -3431,7 +3431,7 @@ radical	true
 RO2	1
 formula	"C10H16NO5"
 smiles	"[O]OC1(C)C(ON(=O)=O)CC2CC1C2(C)C"
-fgroups	{"C": 10.0, "H": 16.0, "O": 5.0, "N": 1.0}
+fgroups	{"C": 10.0, "H": 16.0, "O": 5.0, "N": 1.0, "R": 2, "RC": 1, "RN": 1, "O2": 1, "wN": 1}
 ratios	{"OM/OC": 1.919, "H/C": 1.6, "O/C": 0.5, "N/C": 0.1}
 psat_atm	2.3245977895716943e-05
 dhvap_kj	67.11109110009576
@@ -3444,11 +3444,11 @@ mass	231.24568
 condensable	true
 formula	"C10H17NO5"
 smiles	"OOC1(C)C(ON(=O)=O)CC2CC1C2(C)C"
-fgroups	{"C": 10.0, "H": 17.0, "O": 5.0, "N": 1.0}
+fgroups	{"C": 10.0, "H": 17.0, "O": 5.0, "N": 1.0, "R": 2, "RC": 1, "RN": 1, "OOH": 1, "wN": 1}
 ratios	{"OM/OC": 1.927, "H/C": 1.7, "O/C": 0.5, "N/C": 0.1}
 psat_atm	8.433073452301161e-08
 dhvap_kj	82.87025070568825
-rdc_id	"A"
+rdc_id	"AR,RC,RN,OOH,wN"
 note	"MCM"
 
 name	"NAPINBO"
@@ -3457,7 +3457,7 @@ mass	214.23834000000005
 radical	true
 formula	"C10H16NO4"
 smiles	"O=N(=O)OC1(C)C([O])CC2CC1C2(C)C"
-fgroups	{"C": 10.0, "H": 16.0, "O": 4.0, "N": 1.0}
+fgroups	{"C": 10.0, "H": 16.0, "O": 4.0, "N": 1.0, "R": 2, "RC": 1, "RN": 1, "wN": 1}
 ratios	{"OM/OC": 1.785, "H/C": 1.6, "O/C": 0.4, "N/C": 0.1}
 psat_atm	2.3245977895716943e-05
 dhvap_kj	67.11109110009576
@@ -3471,7 +3471,7 @@ radical	true
 RO2	1
 formula	"C10H16NO5"
 smiles	"[O]OC1CC2CC(C1(C)ON(=O)=O)C2(C)C"
-fgroups	{"C": 10.0, "H": 16.0, "O": 5.0, "N": 1.0}
+fgroups	{"C": 10.0, "H": 16.0, "O": 5.0, "N": 1.0, "R": 2, "RC": 2, "O2": 1, "wN": 1}
 ratios	{"OM/OC": 1.919, "H/C": 1.6, "O/C": 0.5, "N/C": 0.1}
 psat_atm	2.3245977895716943e-05
 dhvap_kj	67.11109110009576
@@ -3484,11 +3484,11 @@ mass	231.24568
 condensable	true
 formula	"C10H17NO5"
 smiles	"OOC1CC2CC(C1(C)ON(=O)=O)C2(C)C"
-fgroups	{"C": 10.0, "H": 17.0, "O": 5.0, "N": 1.0}
+fgroups	{"C": 10.0, "H": 17.0, "O": 5.0, "N": 1.0, "R": 2, "RC": 2, "OOH": 1, "wN": 1}
 ratios	{"OM/OC": 1.927, "H/C": 1.7, "O/C": 0.5, "N/C": 0.1}
 psat_atm	8.433073452301161e-08
 dhvap_kj	82.87025070568825
-rdc_id	"A"
+rdc_id	"AR,RC,OOH,wN"
 note	"MCM"
 
 name	"NC101CO"
@@ -3497,11 +3497,11 @@ mass	213.23040000000003
 condensable	true
 formula	"C10H15NO4"
 smiles	"O=N(=O)OC1(C)C(=O)CC2CC1C2(C)C"
-fgroups	{"C": 10.0, "H": 15.0, "O": 4.0, "N": 1.0}
+fgroups	{"C": 10.0, "H": 15.0, "O": 4.0, "N": 1.0, "R": 2, "RC": 1, "RN": 1, "wN": 1}
 ratios	{"OM/OC": 1.777, "H/C": 1.5, "O/C": 0.4, "N/C": 0.1}
 psat_atm	2.690830916630386e-06
 dhvap_kj	66.73496443047095
-rdc_id	"A"
+rdc_id	"AR,RC,RN,wN"
 note	"MCM"
 
 name	"NC101O"
@@ -3510,7 +3510,7 @@ mass	228.22186000000005
 radical	true
 formula	"C10H14NO5"
 smiles	"O=N(=O)OC1(C)C(=O)CC2([O])CC1C2(C)C"
-fgroups	{"C": 10.0, "H": 14.0, "O": 5.0, "N": 1.0}
+fgroups	{"C": 10.0, "H": 14.0, "O": 5.0, "N": 1.0, "R": 2, "RN": 2, "wN": 1}
 ratios	{"OM/OC": 1.902, "H/C": 1.4, "O/C": 0.5, "N/C": 0.1}
 psat_atm	2.690830916630386e-06
 dhvap_kj	66.73496443047095
@@ -3524,7 +3524,7 @@ radical	true
 RO2	1
 formula	"C10H14NO6"
 smiles	"[O]OC12CC(=O)C(C)(ON(=O)=O)C(C1)C2(C)C"
-fgroups	{"C": 10.0, "H": 14.0, "O": 6.0, "N": 1.0}
+fgroups	{"C": 10.0, "H": 14.0, "O": 6.0, "N": 1.0, "R": 2, "RC": 1, "RN": 1, "O2": 1, "wN": 1}
 ratios	{"OM/OC": 2.035, "H/C": 1.4, "O/C": 0.6, "N/C": 0.1}
 psat_atm	2.690830916630386e-06
 dhvap_kj	66.73496443047095
@@ -3537,11 +3537,11 @@ mass	245.2292
 condensable	true
 formula	"C10H15NO6"
 smiles	"OOC12CC(=O)C(C)(ON(=O)=O)C(C1)C2(C)C"
-fgroups	{"C": 10.0, "H": 15.0, "O": 6.0, "N": 1.0}
+fgroups	{"C": 10.0, "H": 15.0, "O": 6.0, "N": 1.0, "R": 2, "RC": 1, "RN": 1, "OOH": 1, "wN": 1}
 ratios	{"OM/OC": 2.044, "H/C": 1.5, "O/C": 0.6, "N/C": 0.1}
 psat_atm	9.761677856472411e-09
 dhvap_kj	82.49412403606343
-rdc_id	"A"
+rdc_id	"AR,RC,RN,OOH,wN"
 note	"MCM"
 
 name	"NC102O"
@@ -3550,7 +3550,7 @@ mass	244.22126
 radical	true
 formula	"C10H14NO6"
 smiles	"O=C1CC(=O)C(C)(ON(=O)=O)C(C1)C(C)(C)[O]"
-fgroups	{"C": 10.0, "H": 14.0, "O": 6.0, "N": 1.0}
+fgroups	{"C": 10.0, "H": 14.0, "O": 6.0, "N": 1.0, "R": 1, "RN": 1, "w=": 1, "wN": 1}
 ratios	{"OM/OC": 2.035, "H/C": 1.4, "O/C": 0.6, "N/C": 0.1}
 psat_atm	3.277694917824762e-07
 dhvap_kj	70.69093321320406
@@ -3564,7 +3564,7 @@ radical	true
 RO2	1
 formula	"C10H14NO7"
 smiles	"[O]OC(C)(C)C1CC(=O)CC(=O)C1(C)ON(=O)=O"
-fgroups	{"C": 10.0, "H": 14.0, "O": 7.0, "N": 1.0}
+fgroups	{"C": 10.0, "H": 14.0, "O": 7.0, "N": 1.0, "R": 1, "RN": 1, "O2": 1, "wN": 1}
 ratios	{"OM/OC": 2.169, "H/C": 1.4, "O/C": 0.7, "N/C": 0.1}
 psat_atm	3.277694917824762e-07
 dhvap_kj	70.69093321320406
@@ -3577,11 +3577,11 @@ mass	261.22860000000003
 condensable	true
 formula	"C10H15NO7"
 smiles	"OOC(C)(C)C1CC(=O)CC(=O)C1(C)ON(=O)=O"
-fgroups	{"C": 10.0, "H": 15.0, "O": 7.0, "N": 1.0}
+fgroups	{"C": 10.0, "H": 15.0, "O": 7.0, "N": 1.0, "R": 1, "RN": 1, "OOH": 1, "wN": 1}
 ratios	{"OM/OC": 2.177, "H/C": 1.5, "O/C": 0.7, "N/C": 0.1}
 psat_atm	1.189067722607756e-09
 dhvap_kj	86.4500928187964
-rdc_id	"A"
+rdc_id	"AR,RN,OOH,wN"
 note	"MCM"
 
 name	"NC61CO3"
@@ -3591,7 +3591,7 @@ radical	true
 RO2	1
 formula	"C7H6NO9"
 smiles	"O=CC(=O)CC(=O)C(C)(ON(=O)=O)C(=O)O[O]"
-fgroups	{"C": 7.0, "H": 6.0, "O": 9.0, "N": 1.0}
+fgroups	{"C": 7.0, "H": 6.0, "O": 9.0, "N": 1.0, "O3": 1, "w=": 1, "wN": 1}
 ratios	{"OM/OC": 2.954, "H/C": 0.857, "O/C": 1.286, "N/C": 0.143}
 psat_atm	3.103702564932471e-07
 dhvap_kj	71.92367913818885
@@ -3604,11 +3604,11 @@ mass	249.13178
 condensable	true
 formula	"C7H7NO9"
 smiles	"O=CC(=O)CC(=O)C(C)(ON(=O)=O)C(=O)OO"
-fgroups	{"C": 7.0, "H": 7.0, "O": 9.0, "N": 1.0}
+fgroups	{"C": 7.0, "H": 7.0, "O": 9.0, "N": 1.0, "CO3H": 1, "w=": 1, "wN": 1}
 ratios	{"OM/OC": 2.966, "H/C": 1.0, "O/C": 1.286, "N/C": 0.143}
 psat_atm	1.155120716386286e-09
 dhvap_kj	88.85693975744184
-rdc_id	"A"
+rdc_id	"ACO3H,w=,wN"
 note	"MCM"
 
 name	"NC6PAN1"
@@ -3617,11 +3617,11 @@ mass	294.12933999999996
 condensable	true
 formula	"C7H6N2O11"
 smiles	"O=CC(=O)CC(=O)C(C)(ON(=O)=O)C(=O)OON(=O)=O"
-fgroups	{"C": 7.0, "H": 6.0, "O": 11.0, "N": 2.0}
+fgroups	{"C": 7.0, "H": 6.0, "O": 11.0, "N": 2.0, "w=": 1, "wN": 1}
 ratios	{"OM/OC": 3.502, "H/C": 0.857, "O/C": 1.571, "N/C": 0.286}
 psat_atm	1.467373839150177e-09
 dhvap_kj	75.40565488026064
-rdc_id	"A"
+rdc_id	"Aw=,wN"
 note	"MCM"
 
 name	"NC71CO"
@@ -3630,11 +3630,11 @@ mass	201.13358000000002
 condensable	true
 formula	"C7H7NO6"
 smiles	"O=C1CC(=O)C(C)(ON(=O)=O)C(=O)C1"
-fgroups	{"C": 7.0, "H": 7.0, "O": 6.0, "N": 1.0}
+fgroups	{"C": 7.0, "H": 7.0, "O": 6.0, "N": 1.0, "R": 1, "RN": 1, "w=": 1, "wN": 1}
 ratios	{"OM/OC": 2.394, "H/C": 1.0, "O/C": 0.857, "N/C": 0.143}
 psat_atm	7.126322776944362e-07
 dhvap_kj	57.359168170284995
-rdc_id	"A"
+rdc_id	"AR,RN,w=,wN"
 note	"MCM"
 
 name	"NC71O"
@@ -3643,7 +3643,7 @@ mass	202.14152000000004
 radical	true
 formula	"C7H8NO6"
 smiles	"O=C1CC([O])C(C)(ON(=O)=O)C(=O)C1"
-fgroups	{"C": 7.0, "H": 8.0, "O": 6.0, "N": 1.0}
+fgroups	{"C": 7.0, "H": 8.0, "O": 6.0, "N": 1.0, "R": 1, "RN": 1, "w=": 1, "wN": 1}
 ratios	{"OM/OC": 2.406, "H/C": 1.143, "O/C": 0.857, "N/C": 0.143}
 psat_atm	6.156401010809038e-06
 dhvap_kj	57.73529483990936
@@ -3657,7 +3657,7 @@ radical	true
 RO2	1
 formula	"C7H8NO7"
 smiles	"[O]OC1CC(=O)CC(=O)C1(C)ON(=O)=O"
-fgroups	{"C": 7.0, "H": 8.0, "O": 7.0, "N": 1.0}
+fgroups	{"C": 7.0, "H": 8.0, "O": 7.0, "N": 1.0, "R": 1, "RN": 1, "O2": 1, "wN": 1}
 ratios	{"OM/OC": 2.597, "H/C": 1.143, "O/C": 1.0, "N/C": 0.143}
 psat_atm	6.156401010809038e-06
 dhvap_kj	57.73529483990936
@@ -3670,11 +3670,11 @@ mass	219.14886
 condensable	true
 formula	"C7H9NO7"
 smiles	"OOC1CC(=O)CC(=O)C1(C)ON(=O)=O"
-fgroups	{"C": 7.0, "H": 9.0, "O": 7.0, "N": 1.0}
+fgroups	{"C": 7.0, "H": 9.0, "O": 7.0, "N": 1.0, "R": 1, "RN": 1, "OOH": 1, "wN": 1}
 ratios	{"OM/OC": 2.609, "H/C": 1.286, "O/C": 1.0, "N/C": 0.143}
 psat_atm	2.2333920370602806e-08
 dhvap_kj	73.49445444550197
-rdc_id	"A"
+rdc_id	"AR,RN,OOH,wN"
 note	"MCM"
 
 name	"NC72O"
@@ -3683,7 +3683,7 @@ mass	216.12504000000004
 radical	true
 formula	"C7H6NO7"
 smiles	"O=N(=O)OC1(C)C(=O)CC(=O)C([O])C1=O"
-fgroups	{"C": 7.0, "H": 6.0, "O": 7.0, "N": 1.0}
+fgroups	{"C": 7.0, "H": 6.0, "O": 7.0, "N": 1.0, "R": 1, "RN": 1, "wN": 1}
 ratios	{"OM/OC": 2.573, "H/C": 0.857, "O/C": 1.0, "N/C": 0.143}
 psat_atm	7.126322776944362e-07
 dhvap_kj	57.359168170284995
@@ -3697,7 +3697,7 @@ radical	true
 RO2	1
 formula	"C7H6NO8"
 smiles	"[O]OC1C(=O)CC(=O)C(C)(ON(=O)=O)C1=O"
-fgroups	{"C": 7.0, "H": 6.0, "O": 8.0, "N": 1.0}
+fgroups	{"C": 7.0, "H": 6.0, "O": 8.0, "N": 1.0, "R": 1, "RN": 1, "O2": 1, "wN": 1}
 ratios	{"OM/OC": 2.763, "H/C": 0.857, "O/C": 1.143, "N/C": 0.143}
 psat_atm	7.126322776944362e-07
 dhvap_kj	57.359168170284995
@@ -3710,11 +3710,11 @@ mass	233.13237999999998
 condensable	true
 formula	"C7H7NO8"
 smiles	"OOC1C(=O)CC(=O)C(C)(ON(=O)=O)C1=O"
-fgroups	{"C": 7.0, "H": 7.0, "O": 8.0, "N": 1.0}
+fgroups	{"C": 7.0, "H": 7.0, "O": 8.0, "N": 1.0, "R": 1, "RN": 1, "OOH": 1, "wN": 1}
 ratios	{"OM/OC": 2.775, "H/C": 1.0, "O/C": 1.143, "N/C": 0.143}
 psat_atm	2.5852559824489527e-09
 dhvap_kj	73.11832777587716
-rdc_id	"A"
+rdc_id	"AR,RN,OOH,wN"
 note	"MCM"
 
 name	"NO"
@@ -3735,11 +3735,11 @@ mass	154.20626
 condensable	true
 formula	"C9H14O2"
 smiles	"O=CC1CC(C(=O)C)C1(C)C"
-fgroups	{"C": 9.0, "H": 14.0, "O": 2.0, "N": 0.0}
+fgroups	{"C": 9.0, "H": 14.0, "O": 2.0, "N": 0.0, "R": 1, "RC": 1, "w=": 1}
 ratios	{"OM/OC": 1.428, "H/C": 1.556, "O/C": 0.222, "N/C": 0.0}
 psat_atm	5.530643300442513e-05
 dhvap_kj	61.65479952440498
-rdc_id	"A"
+rdc_id	"AR,RC,w="
 note	"MCM"
 
 name	"NORPINIC"
@@ -3748,11 +3748,11 @@ mass	172.17847999999998
 condensable	true
 formula	"C8H12O4"
 smiles	"OC(=O)C1CC(C(=O)O)C1(C)C"
-fgroups	{"C": 8.0, "H": 12.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 8.0, "H": 12.0, "O": 4.0, "N": 0.0, "R": 1, "RC": 1}
 ratios	{"OM/OC": 1.794, "H/C": 1.5, "O/C": 0.5, "N/C": 0.0}
 psat_atm	2.5069337915476316e-09
 dhvap_kj	94.21632262092646
-rdc_id	"A"
+rdc_id	"AR,RC"
 note	"MCM"
 
 name	"O3"
@@ -3768,11 +3768,11 @@ status	1
 mass	121.04891999999998
 formula	"C2H3NO5"
 smiles	"CC(=O)OON(=O)=O"
-fgroups	{"C": 2.0, "H": 3.0, "O": 5.0, "N": 1.0}
+fgroups	{"C": 2.0, "H": 3.0, "O": 5.0, "N": 1.0, "PAN": 1, "wN": 1}
 ratios	{"OM/OC": 5.044, "H/C": 1.5, "O/C": 2.5, "N/C": 0.5}
 psat_atm	0.04653015240357147
 dhvap_kj	29.75888567151457
-rdc_id	"G"
+rdc_id	"GPAN,wN"
 note	"MCM"
 
 name	"PERPINONIC"
@@ -3781,11 +3781,11 @@ mass	200.23163999999997
 condensable	true
 formula	"C10H16O4"
 smiles	"OOC(=O)CC1CC(C(=O)C)C1(C)C"
-fgroups	{"C": 10.0, "H": 16.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 10.0, "H": 16.0, "O": 4.0, "N": 0.0, "R": 1, "RC": 1}
 ratios	{"OM/OC": 1.669, "H/C": 1.6, "O/C": 0.4, "N/C": 0.0}
 psat_atm	1.616319225873285e-06
 dhvap_kj	73.05031742216758
-rdc_id	"A"
+rdc_id	"AR,RC"
 note	"MCM"
 
 name	"PHAN"
@@ -3794,11 +3794,11 @@ mass	137.04832
 condensable	true
 formula	"C2H3NO6"
 smiles	"OCC(=O)OON(=O)=O"
-fgroups	{"C": 2.0, "H": 3.0, "O": 6.0, "N": 1.0}
+fgroups	{"C": 2.0, "H": 3.0, "O": 6.0, "N": 1.0, "wN": 1}
 ratios	{"OM/OC": 5.71, "H/C": 1.5, "O/C": 3.0, "N/C": 0.5}
 psat_atm	0.0003050121543854574
 dhvap_kj	46.70842427798108
-rdc_id	"A"
+rdc_id	"AwN"
 note	"MCM"
 
 name	"PINAL"
@@ -3807,11 +3807,11 @@ mass	168.23283999999995
 condensable	true
 formula	"C10H16O2"
 smiles	"O=CCC1CC(C(=O)C)C1(C)C"
-fgroups	{"C": 10.0, "H": 16.0, "O": 2.0, "N": 0.0}
+fgroups	{"C": 10.0, "H": 16.0, "O": 2.0, "N": 0.0, "R": 1, "RC": 1, "w=": 1}
 ratios	{"OM/OC": 1.402, "H/C": 1.6, "O/C": 0.2, "N/C": 0.0}
 psat_atm	2.0806044601174594e-05
 dhvap_kj	65.97334564883738
-rdc_id	"A"
+rdc_id	"AR,RC,w="
 note	"MCM"
 
 name	"PINALNO3"
@@ -3820,11 +3820,11 @@ mass	229.2298
 condensable	true
 formula	"C10H15NO5"
 smiles	"O=CCC1(ON(=O)=O)CC(C(=O)C)C1(C)C"
-fgroups	{"C": 10.0, "H": 15.0, "O": 5.0, "N": 1.0}
+fgroups	{"C": 10.0, "H": 15.0, "O": 5.0, "N": 1.0, "R": 1, "RN": 1, "w=": 1, "wN": 1}
 ratios	{"OM/OC": 1.91, "H/C": 1.5, "O/C": 0.5, "N/C": 0.1}
 psat_atm	1.3565618618868513e-07
 dhvap_kj	80.923348728752
-rdc_id	"A"
+rdc_id	"AR,RN,w=,wN"
 note	"MCM"
 
 name	"PINALO"
@@ -3833,7 +3833,7 @@ mass	183.22429999999997
 radical	true
 formula	"C10H15O3"
 smiles	"O=CCC1([O])CC(C(=O)C)C1(C)C"
-fgroups	{"C": 10.0, "H": 15.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 10.0, "H": 15.0, "O": 3.0, "N": 0.0, "R": 1, "RN": 1, "w=": 1}
 ratios	{"OM/OC": 1.527, "H/C": 1.5, "O/C": 0.3, "N/C": 0.0}
 psat_atm	2.0806044601174594e-05
 dhvap_kj	65.97334564883738
@@ -3847,7 +3847,7 @@ radical	true
 RO2	1
 formula	"C10H15O4"
 smiles	"O=CCC1(O[O])CC(C(=O)C)C1(C)C"
-fgroups	{"C": 10.0, "H": 15.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 10.0, "H": 15.0, "O": 4.0, "N": 0.0, "R": 1, "RN": 1, "O2": 1, "w=": 1}
 ratios	{"OM/OC": 1.66, "H/C": 1.5, "O/C": 0.4, "N/C": 0.0}
 psat_atm	2.0806044601174594e-05
 dhvap_kj	65.97334564883738
@@ -3860,11 +3860,11 @@ mass	184.23224
 condensable	true
 formula	"C10H16O3"
 smiles	"O=CCC1(O)CC(C(=O)C)C1(C)C"
-fgroups	{"C": 10.0, "H": 16.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 10.0, "H": 16.0, "O": 3.0, "N": 0.0, "R": 1, "RN": 1, "w=": 1}
 ratios	{"OM/OC": 1.535, "H/C": 1.6, "O/C": 0.3, "N/C": 0.0}
 psat_atm	1.3638675482947874e-07
 dhvap_kj	82.92288425530342
-rdc_id	"A"
+rdc_id	"AR,RN,w="
 note	"MCM"
 
 name	"PINALOOH"
@@ -3873,11 +3873,11 @@ mass	200.23163999999997
 condensable	true
 formula	"C10H16O4"
 smiles	"O=CCC1(OO)CC(C(=O)C)C1(C)C"
-fgroups	{"C": 10.0, "H": 16.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 10.0, "H": 16.0, "O": 4.0, "N": 0.0, "R": 1, "RN": 1, "OOH": 1, "w=": 1}
 ratios	{"OM/OC": 1.669, "H/C": 1.6, "O/C": 0.4, "N/C": 0.0}
 psat_atm	7.54792520068114e-08
 dhvap_kj	81.73250525442954
-rdc_id	"A"
+rdc_id	"AR,RN,OOH,w="
 note	"MCM"
 
 name	"PINIC"
@@ -3886,11 +3886,11 @@ mass	186.20505999999995
 condensable	true
 formula	"C9H14O4"
 smiles	"OC(=O)CC1CC(C(=O)O)C1(C)C"
-fgroups	{"C": 9.0, "H": 14.0, "O": 4.0, "N": 0.0}
+fgroups	{"C": 9.0, "H": 14.0, "O": 4.0, "N": 0.0, "R": 1, "RC": 1}
 ratios	{"OM/OC": 1.724, "H/C": 1.556, "O/C": 0.444, "N/C": 0.0}
 psat_atm	9.430978178426083e-10
 dhvap_kj	98.5348687453592
-rdc_id	"A"
+rdc_id	"AR,RC"
 note	"MCM"
 
 name	"PINONIC"
@@ -3899,11 +3899,11 @@ mass	184.23224
 condensable	true
 formula	"C10H16O3"
 smiles	"OC(=O)CC1CC(C(=O)C)C1(C)C"
-fgroups	{"C": 10.0, "H": 16.0, "O": 3.0, "N": 0.0}
+fgroups	{"C": 10.0, "H": 16.0, "O": 3.0, "N": 0.0, "R": 1, "RC": 1}
 ratios	{"OM/OC": 1.535, "H/C": 1.6, "O/C": 0.3, "N/C": 0.0}
 psat_atm	1.3355019688999464e-07
 dhvap_kj	79.29717250154062
-rdc_id	"A"
+rdc_id	"AR,RC"
 note	"MCM"
 
 name	"SO2"
@@ -3914,47 +3914,11 @@ name	"SO3"
 status	2
 mass	80.07
 
-name	"BC"
-status	2
-mass	12.0
-
 name	"BiMT"
 status	2
 mass	136.0
 
-name	"RO2pool"
-status	2
-mass	250.0
-
-name	"RO2pool7"
-status	2
-mass	250.0
-
-name	"NH3"
-status	2
-mass	17.0
-
-name	"RO2pool1"
-status	2
-mass	250.0
-
-name	"O2"
-status	2
-mass	32.0
-
 name	"RO2pool4"
-status	2
-mass	250.0
-
-name	"RO2"
-status	2
-mass	250.0
-
-name	"MD"
-status	2
-mass	28.0
-
-name	"RO2pool9"
 status	2
 mass	250.0
 
@@ -3962,79 +3926,115 @@ name	"RO2pool6"
 status	2
 mass	250.0
 
-name	"SA"
-status	2
-mass	98.0
-
-name	"HNO4"
-status	2
-mass	79.0
-
-name	"O3P"
-status	2
-mass	16.0
-
-name	"H2O"
-status	2
-mass	18.0
-
-name	"HO"
-status	2
-mass	17.0
-
-name	"RO2pool5"
+name	"RO2"
 status	2
 mass	250.0
 
-name	"NA"
+name	"O2"
 status	2
-mass	23.0
+mass	32.0
 
-name	"SULF"
-status	2
-mass	98.0
-
-name	"HNO2"
-status	2
-mass	47.0
-
-name	"RO2pool3"
+name	"RO2pool7"
 status	2
 mass	250.0
+
+name	"MD"
+status	2
+mass	28.0
 
 name	"ACO3"
 status	2
 mass	75.0
 
-name	"RO2pool8"
+name	"HO"
 status	2
-mass	250.0
+mass	17.0
 
-name	"O1D"
+name	"SA"
 status	2
-mass	16.0
-
-name	"SOAlP"
-status	2
-mass	392.0
-
-name	"HCL"
-status	2
-mass	36.5
+mass	98.0
 
 name	"CO2"
 status	2
 mass	44.0
 
-name	"XCLOST"
+name	"O1D"
 status	2
-mass	12.0
+mass	16.0
+
+name	"RO2pool8"
+status	2
+mass	250.0
+
+name	"RO2pool"
+status	2
+mass	250.0
+
+name	"SULF"
+status	2
+mass	98.0
+
+name	"RO2pool5"
+status	2
+mass	250.0
+
+name	"RO2pool1"
+status	2
+mass	250.0
 
 name	"N2O5"
 status	2
 mass	108.0
 
+name	"HNO2"
+status	2
+mass	47.0
+
+name	"HCL"
+status	2
+mass	36.5
+
+name	"NA"
+status	2
+mass	23.0
+
+name	"SOAlP"
+status	2
+mass	392.0
+
+name	"HNO4"
+status	2
+mass	79.0
+
+name	"H2O"
+status	2
+mass	18.0
+
+name	"XCLOST"
+status	2
+mass	12.0
+
+name	"RO2pool3"
+status	2
+mass	250.0
+
 name	"RO2pool2"
 status	2
 mass	250.0
+
+name	"RO2pool9"
+status	2
+mass	250.0
+
+name	"NH3"
+status	2
+mass	17.0
+
+name	"BC"
+status	2
+mass	12.0
+
+name	"O3P"
+status	2
+mass	16.0
 

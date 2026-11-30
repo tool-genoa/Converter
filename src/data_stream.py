@@ -185,7 +185,7 @@ def process_gecko_reactions_and_species(geckopath, pvapfile="pvap.nan.dat", remo
             isp.organic = True
 
             # Check if radical
-            if "O." in isp.string:
+            if "." in isp.string:
                 isp.Radical = True
             if info[-9] == "1" and not isp.Radical:
                 raise ValueError("Check RO2 species", line)

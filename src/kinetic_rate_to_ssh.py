@@ -62,10 +62,11 @@ ssh_rate_ids = {
     "EXTRA 99": range(1, 12),
 }
 
-# EXTRA 100 includes M * O2. In SSH, N2 = 0.8 * M and O2 = 0.2 * M.
-ozone_rates = {
-    10: f"EXTRA 100 {5.6e-34 * 0.8 * 300**2.6} -2.6 0",
-    11: f"EXTRA 100 {6.0e-34 * 0.2 * 300**2.6} -2.6 0",
+ssh_manual_rates = {
+    "EXTRA 94": "ARR 1.26E-12 0 0",
+    # EXTRA 100 includes M * O2. In SSH, N2 = 0.8 * M and O2 = 0.2 * M.
+    "EXTRA 99 10": "EXTRA 100 1.23536e-27 -2.6 0",
+    "EXTRA 99 11": "EXTRA 100 3.30900e-28 -2.6 0",
 }
 
 
@@ -99,10 +100,14 @@ def normalize_ssh_kinetic(rate):
     prefix, _, extra = rate.partition("EXTRA")
     if extra:
         fields = extra.split()
-        if fields[0] == "94":
-            return prefix + " ".join(["ARR 1.26E-12 0 0", *fields[1:]])
-        if fields[0] == "99" and float(fields[1]) in ozone_rates:
-            return prefix + " ".join([ozone_rates[float(fields[1])], *fields[2:]])
+        key = "EXTRA " + fields.pop(0)
+        if key in ssh_rate_ids:
+            index = float(fields.pop(0))
+            if not index.is_integer():
+                return rate
+            key += f" {int(index)}"
+        if key in ssh_manual_rates:
+            return prefix + " ".join([ssh_manual_rates[key], *fields])
     return rate
 
 
@@ -119,25 +124,23 @@ mcm_split_rates = {
 }
 
 mcm_manual_lists = {
-    "5.6E-34*N2*(TEMP/300)@(-2.6)*O2": ozone_rates[10],
-    "6.0E-34*O2*(TEMP/300)@(-2.6)*O2": ozone_rates[11],
+    "5.6E-34*N2*(TEMP/300)@(-2.6)*O2": "EXTRA 99 10 1.0",
+    "6.0E-34*O2*(TEMP/300)@(-2.6)*O2": "EXTRA 99 11 1.0",
     # ssh_genoa_spec
-    "3.8E-13*EXP(780/TEMP)*(1-1/(1+498*EXP(-1160/TEMP)))": "EXTRA 99 1",  # CH3O2 + HO2 -> CH3OOH
-    "3.8E-13*EXP(780/TEMP)*(1/(1+498*EXP(-1160/TEMP)))": "EXTRA 99 2",  # CH3O2 + HO2 -> HCHO
+    "3.8E-13*EXP(780/TEMP)*(1-1/(1+498*EXP(-1160/TEMP)))": "EXTRA 99 1 1.0",  # CH3O2 + HO2 -> CH3OOH
+    "3.8E-13*EXP(780/TEMP)*(1/(1+498*EXP(-1160/TEMP)))": "EXTRA 99 2 1.0",  # CH3O2 + HO2 -> HCHO
     # CH3O2 + RO2 -> CH3OH + HCHO
-    # 1.03E-13*math.exp(365/TEMP)*(1-7.18*EXP(-885/TEMP))
-    "2*KCH3O2*RO2*(1-7.18*EXP(-885/TEMP))": "RO2 1 EXTRA 99 3",
+    "2*KCH3O2*RO2*(1-7.18*EXP(-885/TEMP))": "RO2 1 EXTRA 99 3 2.0",
     # In case that lump CH3COCH3
-    "8.8E-12*EXP(-1320/TEMP)+1.7E-14*EXP(423/TEMP)": "EXTRA 99 4",
+    "8.8E-12*EXP(-1320/TEMP)+1.7E-14*EXP(423/TEMP)": "EXTRA 99 4 1.0",
     # HCOCO -> 1.0000 CO + 1.0000 OH
     # 5.00E-12*O2*3.2*(1-EXP(-550/TEMP))
-    "5.00E-12*O2*3.2*(1-EXP(-550/TEMP))": "TB O2 EXTRA 99 5",
-    # CH3O2 + RO2 -> CH3OH + HCHO
-    # 1.03E-13*math.exp(365/TEMP)*(1-7.18*EXP(-885/TEMP))
-    "2*KCH3O2*RO2*0.5*(1-7.18*EXP(-885/TEMP))": "RO2 1 EXTRA 99 6",
+    "5.00E-12*O2*3.2*(1-EXP(-550/TEMP))": "TB O2 EXTRA 99 5 1.0",
+    # CH3O2 + RO2 -> CH3OH or HCHO
+    "2*KCH3O2*RO2*0.5*(1-7.18*EXP(-885/TEMP))": "RO2 1 EXTRA 99 6 2.0",
     # Add for LIMONENE species: INDO
-    "2.20E+10*EXP(-8174/TEMP)*EXP(1.00E+8/TEMP@(3))": "EXTRA 99 7",
-    "8.14E+9*EXP(-8591/TEMP)*EXP(1.00E+8/TEMP@(3))": "EXTRA 99 8",
+    "2.20E+10*EXP(-8174/TEMP)*EXP(1.00E+8/TEMP@(3))": "EXTRA 99 7 1.0",
+    "8.14E+9*EXP(-8591/TEMP)*EXP(1.00E+8/TEMP@(3))": "EXTRA 99 8 1.0",
     # Non-EXTRA ratio
     "2*(K298CH3O2*8.0E-12)@(0.5)*RO2": "RO2 1 ARR 3.34664e-12 0 0",
     "2*(K298CH3O2*2.9E-12*EXP(500/TEMP))@(0.5)*RO2": "RO2 1 ARR 2.01494e-12 0 -250",
@@ -151,8 +154,8 @@ mcm_manual_lists = {
     "2*(KCH3O2*6.4E-14)@(0.5)*RO2": "RO2 1 ARR 1.6238e-13 0 -182.5",
     # 2*(3.5E-13*3E-13)**0.5
     "2*(K298CH3O2*3E-13)@(0.5)*RO2": "RO2 1 ARR 6.4807e-13 0 0",
-    # 2 * (1.03E-13*1.6E-12)**0.5 1.6238e-12 (365-2200)*0.5 = -917.5
-    "2*(KCH3O2*1.6E-12*EXP(-2200/TEMP))@(0.5)*RO2": "RO2 1 ARR 1.6238e-12 0 917.5",
+    # 2 * (1.03E-13*1.6E-12)**0.5 = 8.1191e-13, (365-2200)*0.5 = -917.5
+    "2*(KCH3O2*1.6E-12*EXP(-2200/TEMP))@(0.5)*RO2": "RO2 1 ARR 8.1191e-13 0 917.5",
     # Add for LIMONENE species: INDO
     "1.80E+13*(TEMP/298)@(1.7)*EXP(-4079/TEMP)": "ARR 1.119708E+09 1.7 4079.",
     "1.80E+13*(TEMP/298)@(1.7)*EXP(-4733/TEMP)": "ARR 1.119708E+09 1.7 4733.",
@@ -204,16 +207,13 @@ def mcm_manual_rates(kin):
 
     for key in mcm_manual_lists:
         if key in kin:  # Found pair
-            val = mcm_manual_lists[key]
+            val = normalize_ssh_kinetic(mcm_manual_lists[key])
             if key == kin:
-                if "EXTRA " in val:
-                    return f"KINETIC {val} 1.0"  # Add a ratio
-                else:
-                    return f"KINETIC {val}"
+                return f"KINETIC {val}"
             before, _, after = kin.partition(key)
             if before.endswith("(") and after.startswith(")"):
                 before, after = before[:-1], after[1:]
-            elif val == "EXTRA 99 4":  # A multiplier applies to the whole sum only in parentheses.
+            elif val == "EXTRA 99 4 1.0":  # A multiplier applies to the whole sum only in parentheses.
                 continue
             if (before and not before.endswith("*")) or (after and after[0] not in "*/"):
                 continue
@@ -236,7 +236,8 @@ def mcm_manual_rates(kin):
                 return "KINETIC !!!"
 
             if "EXTRA " in val:
-                return f"KINETIC {val} {ratio:6.3E}"  # Add a ratio
+                rate, base_ratio = val.rsplit(" ", 1)
+                return f"KINETIC {rate} {float(base_ratio) * ratio:6.3E}"
             elif "ARR" in val:  # Update C1
                 val = val.split(" ")
                 ind = val.index("ARR")

@@ -3,6 +3,7 @@
 import os
 import sys
 import math
+import re
 from functools import lru_cache
 
 from parameters import path_to_umansysprop
@@ -223,9 +224,10 @@ def gecko_to_smiles(gecko, tag_canonical=True):
         "NO2": "N(=O)=O",
         # O
         "OH": "O",
-        # Crieege radicals
-        "EOO.": "OO.",
-        "ZOO.": "OO.",
+        "O.": "[O]",
+        # Criegee oxygen atoms. The source string retains the E/Z label.
+        "EOO.": "O[O]",
+        "ZOO.": "O[O]",
         # handwritten
         "#": "",
         "#mm": "",
@@ -239,10 +241,13 @@ def gecko_to_smiles(gecko, tag_canonical=True):
     if "#" in gecko:
         print("Found handwritten compound: ", gecko)
 
-    # replace gecko groups step by step
-    for i in gecko_group:
-        if i in gecko:
-            gecko = gecko.replace(i, functional_groups[i])
-
-    # check string and convert to canonical SMILES if need
-    return string_to_smiles(gecko, tag_canonical)
+    # Bracket carbon radical centers before removing implicit H from the other atoms.
+    parts = re.split(r"(CH[23]?|C)\.", gecko)
+    for i, part in enumerate(parts):
+        if i % 2:
+            parts[i] = f"[{part}]"
+        else:
+            for group in gecko_group:
+                part = part.replace(group, functional_groups[group])
+            parts[i] = part
+    return string_to_smiles("".join(parts), tag_canonical)

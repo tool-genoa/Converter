@@ -35,7 +35,22 @@ mcm_simple_rate_coefs = {
 mcm_complex_rate_coefs = {f"KMT{i:02}": i for i in range(1, 19)}  # KMT01 to KMT18
 mcm_complex_rate_coefs.update({"KFPAN": 21, "KBPAN": 22, "KBPPN": 23})
 
+# KMT06 = 1 + 1.40E-21 * exp(2200/T) * H2O. Write its two terms separately.
+mcm_split_rates = {
+    "2.20E-13*KMT06*EXP(600/TEMP)": (
+        "KINETIC ARR 2.20E-13 0 -600",
+        "KINETIC TB H2O ARR 3.08E-34 0 -2800",
+    ),
+    "1.90E-33*M*KMT06*EXP(980/TEMP)": (
+        "KINETIC TB M ARR 1.90E-33 0 -980",
+        "KINETIC TB M EXTRA 500 2.66E-54 0 -3180",
+    ),
+}
+
 mcm_manual_lists = {
+    # EXTRA 100 includes M * O2. In SSH, N2 = 0.8 * M and O2 = 0.2 * M.
+    "5.6E-34*N2*(TEMP/300)@(-2.6)*O2": f"EXTRA 100 {5.6e-34 * 0.8 * 300**2.6} -2.6 0",
+    "6.0E-34*O2*(TEMP/300)@(-2.6)*O2": f"EXTRA 100 {6.0e-34 * 0.2 * 300**2.6} -2.6 0",
     # ssh_genoa_spec
     "3.8E-13*EXP(780/TEMP)*(1-1/(1+498*EXP(-1160/TEMP)))": "EXTRA 99 1",  # CH3O2 + HO2 -> CH3OOH
     "3.8E-13*EXP(780/TEMP)*(1/(1+498*EXP(-1160/TEMP)))": "EXTRA 99 2",  # CH3O2 + HO2 -> HCHO
@@ -121,7 +136,7 @@ def mcm_manual_rates(kin):
         if key in kin:  # Found pair
             val = mcm_manual_lists[key]
             if key == kin:
-                if "EXTRA 99" in val:
+                if "EXTRA " in val:
                     return f"KINETIC {val} 1.0"  # Add a ratio
                 else:
                     return f"KINETIC {val}"
@@ -133,9 +148,7 @@ def mcm_manual_rates(kin):
                     try:  # Update factor - 2nd case
                         factor = float(eval(res[:-1]))
                     except:
-                        print(
-                            f"MCM maunal can not process rate sting: {kin} with key: {key} and res: {res}"
-                        )
+                        print(f"MCM maunal can not process rate sting: {kin} with key: {key} and res: {res}")
                         return None
             # Process factor
             operator = res[0]
@@ -146,7 +159,7 @@ def mcm_manual_rates(kin):
             else:
                 raise ValueError(f"Found unrecognized operator {operator} in {kin}")
 
-            if "EXTRA 99" in val:
+            if "EXTRA " in val:
                 return f"KINETIC {val} {ratio:6.3E}"  # Add a ratio
             elif "ARR" in val:  # Update C1
                 val = val.split(" ")
@@ -154,9 +167,7 @@ def mcm_manual_rates(kin):
                 val[ind + 1] = f"{float(val[ind+1])*ratio:6.3E}"
                 return f'KINETIC {" ".join(val)}'
             else:
-                raise ValueError(
-                    f"Need to manually update the rate {val} with factor {factor} in {kin}"
-                )
+                raise ValueError(f"Need to manually update the rate {val} with factor {factor} in {kin}")
 
     return None
 
@@ -181,27 +192,30 @@ def mcm_to_ssh_photolysis(Jin):
     """Convert photolysis kinetic rate from MCM format to a format readable by SSH-aerosol."""
 
     # Check format
-    if not Jin.startswith("J<"):
+    if "J<" not in Jin:
         return None
 
     # Extract photolysis index from Jin in the format "J<1>*0.03*2*..."
     values = Jin.split("*")
 
     # Photolysis index
-    ind = values[0].split("J<")[1].split(">")[0]
+    photo = next((v for v in values if v.startswith("J<") and v.endswith(">")), None)
+    if photo is None:
+        return None
+    ind = photo[2:-1]
+    values.remove(photo)
 
     # Factor to photo;ysis rate
     factor = 1.0
-    if len(values) > 1:
-        for i in values[1:]:
-            factor *= float(i)
+    for i in values:
+        if not isfloat(i):
+            return None
+        factor *= float(i)
 
     if ind.isdigit():
         tmp = mcm_photolysis_coefs(int(ind))
         if tmp:
-            return (
-                f"KINETIC EXTRA 91 {tmp[0]} {tmp[1]:5.3f} {tmp[2]:5.3f} {factor:6.3E}"
-            )
+            return f"KINETIC EXTRA 91 {tmp[0]} {tmp[1]:5.3f} {tmp[2]:5.3f} {factor:6.3E}"
         else:
             return f"KINETIC photolysis {Jin} with unknown index {ind}: !!!"
     else:
@@ -290,9 +304,8 @@ def mcm_to_ssh_kinetic_rate(kin):
             elif key == "UK":
                 df[key] = "\t".join([df[key], tmp[key]])
             else:
-                print(
-                    f"Found multple values for the same key {key} that can not be merged: {df}, {tmp}, from {kin}"
-                )
+                print(f"Found multple values for the same key {key} that can not be merged: {df}, {tmp}, from {kin}")
+                return "KINETIC !!!"
 
     # Check pieces
     rate_ssh = "KINETIC "
@@ -380,14 +393,10 @@ def gecko_to_ssh_kinetic_rate(rate_str):
             raise NameError(f"Not found kinetic rate type: {rate_type}")
 
     # Photolysis
-    if rate_type == "HV":  # no arrhenius(3) is used
+    if rate_type == "HV":
         # Check read len
         if len(rate_info) != 2:
-            raise ValueError(
-                f"Invalid parameters for 'HV' type: {rate_info}",
-                ind0,
-                fin[ind0 : ind0 + 2],
-            )
+            raise ValueError(f"Invalid parameters for 'HV' type: {rate_str}")
 
         rate_ssh += " ".join(map(str, rate_info))  # index and ratio
 

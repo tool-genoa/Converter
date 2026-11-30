@@ -18,7 +18,7 @@ def _load_umansysprop():
     path = os.path.abspath(os.environ.get("UMANSYSPROP_PATH") or path_to_umansysprop)
     if not os.path.isfile(os.path.join(path, "umansysprop", "__init__.py")):
         raise FileNotFoundError(
-            "Set UMANSYSPROP_PATH or path_to_umansysprop in parameters.py "
+            "Set UMANSYSPROP_PATH or path_to_umansysprop in src/parameters.py "
             "to the directory containing the umansysprop package."
         )
     if path not in sys.path:

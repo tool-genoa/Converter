@@ -11,6 +11,7 @@ from kinetic_rate_to_ssh import (
     mcm_to_ssh_kinetic_rate,
     gecko_to_ssh_kinetic_rate,
     is_supported_ssh_kinetic,
+    normalize_ssh_kinetic,
 )
 
 
@@ -96,7 +97,7 @@ def read_chem_sets(
 
 def checked_ssh_rate(rate, source):
     if is_supported_ssh_kinetic(rate):
-        return rate
+        return normalize_ssh_kinetic(rate)
     print(f"!!! Unrecognized kinetic in {source}. Writing KINETIC !!!")
     return "KINETIC !!!"
 
@@ -486,7 +487,7 @@ def process_ssh_species(species_file, check_exist=None):
         isp.update_from_text(lines[irange[0] : irange[1]])
         species.append(isp)
     # Add BaseSpecies
-    for sp in BaseSpecies:
+    for sp in sorted(BaseSpecies):
         if sp not in inds:
             species.append(md.Species(name=sp, mass=basicsps_dict[sp]))
 
@@ -576,7 +577,7 @@ def process_mcm_species(species_file, check_exist=None, ro2_pool=None):
     print(f"Read # {len(species)} species.")
 
     # Add BaseSpecies if needed
-    for sp in BaseSpecies:
+    for sp in sorted(BaseSpecies):
         if sp not in spLists:
             species.append(md.Species(name=sp, mass=basicsps_dict[sp]))
 

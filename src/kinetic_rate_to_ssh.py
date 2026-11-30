@@ -46,6 +46,7 @@ ssh_rate_lengths = {
     "EXTRA 91": 3,
     "EXTRA 92": 1,
     "EXTRA 93": 1,
+    "EXTRA 94": 0,
     "EXTRA 99": 1,
     "EXTRA 100": 3,
     "EXTRA 200": 8,
@@ -58,7 +59,13 @@ ssh_rate_ids = {
     "EXTRA 10": range(1, 8),
     "EXTRA 92": mcm_simple_rate_coefs.values(),
     "EXTRA 93": mcm_complex_rate_coefs.values(),
-    "EXTRA 99": range(1, 10),
+    "EXTRA 99": range(1, 12),
+}
+
+# EXTRA 100 includes M * O2. In SSH, N2 = 0.8 * M and O2 = 0.2 * M.
+ozone_rates = {
+    10: f"EXTRA 100 {5.6e-34 * 0.8 * 300**2.6} -2.6 0",
+    11: f"EXTRA 100 {6.0e-34 * 0.2 * 300**2.6} -2.6 0",
 }
 
 
@@ -79,10 +86,24 @@ def is_supported_ssh_kinetic(line):
         return False
     if not all(isfloat(v) and "_" not in v and isfinite(float(v)) for v in values):
         return False
-    first = float(values[0])
-    if key in ssh_rate_ids and first not in ssh_rate_ids[key]:
+    if key in ssh_rate_ids and float(values[0]) not in ssh_rate_ids[key]:
         return False
-    return key != "PHOT" or (first.is_integer() and first >= 1)
+    if key == "PHOT":
+        index = float(values[0])
+        return index.is_integer() and index >= 1
+    return True
+
+
+def normalize_ssh_kinetic(rate):
+    """Translate validated EXTRA rates to forms evaluated by both GENOA and SSH."""
+    prefix, _, extra = rate.partition("EXTRA")
+    if extra:
+        fields = extra.split()
+        if fields[0] == "94":
+            return prefix + " ".join(["ARR 1.26E-12 0 0", *fields[1:]])
+        if fields[0] == "99" and float(fields[1]) in ozone_rates:
+            return prefix + " ".join([ozone_rates[float(fields[1])], *fields[2:]])
+    return rate
 
 
 # KMT06 = 1 + 1.40E-21 * exp(2200/T) * H2O. Write its two terms separately.
@@ -98,9 +119,8 @@ mcm_split_rates = {
 }
 
 mcm_manual_lists = {
-    # EXTRA 100 includes M * O2. In SSH, N2 = 0.8 * M and O2 = 0.2 * M.
-    "5.6E-34*N2*(TEMP/300)@(-2.6)*O2": f"EXTRA 100 {5.6e-34 * 0.8 * 300**2.6} -2.6 0",
-    "6.0E-34*O2*(TEMP/300)@(-2.6)*O2": f"EXTRA 100 {6.0e-34 * 0.2 * 300**2.6} -2.6 0",
+    "5.6E-34*N2*(TEMP/300)@(-2.6)*O2": ozone_rates[10],
+    "6.0E-34*O2*(TEMP/300)@(-2.6)*O2": ozone_rates[11],
     # ssh_genoa_spec
     "3.8E-13*EXP(780/TEMP)*(1-1/(1+498*EXP(-1160/TEMP)))": "EXTRA 99 1",  # CH3O2 + HO2 -> CH3OOH
     "3.8E-13*EXP(780/TEMP)*(1/(1+498*EXP(-1160/TEMP)))": "EXTRA 99 2",  # CH3O2 + HO2 -> HCHO

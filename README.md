@@ -44,10 +44,16 @@ The converter requires Python 3, NumPy, and the Open Babel 3 Python bindings. Ch
 2. Specify the directory containing the `umansysprop/` package by setting `path_to_umansysprop` in `src/parameters.py` or defining the environment variable:
 
    ```sh
-   export UMANSYSPROP_PATH=/path/to/UManSysProp
+   export UMANSYSPROP_PATH="/path/to/UManSysProp"
    ```
 
-   The environment variable takes precedence over the path specified in `src/parameters.py`.
+   Alternatively, set the environment variable for a single conversion run:
+
+   ```sh
+   UMANSYSPROP_PATH="/path/to/UManSysProp" python src/converter.py
+   ```
+
+   The environment variable takes precedence over `path_to_umansysprop` in `src/parameters.py`.
 
 3. Install `setuptools` version 75.8.0, which provides the `pkg_resources` module required by UManSysProp. Add `setuptools==75.8.0` (pip) or `setuptools=75.8.0` (Conda) to the installation command above.
 
@@ -117,4 +123,12 @@ python src/converter.py
    - `API_MCM`: The degradation scheme for a-pinene from the MCM mechanism.
    - `ISOP_MCM`: The degradation scheme for isoprene from the MCM mechanism.
 
-   For example, from the repository root, copy `examples/scripts/parameters_API2_GECKO_A.py` to `src/parameters.py` and run `python src/converter.py`. The output mechanism is saved in `examples/outputs/`.
+Run all four example configurations from the repository root.
+
+```sh
+bash examples/run_all.sh
+```
+
+The MCM examples look for `UManSysProp_public-master/` in the repository root. If your copy is elsewhere, set `UMANSYSPROP_PATH` before running the script.
+
+Results go to `examples/outputs/` under `MCM_API_1st` (without SOAP groups), `MCM_API` (with SOAP groups), `MCM_ISOP`, and `API2_GCK`. Rerunning the script replaces the generated files for those four IDs.

@@ -14,7 +14,7 @@ output_dir = "./examples/outputs/"
 # chem_id: Identifier for the output mechanism
 # NOTE: This is used to name the output files:
 # e.g., [chem_id].species, [chem_id].reactions, [chem_id].aer, [chem_id].aer.1st, [chem_id].aer.vec, [chem_id].RO2, [chem_id].mol
-chem_id = "MCM_API"
+chem_id = "MCM_API_1st"
 
 # reaction_file: Path to the file containing the mechanism
 # NOTE: For GECKO mechanism, reaction_file is the FOLDER containing the mechanism files.

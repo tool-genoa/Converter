@@ -9,25 +9,30 @@
 import os
 import sys
 import math
+from functools import lru_cache
+from importlib import import_module
 
 from utils import isfloat
 from parameters import path_to_umansysprop
 
 # OpenBabel (to be installed)
-from openbabel import pybel, OBConversion, OBMol, OBMolAtomIter, OBAtomBondIter
+from openbabel import pybel
+from openbabel.openbabel import OBConversion, OBMol, OBMolAtomIter, OBAtomBondIter
 
-# UManSysProp (to be downloaded)
-if not os.path.exists(path_to_umansysprop):
-    raise ValueError(
-        "The path to UManSysProp is not found. Please update the path in the parameter file."
-    )
-sys.path.append(path_to_umansysprop)
-from umansysprop import (
-    groups,
-    boiling_points,
-    vapour_pressures,
-    activity_coefficient_models,
-)
+
+@lru_cache(maxsize=None)
+def _load_umansysprop(module):
+    """Load a property model from the user's UManSysProp checkout."""
+    path = os.path.abspath(os.environ.get("UMANSYSPROP_PATH") or path_to_umansysprop)
+    if not os.path.isfile(os.path.join(path, "umansysprop", "__init__.py")):
+        raise FileNotFoundError(
+            "Set UMANSYSPROP_PATH or path_to_umansysprop in parameters.py "
+            "to the directory containing the umansysprop package."
+        )
+    if path not in sys.path:
+        sys.path.insert(0, path)
+    return import_module(f"umansysprop.{module}")
+
 
 mthVP = ["nannoolal", "myrdal_and_yalkowsky"]
 mthBP = ["nannoolal", "stein_and_brown", "joback_and_reid"]
@@ -58,9 +63,7 @@ def get_pybelmol(mol):
             raise ValueError("get_pybelmol: not a smi string: ", mol)
     else:
         print(mol)
-        raise ValueError(
-            "get_pybelmol: not recognize data type, not mol and not string.", mol
-        )
+        raise ValueError("get_pybelmol: not recognize data type, not mol and not string.", mol)
 
 
 def get_functional_groups(smiles):
@@ -103,7 +106,7 @@ def get_toSOAPStructure(mol):
     """get SSH-aerosol strucutre of input compounds.
     input: one SMILES strucutre -> pymol
     output: a dict of SSH-aerosol functional groups {index: number,...}"""
-    m = groups.to_SSH(mol)
+    m = _load_umansysprop("groups").to_SSH(mol)
     # transfer to SOAP format
     mkeys = list(sorted(m.keys()))
     return [mkeys, [float(m[i]) for i in mkeys]]
@@ -112,6 +115,8 @@ def get_toSOAPStructure(mol):
 def get_saturation_vapor_pressure(mol, Type="evap", temperature=298):
     """return (Psat,T) Psat at the certain temperature T in unit: atm, K"""
 
+    boiling_points = _load_umansysprop("boiling_points")
+    vapour_pressures = _load_umansysprop("vapour_pressures")
     pymol = get_pybelmol(mol)
 
     # Boiling points [(K)] bp
@@ -126,9 +131,7 @@ def get_saturation_vapor_pressure(mol, Type="evap", temperature=298):
     elif "VP" in Type and "BP" in Type:
         # example VP0BP0
         bp = eval("boiling_points." + mthBP[int(Type[5])] + "(pymol)")
-        vp = eval(
-            "vapour_pressures." + mthVP[int(Type[2])] + "(pymol, temperature, bp)"
-        )
+        vp = eval("vapour_pressures." + mthVP[int(Type[2])] + "(pymol, temperature, bp)")
     else:
         vp = []
         # obtain vp
@@ -193,6 +196,8 @@ def get_activity_coefficient_inf(compound, temperature=298.0):
     the saturation vapour pressure
     H = 1000*760/(18.0*GAMMAinf*Psat)"""
 
+    activity_coefficient_models = _load_umansysprop("activity_coefficient_models")
+
     item = get_pybelmol(compound)
     organic = {item: 1, water: 1e50}  # 1e10
 
@@ -204,15 +209,15 @@ def get_activity_coefficient_inf(compound, temperature=298.0):
 
     # check water
     if dic[water] != 1.0:
-        sys.exit(
-            "water is not infinite: {:f}, gamma_inf: {:f}".format(dic[water], dic[item])
-        )
+        sys.exit("water is not infinite: {:f}, gamma_inf: {:f}".format(dic[water], dic[item]))
     else:
         return dic[item]
 
 
 def get_activity_coefficient_org(compounds, concs, temperature=298.0):
     """input: species name and pymol in a list"""
+    activity_coefficient_models = _load_umansysprop("activity_coefficient_models")
+
     organics = {}
     # add conc.
     for i in range(len(compounds)):
@@ -450,11 +455,7 @@ def mechgen_to_smiles(mechgen, tag_canonical=True):
             mechgen = mechgen.replace(i, functional_groups[i])
 
     # check if monocyclic "*" followed by a number # Must be after C !!!
-    stars = [
-        i
-        for i in range(len(mechgen) - 1)
-        if (mechgen[i] == "*" and not isfloat(mechgen[i + 1]))
-    ]
+    stars = [i for i in range(len(mechgen) - 1) if (mechgen[i] == "*" and not isfloat(mechgen[i + 1]))]
 
     if stars != []:
         mech1 = ""  # new string
@@ -576,9 +577,7 @@ if __name__ == "__main__":
             "CH3-C(CH3)(CO-CH2-OH)-C(ONO2)(CH2-CH2-O-OH)-CH2-CO-O-OH",
         ]
         for i in mol:
-            print(
-                f"From MechGen format: {i}\n To SMILES format: {mechgen_to_smiles(i)}\n"
-            )
+            print(f"From MechGen format: {i}\n To SMILES format: {mechgen_to_smiles(i)}\n")
 
     if 0:  # test SMILES to GECKO
         mol = "CCCO"

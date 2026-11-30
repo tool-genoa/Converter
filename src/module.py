@@ -14,35 +14,42 @@ import smiles as mp
 from utils import isfloat
 from parameters import n_soap_group, BaseSpecies, psat_svoc, psat_nvoc, vptype
 
-# For species output
+# GENOA v3 aliases
+species_aliases = {
+    "radical": "Radical",
+    "smiles": "SMILES",
+    "fgroups": "functionalGroups",
+    "soap_strucs": "SOAPStructure",
+    "dhvap_kj": "dHvap_KJ",
+    "rdc_id": "type",
+    "grp_id": "groupID",
+}
+
+# Species attributes
 species_attr = [
     "name",
     "status",
     "string",
     "mass",
-    "organic",
     "condensable",
-    "Radical",
+    "radical",
     "RO2",
     "formula",
-    "SMILES",
-    "functionalGroups",
-    "SOAPStructure",
+    "smiles",
+    "fgroups",
+    "soap_strucs",
     "ratios",
-    "DU",
     "non_volatile",
     "psat_atm",
-    "psat_torr",
-    "dHvap_KJ",
-    "gamma",
-    "henry",
-    "Kp",
-    "generation",
+    "dhvap_kj",
+    "tg",
+    "dvol",
+    "wall_loss",
     "reductions",
     "precursors",
-    "type",
+    "rdc_id",
     "note",
-    "groupID",
+    "grp_id",
 ]
 
 
@@ -51,8 +58,8 @@ class Species:
 
     def __init__(self, name=None, strin=None, mass=0.0):
         """Initialize attibutes for a Species object"""
-        self.status = True  # If it is activated
-        self.string = strin  # Input format (Can be MechGen or GECKO-A format)
+        self.status = 2 if name in BaseSpecies else 1
+        self.string = strin or ""  # Input format (Can be MechGen or GECKO-A format)
         self.note = None  # Notes
         # Species name and mass
         self.name = name  # Species name
@@ -61,35 +68,32 @@ class Species:
         # Properties - for all species
         self.organic = False  # if it is organic
         # For organics
-        self.RO2 = False  # if it is a peroxy radical (consider in the RO2 pool)
+        self.RO2 = 0  # Peroxy radical pool
         self.Radical = False  # if it is a radical
         self.condensable = False  # if it is condensable
 
         # Structure info
         self.formula = "-"  # Formula as C[i]H[i]N[i]O[i]
         self.SMILES = "-"  # SMILES structure
-        self.functionalGroups = (
-            {}
-        )  # Functional group info (used to define lumpable species)
-        self.SOAPStructure = (
-            None  # No.non-zero function groups in SSH-aerosol vector format
-        )
+        self.functionalGroups = {}  # Functional group info (used to define lumpable species)
+        self.SOAPStructure = None  # No.non-zero function groups in SSH-aerosol vector format
         self.ratios = None  # Atomic ratios: OM/OC, N/C, H/C, O/C
         self.DU = None  # degree of unsaturation
 
         # Aerosol Properties - update during reduction
-        self.non_volatile = 0  # if it is a non-volatile compound
+        self.non_volatile = False
         self.psat_torr = 0.0  # Saturation vapor pressure at Tref (torr)
         self.psat_atm = 0.0  # Saturation vapor pressure at Tref (atm)
         self.dHvap_KJ = 0.0  # Enthalpy of vaporization (kJ/mol)
+        self.tg = None
+        self.dvol = None
+        self.wall_loss = False
 
         # Aerosol Properties - recompute in SSH-aerosol
         self.gamma = None  # Activity coefficient at infinite dilution in water
         self.henry = 0.0  # Henry's Law constant (M/atm, mol/atm*l)
         self.Kp = None  # partitioning coefficient
 
-        # Info related to its location in the reaction list
-        self.generation = -1  # No.generation
         self.precursors = None  # Precursors where it derived from
 
         # Reduction related
@@ -97,7 +101,7 @@ class Species:
         self.type = None  # Only species within the same type can be merged
 
         # SSH output - see SSH-aerosol aerosol list for more info
-        self.groupID = 2  # group ID: organic
+        self.groupID = None  # Default aerosol group is 2
 
     def update_attribute(self, key, value, check=False):
         """Adds a new attribute to the object or updates an existing one."""
@@ -110,10 +114,13 @@ class Species:
 
     def write_to_text(self, attrs=species_attr):
         """Converts selected object attributes to text."""
-        attr_vals = {s: getattr(self, s) for s in attrs}
-        return "\n".join(
-            [f"{s}\t{json.dumps(attr_vals[s])}" for s in attr_vals if attr_vals[s]]
-        )
+        lines = []
+        for key in attrs:
+            attr = species_aliases.get(key, key)
+            value = getattr(self, attr)
+            if value is not None and (key == "status" or value != getattr(_species_defaults, attr)):
+                lines.append(f"{key}\t{json.dumps(value)}")
+        return "\n".join(lines)
 
     def update_with_dict(self, new_dict, check=True):
         """Check species properties based on input dictionary. It is used in lumping."""
@@ -140,13 +147,16 @@ class Species:
         self.update_type()
 
     def update_from_text(self, lines):
-        """Updates object attributes from a list of text strings."""
+        """Read the supplied GENOA v3 species properties."""
         for line in lines:
             if not line.strip():
                 continue
             key, val_json = line.strip().split("\t", 1)
+            if key not in species_attr:
+                continue
             val = json.loads(val_json)
-            self.update_attribute(key, val, True)
+            if val is not None:
+                setattr(self, species_aliases.get(key, key), val)
 
     def update_based_on_smiles(self):
         """Updates various properties based on SMILES string. Only can be used before reduction."""
@@ -159,9 +169,7 @@ class Species:
         if self.SMILES == "":
             raise ValueError(f"Read non SMILES for species {self.name}")
         elif self.SMILES == "-":
-            raise ValueError(
-                f"Species Update: No SMILES for the given species: {self.name}"
-            )
+            raise ValueError(f"Species Update: No SMILES for the given species: {self.name}")
         elif "/" in self.SMILES or "\\" in self.SMILES:
             print(f"Find / or \\ in {self.name}'s SMILES: {self.SMILES}")
             self.SMILES = self.SMILES.replace("/", "").replace("\\", "")
@@ -178,16 +186,12 @@ class Species:
         # Update Psat related properties at 298 K
         self.psat_atm = mp.get_saturation_vapor_pressure(pymol, vptype)
         self.psat_torr = self.psat_atm * 760.0  # unit conversion
-        self.dHvap_KJ = (
-            mp.get_enthalpy_vaporization(pymol, vptype) / 1000.0
-        )  # unit in KJ
+        self.dHvap_KJ = mp.get_enthalpy_vaporization(pymol, vptype) / 1000.0  # unit in KJ
 
         # Check for non-volatility
         if psat_nvoc and self.psat_atm < psat_nvoc:
-            print(
-                f"species {self.name} is set to non_volatile, with P_sat = {self.psat_atm} < {psat_nvoc}"
-            )
-            self.non_volatile = 1
+            print(f"species {self.name} is set to non_volatile, with P_sat = {self.psat_atm} < {psat_nvoc}")
+            self.non_volatile = True
 
         # Not tested
         if 0:
@@ -198,12 +202,8 @@ class Species:
             if hasattr(self, "gamma") and self.gamma:
                 # henry's law constant (M/atm)
                 # H = 1000*760/(18.0*GAMMAinf*Psat)
-                self.henry = 1000 / (
-                    18 * self.gamma * self.psat_atm
-                )  # Henry's law constant
-                self.Kp = mp.get_partitioning_coefficient(
-                    self, temp
-                )  # Partitioning coefficient
+                self.henry = 1000 / (18 * self.gamma * self.psat_atm)  # Henry's law constant
+                self.Kp = mp.get_partitioning_coefficient(self, temp)  # Partitioning coefficient
 
         # Update type information
         self.update_flags()
@@ -224,9 +224,7 @@ class Species:
 
     def update_condensable(self, Psat_condense=psat_svoc):
         """Update the volatility of  a species based on SVOC setting. Caution!! It may change VOC to SVOC."""
-        if not self.Radical and (
-            self.psat_atm != 0.0 and self.psat_atm <= Psat_condense
-        ):
+        if not self.Radical and (self.psat_atm != 0.0 and self.psat_atm <= Psat_condense):
             self.condensable = True
         else:
             self.condensable = False
@@ -255,12 +253,7 @@ class Species:
                 itype += " ".join(self.functionalGroups)
             elif mode == "vector":
                 if self.SOAPStructure != None:
-                    itype += " ".join(
-                        [
-                            f"{self.SOAPStructure[i]}:.1f"
-                            for i in sorted(self.SOAPStructure.keys())
-                        ]
-                    )
+                    itype += " ".join([f"{self.SOAPStructure[i]}:.1f" for i in sorted(self.SOAPStructure.keys())])
             else:
                 raise ValueError(f"Unknown mode {mode}")
         # Update
@@ -290,7 +283,7 @@ class Species:
         """Formats species data into a line for the SSH-aerosol aerosol species list."""
 
         # Check if it is an aerosol
-        if not (self.organic and self.condensable):
+        if not self.condensable:
             print(f"species {self.name} is not an aerosol.")
             return None
 
@@ -306,7 +299,7 @@ class Species:
         content = [
             f"P{self.name}",  # Aerosol name
             "4",  # Organic in SSH-aerosol
-            f"{self.groupID:d}",  # group ID: organic
+            "2" if self.groupID is None else f"{self.groupID:d}",
             f"{self.mass:.2f}",  # MWs
             "--" if firstRun else self.name,  # Remove precursor if it is the 1st run
             "687d0",  # coll_fac
@@ -317,7 +310,7 @@ class Species:
             "0",  #'1' if self.non_volatile else '0',  # non_volatile
             "BOTH",  # partitioning
             struc,  # smiles/vector
-            f"{self.psat_torr:5.2E}",  # psat_torr
+            f"{self.psat_atm * 760.:5.2E}",  # psat_torr
             f"{self.dHvap_KJ:5.2E}",  # dHvap
             "0.0",  # Henry - compute in ssh-aerosol
             "0.0",  # Tref - compute in ssh-aerosol
@@ -329,14 +322,15 @@ class Species:
     def gecko_str_to_smiles(self, tag_canonical=True):
         """Update SMILES structure if a GECKO structure is provided."""
 
-        if self.string == None:
-            print(
-                f"MD: GECKO structure is None for {self.name}, cannot be converted to SMILES."
-            )
+        if not self.string:
+            print(f"MD: No GECKO structure for {self.name}, cannot be converted to SMILES.")
             return False
 
         self.SMILES = mp.gecko_to_smiles(self.string, tag_canonical)
         return True
+
+
+_species_defaults = Species()
 
 
 class Reaction:
@@ -466,7 +460,7 @@ class Reaction:
         if self.rt_fnc is None:
             for s in sorted(self.products.keys()):
                 if self.products[s] != 1.0:
-                    parts.append(f"{self.products[s]:6.3E} {s}")
+                    parts.append(f"{self.products[s]} {s}")
                 else:
                     parts.append(s)
 
@@ -476,9 +470,7 @@ class Reaction:
             knc = []  # list of kinetics use for ratio computation
             for s in sorted(self.products.keys()):
                 rt = self.products[s]
-                if (
-                    s in self.rt_fnc and s not in BaseSpecies
-                ):  # in format speies: k1, k2
+                if s in self.rt_fnc and s not in BaseSpecies:  # in format speies: k1, k2
                     tmp = []  # tmp list for k1, k2
                     for i in self.rt_fnc[s]:
                         iknc = self.rt_fnc["rates"][i]
@@ -493,9 +485,7 @@ class Reaction:
                         for p in range(0, len(tmp), 2):
                             parts.append(f"{rt:6.3E} {tmp[p]} {tmp[p+1]} {s}")
                     else:
-                        raise ValueError(
-                            f"Not recognize function ratio for {s}: {tmp}", outline
-                        )
+                        raise ValueError(f"Not recognize function ratio for {s}: {tmp}", outline)
                 # No function
                 elif rt == 1.0:
                     parts.append(s)
@@ -562,9 +552,7 @@ class Reaction:
                     # with more than one fratio
                     if isp in self.products:
                         if rt != self.products[isp]:
-                            raise ValueError(
-                                f"Find different ratio for {isp}: {rt} and {self.products[isp]} in {line}"
-                            )
+                            raise ValueError(f"Find different ratio for {isp}: {rt} and {self.products[isp]} in {line}")
                     else:
                         self.products[isp] = rt  # Add ratio
                     # print(f'Find function ratio for {isp}: {sps} in {line}')
@@ -651,9 +639,7 @@ class Kinetic:
 
         self.Photolysis = False  # Flag for photolysis reaction
         self.ratios = []  # List of lumping ratios
-        self.values = (
-            None  # Kinetic rate computed based on current conditions (env_params)
-        )
+        self.values = None  # Kinetic rate computed based on current conditions (env_params)
 
         if sshin != None:
             self.update_flags_from_ssh()
@@ -671,18 +657,11 @@ class Kinetic:
 
         # Check lumping ratios in the format: "Rs:ratio1*ratio2*..."
         if "\tlRs:" in self.str:
-            self.ratios.extend(
-                [
-                    float(i)
-                    for i in self.str.split("\tlRs:")[1].split("\t")[0].split("*")
-                ]
-            )
+            self.ratios.extend([float(i) for i in self.str.split("\tlRs:")[1].split("\t")[0].split("*")])
 
         # Check values in the format:
         if "\tK:" in self.str:
-            self.values = [
-                float(i) for i in self.str.split("\tK:")[1].split("\t")[0].split(",")
-            ]
+            self.values = [float(i) for i in self.str.split("\tK:")[1].split("\t")[0].split(",")]
 
     def update_by_ratio(self, ratio, mode="add"):
         """Update rate with a reduction ratio"""
@@ -741,9 +720,7 @@ class Kinetic:
         if ratio == 1.0:
             return  # No need to update
         elif ratio < 0.0:
-            raise ValueError(
-                f"Ratio {ratio} < 0.0 for reaction with kientic: {self.ssh}"
-            )
+            raise ValueError(f"Ratio {ratio} < 0.0 for reaction with kientic: {self.ssh}")
 
         # Get parts and label
         parts = [i for i in self.ssh.split(" ") if i != ""]
@@ -778,26 +755,17 @@ class Kinetic:
 
         ilabel = 1  # Get 1st keyword
         if parts[ilabel] in ["TB", "RO2"]:  # KINETIC RO2 1 ARR c1 c2 c3
-            detailed_keys.append(
-                " ".join(parts[ilabel : ilabel + 2])
-            )  # Add 1st keyword
+            detailed_keys.append(" ".join(parts[ilabel : ilabel + 2]))  # Add 1st keyword
             ilabel = ilabel + 2  # Update
 
         # Arrhenius - ratio the first
         if parts[ilabel] == "ARR":  # ARR + nums
-            detailed_keys.append(
-                " ".join(
-                    ["ARR"] + [format(float(i), ".2e") for i in parts[ilabel + 2 :]]
-                )
-            )
+            detailed_keys.append(" ".join(["ARR"] + [format(float(i), ".2e") for i in parts[ilabel + 2 :]]))
             ratio = float(parts[ilabel + 1])  # C1
         # Check label for those with ratio at the tail
         elif parts[ilabel] in ["PHOT", "PHOTOLYSIS", "EXTRA", "FALLOFF"]:
             detailed_keys.append(
-                " ".join(
-                    [parts[ilabel]]
-                    + [format(float(i), ".2e") for i in parts[ilabel + 1 : -1]]
-                )
+                " ".join([parts[ilabel]] + [format(float(i), ".2e") for i in parts[ilabel + 1 : -1]])
             )  # Remove ratio
             ratio = float(parts[-1])  # ratio
         else:

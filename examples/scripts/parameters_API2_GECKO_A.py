@@ -21,7 +21,7 @@ chem_id = "API2_GCK"
 # No need to further specify species_file and species_type.
 reaction_file = "./examples/inputs/API2_GECKO-A/"
 # reaction_type: 'FACSMILE' for MCM, 'GECKO', 'SSH'
-reaction_type = 'GECKO'
+reaction_type = "GECKO"
 
 # species_file: Path to the file containing the species information
 species_file = "./examples/inputs/API2_GECKO-A"
